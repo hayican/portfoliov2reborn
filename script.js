@@ -123,7 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
         animate();
     }
 
-
     // --- 3. ANIMASI ANGKA (COUNTER) PADA BENTO GRID METRICS ---
     const counters = document.querySelectorAll('.counter');
     if (counters.length > 0) {
@@ -192,14 +191,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- 6. CUSTOM FIGMA CURSOR ---
     const customCursor = document.getElementById('customCursor');
-    
     if (customCursor) {
         document.addEventListener('mousemove', (e) => {
-            // Gunakan clientX dan clientY (sesuai letak viewport) langsung pada transform
             customCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         });
 
-        // Pastikan kursor menghilang kalau mouse keluar dari layar browser
         document.addEventListener('mouseleave', () => {
             customCursor.style.opacity = '0';
         });
@@ -209,4 +205,63 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // --- 7. LOGIKA SCROLL: PROGRESS BAR, NAVBAR, & ACTIVE MENU ---
+    const floatingNav = document.getElementById('floatingNav');
+    const scrollProgressBar = document.getElementById('scrollProgress');
+    const sections = document.querySelectorAll('main, section'); 
+    const navLinks = document.querySelectorAll('.main-nav a');
+    
+    let lastScrollTop = 0; // Variabel untuk menyimpan posisi scroll sebelumnya
+
+    window.addEventListener('scroll', () => {
+        let currentScroll = window.scrollY;
+        
+        // A. Logika Navbar Muncul/Hilang berdasarkan Arah Scroll
+        if (floatingNav) {
+            if (currentScroll > 100) {
+                // Jika user sedang men-scroll ke bawah
+                if (currentScroll > lastScrollTop) {
+                    floatingNav.classList.remove('scrolling-up');
+                    floatingNav.classList.add('scrolled'); // Sembunyikan navbar
+                } 
+                // Jika user sedang men-scroll ke atas
+                else {
+                    floatingNav.classList.remove('scrolled');
+                    floatingNav.classList.add('scrolling-up'); // Munculkan navbar
+                }
+            } else {
+                // Jika berada di posisi paling atas halaman (Hero)
+                floatingNav.classList.remove('scrolled');
+                floatingNav.classList.remove('scrolling-up');
+            }
+        }
+        
+        // Simpan posisi scroll saat ini untuk perbandingan berikutnya
+        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
+
+        // B. Logika Progress Bar Penggaris
+        if (scrollProgressBar) {
+            let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrollPercentage = (currentScroll / scrollHeight) * 100;
+            scrollProgressBar.style.width = scrollPercentage + '%';
+        }
+
+        // C. Logika Menu Aktif (Warna Oranye)
+        let currentSectionId = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            // Deteksi saat section sudah masuk setidaknya 1/3 layar
+            if (currentScroll >= (sectionTop - sectionHeight / 3)) {
+                currentSectionId = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentSectionId}`) {
+                link.classList.add('active');
+            }
+        });
+    });
 });

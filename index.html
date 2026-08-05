@@ -16,44 +16,60 @@
 </head>
 <body>
 
+    <!-- Latar Belakang Langit Tetap & Generator Awan -->
+    <div class="fixed-sky-background">
+        <div class="cloud animated-cloud-1"></div>
+        <div class="cloud animated-cloud-2"></div>
+        <div class="cloud animated-cloud-3"></div>
+        <div class="cloud animated-cloud-4"></div>
+        <div class="cloud animated-cloud-5"></div>
+        <div class="cloud animated-cloud-6"></div>
+        <div class="cloud animated-cloud-7"></div>
+        <div class="cloud animated-cloud-8"></div>
+    </div>
+
     <!-- Header / Toolbar -->
     <header class="app-header">
         <div class="top-toolbar">
             <div class="toolbar-left">
+                <!-- Logo F4 Baru -->
                 <div class="brand-logo">
-                    <div class="logo-box"><i class="ph-fill ph-smiley-blank"></i></div>
-                    <span class="brand-text">OHHMYDESIGN</span>
-                </div>
-                <div class="orange-badge"><i class="ph-bold ph-lock-key"></i></div>
-                <div class="live-status">
-                    <span class="pulse-dot"></span>
-                    <span class="status-text">LIVE &bull; <span id="live-clock">00:00:00 PM</span></span>
+                    <div class="logo-box f4-logo">F4</div>
+                    <span class="brand-text">F4tihhAbr</span>
                 </div>
             </div>
-            <div class="ruler-wrapper" id="ruler-container"></div>
+            
+            <!-- Penggaris akan di-generate di sini, dan backgroundnya berfungsi sebagai scroll progress -->
+            <div class="ruler-wrapper" id="ruler-container">
+                <div class="scroll-progress-bar" id="scrollProgress"></div>
+            </div>
         </div>
     </header>
 
     <!-- Main Navigation Pill (Floating) -->
-    <div class="floating-nav-container">
-        <div class="floating-pill left-pill">
-            <div class="pill-section availability">
-                <span class="pulse-dot"></span><span>available for projects</span>
-            </div>
-        </div>
-        <div class="floating-pill right-pill">
+    <div class="floating-nav-container" id="floatingNav">
+        <!-- Logo [F4T] yang tersembunyi secara default (akan muncul saat di top/hero section) -->
+        <div class="nav-logo" id="navLogo">[F4T]</div>
+        
+        <!-- Navigasi Menu -->
+        <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Process</a></li>
-                    <li><a href="#">Services</a></li>
-                    <li><a href="#">Work</a></li>
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
-            <a href="#" class="btn-dark">Contact</a>
         </div>
+        
+        <!-- Tombol Contact (Opsional, di kanan) -->
+        <a href="#contact" class="btn-dark contact-btn">Let's Talk</a>
     </div>
+
+    <!-- PENTING: Tambahkan id ke setiap section agar navigasi bisa melompat ke sana -->
+    <main class="hero-section" id="hero">
+        <!-- ... (Isi Hero Section sama seperti sebelumnya) ... -->
 
     <!-- Hero Section -->
     <main class="hero-section">
