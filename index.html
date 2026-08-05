@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OhhMyDesign - Impossible to Ignore</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Header / Toolbar -->
+    <header class="app-header">
+        <div class="top-toolbar">
+            <div class="toolbar-left">
+                <div class="brand-logo">
+                    <div class="logo-box"><i class="ph-fill ph-smiley-blank"></i></div>
+                    <span class="brand-text">OHHMYDESIGN</span>
+                </div>
+                <div class="orange-badge"><i class="ph-bold ph-lock-key"></i></div>
+                <div class="live-status">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">LIVE &bull; <span id="live-clock">00:00:00 PM</span></span>
+                </div>
+            </div>
+            <div class="ruler-wrapper" id="ruler-container"></div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Pill (Floating) -->
+    <div class="floating-nav-container">
+        <div class="floating-pill left-pill">
+            <div class="pill-section availability">
+                <span class="pulse-dot"></span><span>available for projects</span>
+            </div>
+        </div>
+        <div class="floating-pill right-pill">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Process</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Work</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn-dark">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="hero-section">
+        <!-- Awan Latar Belakang (CSS Murni) -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <div class="hero-content">
+            <!-- Box Figma Atas -->
+            <div class="figma-box top-box">
+                <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
+                <div class="figma-handle sw"></div><div class="figma-handle se"></div>
+                <p>Worked with 15+ <span class="yc-square">Y</span> Combinator companies</p>
+            </div>
+
+            <!-- Canvas untuk Efek Partikel Teks -->
+            <div class="particle-text-container">
+                <canvas id="particleCanvas"></canvas>
+            </div>
+
+            <!-- Box Figma Bawah -->
+            <div class="figma-box bottom-box">
+                <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
+                <div class="figma-handle sw"></div><div class="figma-handle se"></div>
+                
+                <div class="box-tags">
+                    <span class="tag blue">the tldr</span>
+                    <span class="tag red">WE DON'T DO FORGETTABLE *</span>
+                </div>
+                <p class="desc-text">Most brands you can scroll right past. The ones we build do this to your eyes.</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="hero-actions">
+                <a href="#" class="btn-primary">Book a call &rarr;</a>
+                <a href="#" class="btn-outline">See the work</a>
+            </div>
+        </div>
+
+        <!-- Footer Texts (Sudut Kiri & Kanan Bawah) -->
+        <div class="bottom-corner-left">
+            <p>WORKING WORLDWIDE</p>
+            <p>NO OFFICE, ON PURPOSE</p>
+        </div>
+        <div class="bottom-corner-right">
+            <p>OPEN FOR 2026</p>
+            <p>YOUR TIMEZONE, HANDLED</p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

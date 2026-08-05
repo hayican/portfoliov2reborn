@@ -1,0 +1,90 @@
+/* --- Reset & Base Variables --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --color-orange: #f2552c;
+    --color-dark: #12151b;
+    --color-toolbar-bg: #e5edf5;
+    --color-toolbar-border: #8ca3ba;
+    --color-figma-blue: #3b82f6;
+    
+    --font-mono: 'Space Mono', monospace;
+    --font-sans: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-sans);
+    /* Latar belakang langit */
+    background: linear-gradient(180deg, #4ea3e6 0%, #7abbee 40%, #9bcff4 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* --- Toolbar Atas --- */
+.app-header { position: fixed; top: 0; width: 100%; z-index: 100; }
+.top-toolbar { display: flex; align-items: center; background-color: var(--color-toolbar-bg); border-bottom: 1px solid var(--color-toolbar-border); height: 32px; font-family: var(--font-mono); font-size: 11px; color: var(--color-dark); }
+.toolbar-left { display: flex; align-items: center; height: 100%; }
+.brand-logo, .live-status { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-right: 1px solid var(--color-toolbar-border); height: 100%; font-weight: 700; }
+.logo-box { background-color: var(--color-dark); color: white; border-radius: 4px; display: flex; justify-content: center; align-items: center; width: 20px; height: 20px; }
+.orange-badge { background-color: var(--color-orange); color: white; border-radius: 4px; display: flex; align-items: center; padding: 2px 6px; margin: 0 12px; }
+.pulse-dot { width: 8px; height: 8px; background-color: #22c55e; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2); }
+.ruler-wrapper { display: flex; flex-grow: 1; height: 100%; overflow: hidden; }
+.ruler-segment { min-width: 100px; height: 100%; position: relative; border-left: 1px solid var(--color-toolbar-border); }
+.ruler-number { position: absolute; top: 2px; left: 4px; color: #5c6975; font-size: 9px; }
+.ruler-ticks { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-linear-gradient(to right, transparent, transparent 9px, var(--color-toolbar-border) 9px, var(--color-toolbar-border) 10px); }
+
+/* --- Navigasi Melayang --- */
+.floating-nav-container { position: fixed; top: 50px; width: 100%; display: flex; justify-content: space-between; padding: 0 40px; z-index: 90; }
+.floating-pill { background-color: #ffffff; border-radius: 999px; display: flex; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.08); padding: 6px; }
+.left-pill { padding: 12px 24px; font-size: 14px; font-weight: 500; gap: 10px; }
+.right-pill { padding-left: 24px; gap: 20px; }
+.main-nav ul { display: flex; list-style: none; gap: 24px; }
+.main-nav a { text-decoration: none; color: var(--color-dark); font-size: 15px; font-weight: 500; transition: color 0.2s; }
+.main-nav a:hover { color: var(--color-orange); }
+.btn-dark { background-color: var(--color-dark); color: white; text-decoration: none; padding: 10px 24px; border-radius: 999px; font-weight: 500; font-size: 14px; }
+
+/* --- Hero Section --- */
+.hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-top: 80px; position: relative; z-index: 10; }
+
+/* Figma Boxes */
+.figma-box { position: relative; border: 1px dashed var(--color-figma-blue); padding: 8px 16px; background: rgba(255,255,255,0.4); backdrop-filter: blur(4px); font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--color-dark); text-align: center; }
+.figma-handle { position: absolute; width: 6px; height: 6px; background: white; border: 1px solid var(--color-figma-blue); }
+.nw { top: -3px; left: -3px; } .ne { top: -3px; right: -3px; }
+.sw { bottom: -3px; left: -3px; } .se { bottom: -3px; right: -3px; }
+
+.top-box { margin-bottom: 20px; }
+.yc-square { background-color: var(--color-orange); color: white; padding: 1px 4px; border-radius: 2px; margin: 0 4px; }
+
+.bottom-box { margin-top: -10px; max-width: 400px; padding: 16px; border-color: rgba(59, 130, 246, 0.5); }
+.box-tags { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; font-size: 9px; }
+.tag { padding: 4px 8px; border-radius: 4px; }
+.tag.blue { background-color: var(--color-figma-blue); color: white; }
+.tag.red { color: var(--color-orange); letter-spacing: 1px; }
+.desc-text { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.5; color: #1e293b; }
+
+/* Canvas Container */
+.particle-text-container { margin-bottom: 20px; position: relative; width: 1000px; height: 350px; display: flex; justify-content: center; align-items: center; }
+canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+/* Buttons */
+.hero-actions { display: flex; gap: 16px; margin-top: 30px; }
+.btn-primary { background-color: var(--color-orange); color: white; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(242, 85, 44, 0.3); transition: transform 0.2s; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-outline { background-color: transparent; border: 1px solid var(--color-dark); color: var(--color-dark); text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background 0.2s; }
+.btn-outline:hover { background: rgba(0,0,0,0.05); }
+
+/* Bottom Corners Text */
+.bottom-corner-left, .bottom-corner-right { position: fixed; bottom: 20px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: rgba(18, 21, 27, 0.6); letter-spacing: 1px; z-index: 10; line-height: 1.6; }
+.bottom-corner-left { left: 30px; }
+.bottom-corner-right { right: 30px; text-align: right; }
+
+/* CSS Clouds */
+.cloud { position: absolute; background: white; border-radius: 100px; filter: blur(4px); opacity: 0.8; z-index: 1; pointer-events: none; }
+.cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+.cloud-1 { width: 150px; height: 50px; top: 20%; left: 10%; }
+.cloud-1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
+.cloud-1::after { width: 50px; height: 50px; top: -20px; right: 20px; }
+.cloud-2 { width: 200px; height: 60px; top: 70%; right: 15%; }
+.cloud-2::before { width: 90px; height: 90px; top: -40px; left: 30px; }
+.cloud-2::after { width: 70px; height: 70px; top: -30px; right: 30px; }
