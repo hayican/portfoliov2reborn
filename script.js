@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.textBaseline = 'middle';
             
             // Menggambar teks FATIH PORTFOLIO
-            ctx.fillText('FATIH', canvas.width / 2, canvas.height / 2 - 70);
-            ctx.fillText('PORTFOLIO', canvas.width / 2, canvas.height / 2 + 70);
+            ctx.fillText('WHERE IDEA', canvas.width / 2, canvas.height / 2 - 70);
+            ctx.fillText('TAKE SHAPE    ', canvas.width / 2, canvas.height / 2 + 70);
             
             const textCoordinates = ctx.getImageData(0, 0, canvas.width, canvas.height);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -293,36 +293,74 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3000); 
     }
 
-    // --- 9. GENERATOR GITHUB CONTRIBUTION GRAPH WIDE (140 KOTAK) ---
-    const githubGraphWide = document.getElementById('githubGraphWide');
-    if (githubGraphWide) {
-        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        
-        // Membutuhkan 140 kotak (7 baris x 20 kolom)
-        for (let i = 0; i < 140; i++) {
+    // --- 9. FETCH REAL GITHUB ACTIVITY STACK (filtered ke N bulan terakhir) ---
+async function loadGithubContributions(monthsToShow = 4) {
+    const username = 'hayican';
+    const container = document.getElementById('githubGraphWide');
+    const monthsLabelContainer = document.querySelector('.github-months');
+
+    try {
+        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`);
+        if (!res.ok) throw new Error('Gagal fetch data GitHub');
+
+        const data = await res.json();
+        const allContributions = data.contributions; // full ~1 tahun data
+
+        // Tentukan tanggal cutoff (N bulan ke belakang dari hari ini)
+        const today = new Date();
+        const cutoffDate = new Date();
+        cutoffDate.setMonth(today.getMonth() - monthsToShow);
+
+        // Filter cuma data dalam rentang N bulan terakhir
+        const contributions = allContributions.filter(day => new Date(day.date) >= cutoffDate);
+
+        // Total kontribusi dalam rentang yang ditampilkan
+        const totalContributions = contributions.reduce((sum, day) => sum + day.count, 0);
+
+        // Hitung longest streak (dalam rentang yang ditampilkan)
+        let longestStreak = 0;
+        let currentStreak = 0;
+        contributions.forEach(day => {
+            if (day.count > 0) {
+                currentStreak++;
+                longestStreak = Math.max(longestStreak, currentStreak);
+            } else {
+                currentStreak = 0;
+            }
+        });
+
+        // Render grid kotak-kotak
+        container.innerHTML = '';
+        contributions.forEach(day => {
             const cell = document.createElement('div');
             cell.className = 'gh-cell';
-            
-            const rand = Math.random();
-            let level = 0;
-            if (rand > 0.5) level = 1;
-            if (rand > 0.75) level = 2;
-            if (rand > 0.9) level = 3;
-            if (rand > 0.96) level = 4;
-            
-            cell.setAttribute('data-level', level);
-            
-            const daysToSubtract = 140 - i; 
-            const commitDate = new Date();
-            commitDate.setDate(commitDate.getDate() - daysToSubtract);
-            const formattedDate = `${commitDate.getDate()} ${monthNames[commitDate.getMonth()]}`;
-            
-            let commitsText = level === 0 ? 'No commits' : `${Math.floor(Math.random() * 10) + level * 2} commits`;
-            cell.setAttribute('data-tooltip', `${commitsText} on ${formattedDate}`);
-            
-            githubGraphWide.appendChild(cell);
+            cell.setAttribute('data-level', day.level);
+            cell.title = `${day.count} contributions — ${day.date}`;
+            container.appendChild(cell);
+        });
+
+        // Update label bulan secara DINAMIS (ganti label statis di HTML)
+        if (monthsLabelContainer) {
+            const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const seenMonths = [];
+            contributions.forEach(day => {
+                const label = monthNames[new Date(day.date).getMonth()];
+                if (!seenMonths.includes(label)) seenMonths.push(label);
+            });
+            monthsLabelContainer.innerHTML = seenMonths.map(m => `<span>${m}</span>`).join('');
         }
+
+        // Update teks statistik
+        document.querySelector('.github-stats-group').innerHTML = `
+            <span class="github-stats">${totalContributions}+ contributions</span>
+            <span class="github-stats">Longest streak: ${longestStreak} days</span>
+        `;
+
+    } catch (err) {
+        console.error('Error loading GitHub contributions:', err);
+        container.innerHTML = '<p style="color:#8C8C86; font-size:12px;">Gagal memuat data GitHub.</p>';
     }
+}
 
     // --- 11. LOGIKA USELESS BUTTON EASTER EGG ---
     const pokeBtn = document.getElementById('pokeBtn');

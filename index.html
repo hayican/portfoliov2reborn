@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatih Portfolio - Impossible to Ignore</title>
+    <title>Fatih Portfolio - Beyond Just Pixels</title>
     <link rel="stylesheet" href="style.css">
     
     <!-- Google Fonts -->
@@ -16,7 +16,7 @@
 </head>
 <body>
 
-    <!-- Kursor Kustom -->
+    <!-- Kursor Kustom harus ada di Root paling awal untuk menghindari masalah z-index -->
     <div class="custom-cursor" id="customCursor">
         <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
             <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
@@ -73,7 +73,7 @@
             <div class="figma-box top-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                <p><span class="yc-square">W</span>elcome to</p>
+                <p><span class="yc-square">C</span>urrently building</p>
             </div>
 
             <!-- Canvas untuk Efek Partikel Teks -->
@@ -94,7 +94,7 @@
 
             <!-- Action Buttons -->
             <div class="hero-actions">
-                <a href="#contact" class="btn-primary">Book a call &rarr;</a>
+                <a href="#contact" class="btn-primary">Call me &rarr;</a>
                 <a href="#projects" class="btn-outline">See the work</a>
             </div>
         </div>
@@ -130,7 +130,7 @@
                 <span class="card-label photo-label">ME.JPG</span>
             </div>
 
-            <!-- ================= BARIS BAWAH (HANYA 3 BLOK) ================= -->
+            <!-- ================= BARIS BAWAH ================= -->
             
             <!-- Blok 1: Useless Button (Easter Egg) (1 Kolom) -->
             <div class="bento-card-v2 small-card useless-card bg-white" id="uselessCard">
@@ -202,20 +202,16 @@
             <div class="bento-card-v2 small-card github-card-wide bg-dark">
                 <span class="card-label dark-label" style="color: #64748b;">GITHUB.LOG</span>
                 
-                <a href="https://github.com/F4tihhAbr" target="_blank" class="github-content-link">
+                <a href="https://github.com/hayican" target="_blank" class="github-content-link">
                     <div class="github-content">
                         <h4 class="github-title">Code Activity</h4>
-                        
-                        <div class="github-months">
-                            <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
-                        </div>
                         
                         <div class="github-graph-wide" id="githubGraphWide"></div>
                         
                         <div class="github-footer-wide">
                             <div class="github-stats-group">
-                                <span class="github-stats">180+ contributions</span>
-                                <span class="github-stats">Longest streak: 14 days</span>
+                                <span class="github-stats">- contributions</span>
+                                <span class="github-stats">Longest streak: - days</span>
                             </div>
                             <div class="github-legend">
                                 <span>Less</span>
@@ -303,19 +299,13 @@
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
         <div class="contact-header-wrapper">
-            <div class="floating-tag tag-top">
-                <span class="avatar-circle bg-orange">V</span> we read every single one <i class="ph-fill ph-sparkle"></i>
-            </div>
-            <div class="floating-tag tag-mid">
-                <span class="avatar-circle bg-blue"><i class="ph-bold ph-stop"></i></span> and we reply fast, promise
-            </div>
-            
-            <span class="script-text">say hello</span>
-            <h2 class="contact-title">LET'S MAKE YOURS<br><span class="text-orange">IMPOSSIBLE TO IGNORE.</span></h2>
-            <p class="contact-desc">Two of us run this studio and read everything here. Tell us what you're building and you'll hear back, <strong>same day</strong>.</p>
+            <span class="script-text">let's connect</span>
+            <h2 class="contact-title">OPEN FOR GOOD IDEAS<br><span class="text-orange"> & GREAT COLLABORATIONS.</span></h2>
+            <p class="contact-desc">Whether you have a wild idea, a project in mind, or just want to chat about design and code, my inbox is always open. Let's build something awesome together.</p>
         </div>
 
         <div class="contact-grid">
+            <!-- Left Column: Form Card -->
             <div class="form-card bg-white">
                 <div class="form-header-bar">
                     <div class="file-info">
@@ -324,18 +314,17 @@
                         <span class="draft-tag">DRAFT</span>
                     </div>
                     <div class="avatars">
-                        <span class="avatar-circle bg-orange">V</span>
-                        <span class="avatar-circle bg-blue"><i class="ph-bold ph-stop text-white" style="font-size: 10px;"></i></span>
+                        <span class="avatar-circle bg-orange">F</span>
                     </div>
                 </div>
                 
                 <div class="form-body">
-                    <p class="form-intro">Rough is fine. A messy idea today beats a polished brief in three weeks.</p>
+                    <p class="form-intro">Drop a message below. Don't worry about formalities, just tell me what's on your mind.</p>
                     <form id="contactForm" onsubmit="event.preventDefault();">
                         <div class="form-row">
                             <div class="input-group">
                                 <label>WHO ARE YOU</label>
-                                <input type="text" placeholder="Name, and what you do">
+                                <input type="text" placeholder="Your name">
                             </div>
                             <div class="input-group">
                                 <label>WHERE TO REPLY <span class="text-orange">*</span></label>
@@ -343,31 +332,38 @@
                             </div>
                         </div>
                         <div class="input-group">
-                            <label>THE BRIEF</label>
-                            <textarea placeholder="What are you building, who is it for... We'll take it from there." rows="4"></textarea>
+                            <label>THE MESSAGE</label>
+                            <textarea placeholder="What are you building, or what do you need help with?" rows="4"></textarea>
                             <i class="ph-bold ph-arrows-out resize-icon"></i>
                         </div>
                         <div class="form-footer">
                             <button type="submit" class="btn-primary">Send it <i class="ph-bold ph-arrow-up-right"></i></button>
-                            <p class="form-disclaimer">This is not a form that disappears into a CRM.<br>It lands straight in our inbox.</p>
                         </div>
                     </form>
                 </div>
             </div>
 
+            <!-- Right Column: Info Cards (3 Grid) -->
             <div class="info-cards-col">
+                <!-- Grid 1: Location -->
                 <div class="info-card bg-white">
-                    <span class="card-mono-label"><span class="dot bg-blue"></span> RATHER JUST TALK?</span>
-                    <h3 class="info-title">Book a 30-minute call</h3>
-                    <p class="info-desc">We will talk through the idea, the timeline and the money, in plain language.</p>
-                    <a href="#" class="link-action">Grab a slot <i class="ph-bold ph-arrow-up-right"></i></a>
+                    <span class="card-mono-label"><span class="dot bg-blue"></span> CURRENT BASE</span>
+                    <h3 class="info-title-small">Sidoarjo, Indonesia</h3>
+                    <p class="info-desc-small">Available for remote work worldwide.</p>
                 </div>
-                
+
+                <!-- Grid 2: Email -->
                 <div class="info-card bg-white">
-                    <span class="card-mono-label"><span class="dot bg-blue"></span> STILL LIKE EMAIL?</span>
-                    <h3 class="info-title">hello@ohhmydesign.com</h3>
-                    <p class="info-desc">Lands with both of us at once. Forward a deck, paste a link, or just say hi.</p>
-                    <button class="btn-outline-small" id="copyEmailBtn">copy address</button>
+                    <span class="card-mono-label"><span class="dot bg-blue"></span> DIRECT INBOX</span>
+                    <h3 class="info-title-small">awasadafatih8@gmail.com</h3>
+                    <button class="btn-outline-small" id="copyEmailBtn">Copy Address</button>
+                </div>
+
+                <!-- Grid 3: Response Time -->
+                <div class="info-card bg-white">
+                    <span class="card-mono-label"><span class="dot bg-green"></span> RESPONSE TIME</span>
+                    <h3 class="info-title-small">24 - 48 Hours</h3>
+                    <p class="info-desc-small">I read everything and reply as fast as I can.</p>
                 </div>
             </div>
         </div>
@@ -377,28 +373,61 @@
     <footer class="site-footer">
         <div class="footer-grid-bg"></div>
         <div class="footer-content-wrapper">
+            
+            <!-- Top Bar -->
             <div class="footer-top-bar">
                 <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
                 <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
             </div>
 
-            <div class="giant-text-container">
-                <h1 class="giant-brand-text">
-                    <span class="text-orange">O</span><span>h</span><span>h</span><span>M</span><span>y</span><span>D</span><span>e</span><span>s</span><span>i</span><span>g</span><span>n</span>
-                </h1>
+            <!-- Main Footer Content (2 Kolom) -->
+            <div class="footer-main-grid">
+                
+                <!-- Kolom Kiri: Ajakan & Email -->
+                <div class="footer-left">
+                    <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
+                        a<span></span>w<span></span>a<span></span>s<span></span>a<span></span>d<span></span>a<span></span>f<span></span>a<span></span>t<span></span>i<span></span>h<span></span>8<span></span>@<span></span>g<span></span>m<span></span>a<span></span>i<span></span>l<span></span>.<span></span>c<span></span>o<span></span>m<span></span>
+                    </a>
+                    <a href="#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Kolom Kanan: Navigasi & Sosial Media -->
+                <div class="footer-right">
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Navigation</h4>
+                        <ul>
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#projects">Work</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Socials</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Instagram <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="#" target="_blank">LinkedIn <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="mailto:awasadafatih8@gmail.com">Email <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+
             </div>
+
+
         </div>
 
+        <!-- Bottom Bar -->
         <div class="footer-bottom-bar">
             <div class="bottom-ruler"></div>
             <div class="bottom-status-content">
-                <div class="status-item"><span class="dot bg-orange"></span> ohhmydesign.fig</div>
-                <div class="status-item"><span class="dot bg-green"></span> 2 cursors online &bull; <span id="footer-clock">00:00 IST</span></div>
-                <div class="status-item copyright-text">&copy; 2026 &bull; made by ohhmydesign, not framer</div>
+                <div class="status-item"><span class="dot bg-orange"></span> F4tihhAbr </div>
+                <div class="status-item copyright-text">&copy; 2026 &bull; made by fatih</div>
             </div>
         </div>
     </footer>
-
     <script src="script.js"></script>
 </body>
 </html>
