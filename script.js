@@ -92,13 +92,13 @@ document.addEventListener("DOMContentLoaded", () => {
         function initParticles() {
             particleArray = [];
             ctx.fillStyle = 'white';
-            ctx.font = '900 135px Inter, sans-serif'; // Ukuran disesuaikan agar proporsional
+            ctx.font = '900 135px Inter, sans-serif'; 
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             
-            // Menggambar teks FATIH PORTFOLIO dalam dua baris
-            ctx.fillText('WHERE IDEAS', canvas.width / 2, canvas.height / 2 - 70);
-            ctx.fillText('TAKE SHAPE', canvas.width / 2, canvas.height / 2 + 70);
+            // Menggambar teks FATIH PORTFOLIO
+            ctx.fillText('FATIH', canvas.width / 2, canvas.height / 2 - 70);
+            ctx.fillText('PORTFOLIO', canvas.width / 2, canvas.height / 2 + 70);
             
             const textCoordinates = ctx.getImageData(0, 0, canvas.width, canvas.height);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -213,47 +213,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const sections = document.querySelectorAll('main, section'); 
     const navLinks = document.querySelectorAll('.main-nav a');
     
-    let lastScrollTop = 0; // Variabel untuk menyimpan posisi scroll sebelumnya
+    let lastScrollTop = 0; 
 
     window.addEventListener('scroll', () => {
         let currentScroll = window.scrollY;
         
-        // A. Logika Navbar Muncul/Hilang berdasarkan Arah Scroll
         if (floatingNav) {
             if (currentScroll > 100) {
-                // Jika user sedang men-scroll ke bawah
                 if (currentScroll > lastScrollTop) {
                     floatingNav.classList.remove('scrolling-up');
-                    floatingNav.classList.add('scrolled'); // Sembunyikan navbar
-                } 
-                // Jika user sedang men-scroll ke atas
-                else {
+                    floatingNav.classList.add('scrolled'); 
+                } else {
                     floatingNav.classList.remove('scrolled');
-                    floatingNav.classList.add('scrolling-up'); // Munculkan navbar
+                    floatingNav.classList.add('scrolling-up'); 
                 }
             } else {
-                // Jika berada di posisi paling atas halaman (Hero)
                 floatingNav.classList.remove('scrolled');
                 floatingNav.classList.remove('scrolling-up');
             }
         }
         
-        // Simpan posisi scroll saat ini untuk perbandingan berikutnya
         lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
 
-        // B. Logika Progress Bar Penggaris
         if (scrollProgressBar) {
             let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
             let scrollPercentage = (currentScroll / scrollHeight) * 100;
             scrollProgressBar.style.width = scrollPercentage + '%';
         }
 
-        // C. Logika Menu Aktif (Warna Oranye)
         let currentSectionId = '';
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            // Deteksi saat section sudah masuk setidaknya 1/3 layar
             if (currentScroll >= (sectionTop - sectionHeight / 3)) {
                 currentSectionId = section.getAttribute('id');
             }
@@ -266,4 +257,114 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+
+    // --- 8. LOGIKA AUTO-CYCLING SKILL STACK ---
+    const skillSlides = document.querySelectorAll('.skill-slide');
+    const skillDots = document.querySelectorAll('.skill-progress-dots .dot');
+    
+    if (skillSlides.length > 0) {
+        let currentSkillIndex = 0;
+        
+        setInterval(() => {
+            const currentSlide = skillSlides[currentSkillIndex];
+            const currentDot = skillDots[currentSkillIndex];
+            
+            const nextSkillIndex = (currentSkillIndex + 1) % skillSlides.length;
+            const nextSlide = skillSlides[nextSkillIndex];
+            const nextDot = skillDots[nextSkillIndex];
+            
+            currentSlide.classList.remove('active');
+            currentSlide.classList.add('exit');
+            currentDot.classList.remove('active');
+            
+            nextSlide.classList.remove('exit');
+            
+            setTimeout(() => {
+                nextSlide.classList.add('active');
+                nextDot.classList.add('active');
+            }, 50); 
+            
+            setTimeout(() => {
+                currentSlide.classList.remove('exit');
+            }, 400); 
+            
+            currentSkillIndex = nextSkillIndex;
+            
+        }, 3000); 
+    }
+
+    // --- 9. GENERATOR GITHUB CONTRIBUTION GRAPH WIDE (140 KOTAK) ---
+    const githubGraphWide = document.getElementById('githubGraphWide');
+    if (githubGraphWide) {
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        
+        // Membutuhkan 140 kotak (7 baris x 20 kolom)
+        for (let i = 0; i < 140; i++) {
+            const cell = document.createElement('div');
+            cell.className = 'gh-cell';
+            
+            const rand = Math.random();
+            let level = 0;
+            if (rand > 0.5) level = 1;
+            if (rand > 0.75) level = 2;
+            if (rand > 0.9) level = 3;
+            if (rand > 0.96) level = 4;
+            
+            cell.setAttribute('data-level', level);
+            
+            const daysToSubtract = 140 - i; 
+            const commitDate = new Date();
+            commitDate.setDate(commitDate.getDate() - daysToSubtract);
+            const formattedDate = `${commitDate.getDate()} ${monthNames[commitDate.getMonth()]}`;
+            
+            let commitsText = level === 0 ? 'No commits' : `${Math.floor(Math.random() * 10) + level * 2} commits`;
+            cell.setAttribute('data-tooltip', `${commitsText} on ${formattedDate}`);
+            
+            githubGraphWide.appendChild(cell);
+        }
+    }
+
+    // --- 11. LOGIKA USELESS BUTTON EASTER EGG ---
+    const pokeBtn = document.getElementById('pokeBtn');
+    const uselessCard = document.getElementById('uselessCard');
+
+    if (pokeBtn && uselessCard) {
+        // Kumpulan emoji hewan random
+        const emojis = ['🐶', '🐱', '🐹', '🐰', '🐼', '🐨', '🦊', '🐸', '🐷', '🐵'];
+        
+        pokeBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Mencegah reload kalau button ada di dalam form secara tak sengaja
+            
+            // 1. Eksekusi Animasi Getar (Shake) pada kartu
+            uselessCard.classList.remove('card-shake');
+            void uselessCard.offsetWidth; // Trik ajaib untuk me-reset animasi CSS agar bisa diputar ulang
+            uselessCard.classList.add('card-shake');
+            
+            // 2. Buat elemen emoji baru
+            const emojiEl = document.createElement('div');
+            emojiEl.className = 'emoji-popup';
+            
+            // Pilih emoji secara acak
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            emojiEl.textContent = randomEmoji;
+            
+            // 3. Tentukan posisi acak di dalam kotak (dengan aman agar tidak terpotong)
+            // Range aman: X (10% - 80%), Y (10% - 60%)
+            const randomX = Math.floor(Math.random() * 70) + 10;
+            const randomY = Math.floor(Math.random() * 50) + 10;
+            
+            emojiEl.style.left = `${randomX}%`;
+            emojiEl.style.top = `${randomY}%`;
+            
+            // 4. Suntikkan ke dalam kartu
+            uselessCard.appendChild(emojiEl);
+            
+            // 5. Otomatis hapus emoji dari HTML setelah animasi selesai (0.4s masuk + 0.5s jeda + 1.2s keluar = ~2.1s)
+            setTimeout(() => {
+                if (uselessCard.contains(emojiEl)) {
+                    emojiEl.remove();
+                }
+            }, 2100);
+        });
+    }
 });

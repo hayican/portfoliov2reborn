@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OhhMyDesign - Impossible to Ignore</title>
+    <title>Fatih Portfolio - Impossible to Ignore</title>
     <link rel="stylesheet" href="style.css">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
 
-    <!-- Kursor Kustom harus ada di Root paling awal untuk menghindari masalah z-index -->
+    <!-- Kursor Kustom -->
     <div class="custom-cursor" id="customCursor">
         <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
             <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
@@ -40,13 +40,12 @@
     <header class="app-header">
         <div class="top-toolbar">
             <div class="toolbar-left">
-                <!-- Logo F4 Baru -->
+                <!-- Logo F4 -->
                 <div class="brand-logo">
                     <div class="logo-box f4-logo">F4</div>
                     <span class="brand-text">F4tihhAbr</span>
                 </div>
             </div>
-            
             <div class="ruler-wrapper" id="ruler-container">
                 <div class="scroll-progress-bar" id="scrollProgress"></div>
             </div>
@@ -70,11 +69,11 @@
     <!-- Hero Section -->
     <main class="hero-section" id="hero">
         <div class="hero-content">
-            <!-- Box Figma Atas (Diperbarui) -->
+            <!-- Box Figma Atas -->
             <div class="figma-box top-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                <p><span class="yc-square">C</span>urrently building</p>
+                <p><span class="yc-square">W</span>elcome to</p>
             </div>
 
             <!-- Canvas untuk Efek Partikel Teks -->
@@ -82,11 +81,10 @@
                 <canvas id="particleCanvas"></canvas>
             </div>
 
-            <!-- Box Figma Bawah (Diperbarui) -->
+            <!-- Box Figma Bawah -->
             <div class="figma-box bottom-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                
                 <div class="box-tags">
                     <span class="tag blue">about me</span>
                     <span class="tag red">CREATIVE PORTFOLIO *</span>
@@ -102,95 +100,137 @@
         </div>
     </main>
 
-    <!-- About Section (Bento Grid) -->
+    <!-- About Section (Bento Grid v2) -->
     <section class="about-section" id="about">
         <div class="about-header">
-            <span class="script-text">a little about us</span>
-            <h2 class="about-title">WHAT'S UP</h2>
+            <span class="script-text">a little about me</span>
+            <h2 class="about-title">BEHIND THE CANVAS</h2>
         </div>
         
-        <div class="bento-grid">
-            <div class="bento-card box-statement bg-white">
-                <span class="card-label">STATEMENT.TXT</span>
-                <i class="ph-fill ph-quotes text-orange quote-icon"></i>
-                <h3 class="statement-text">We make people stop and ask, <br><span class="text-orange">who made that?</span></h3>
-                <p class="statement-desc">That reaction is the whole job. <strong>Two people</strong> doing strategy, design, and code for startups that refuse to look ordinary. No templates, ever.</p>
-                <div class="statement-footer">
-                    <span class="muted-text">OHHMYDESIGN, SINCE 2019</span>
-                    <div class="availability"><span class="pulse-dot"></span> AVAILABLE NOW</div>
+        <div class="bento-grid-v2">
+            <!-- ================= BARIS ATAS ================= -->
+            
+            <!-- Blok Kiri: Intro (Lebar 3 Kolom) -->
+            <div class="bento-card-v2 intro-card bg-white">
+                <span class="card-label">ABOUT.TXT</span>
+                <div class="intro-content">
+                    <h3 class="intro-headline">Personal <span class="underline-magic">Overview.</span></h3>
+                    <p class="intro-subtext">Hello! I am <span class="underline-magic">Fatih Abrisam</span>, a passionate Frontend Engineer and UI/UX enthusiast based in <span class="underline-magic">Sidoarjo, Indonesia</span>. I specialize in crafting interactive, pixel-perfect, and accessible digital experiences. With a strong foundation in modern web technologies and a keen eye for design, I bridge the gap between aesthetics and functionality. My goal is to build web applications that not only look stunning but also deliver exceptional user experiences.</p>
+                </div>
+                <div class="intro-footer">
+                    <span class="muted-text">BASED IN INDONESIA</span>
+                    <div class="availability"><span class="pulse-dot"></span> OPEN FOR NEW PROJECTS</div>
                 </div>
             </div>
 
-            <div class="bento-card box-metrics bg-dark">
-                <span class="card-label dark-label">METRICS</span>
-                <div class="metric-item">
-                    <h4 class="metric-number"><span class="counter" data-target="120">0</span><span class="text-orange">+</span></h4>
-                    <span class="metric-label">PROJECTS SHIPPED</span>
+            <!-- Blok Kanan: Foto Diri (Lebar 1 Kolom) -->
+            <div class="bento-card-v2 photo-card">
+                <!-- Gunakan link foto Anda di tag src di bawah ini -->
+                <img src="/assets/me1.png" alt="Fatih Portrait" class="profile-photo">
+                <span class="card-label photo-label">ME.JPG</span>
+            </div>
+
+            <!-- ================= BARIS BAWAH (HANYA 3 BLOK) ================= -->
+            
+            <!-- Blok 1: Useless Button (Easter Egg) (1 Kolom) -->
+            <div class="bento-card-v2 small-card useless-card bg-white" id="uselessCard">
+                <span class="card-label">EASTER_EGG</span>
+                
+                <div class="useless-content">
+                    <h4 class="useless-title">This button does<br>absolutely nothing</h4>
+                    <p class="useless-desc">Don't poke the little guys. They get loud.</p>
                 </div>
-                <div class="metric-divider"></div>
-                <div class="metric-item">
-                    <h4 class="metric-number"><span class="counter" data-target="5.0" data-decimal="true">0.0</span><span class="text-orange">*</span></h4>
-                    <span class="metric-label">AVERAGE RATING</span>
-                </div>
-                <div class="metric-divider"></div>
-                <div class="metric-item">
-                    <h4 class="metric-number"><span class="counter" data-target="48">0</span><span class="text-orange">+</span></h4>
-                    <span class="metric-label">HR AVG TURNAROUND</span>
+                
+                <div class="useless-footer">
+                    <button class="btn-poke" id="pokeBtn">Poke it <i class="ph-bold ph-hand-pointing"></i></button>
                 </div>
             </div>
 
-            <div class="bento-card box-capabilities bg-white">
-                <span class="card-label">CAPABILITIES</span>
-                <div class="pills-container">
-                    <div class="cap-pill"><i class="ph ph-layout"></i> UI/UX</div>
-                    <div class="cap-pill"><i class="ph ph-code"></i> Web Dev</div>
-                    <div class="cap-pill"><i class="ph ph-diamond"></i> Brand</div>
-                    <div class="cap-pill"><i class="ph ph-intersect"></i> Prototyping</div>
-                    <div class="cap-pill"><i class="ph ph-play-circle"></i> Motion</div>
-                    <div class="cap-pill"><i class="ph ph-squares-four"></i> Systems</div>
-                </div>
-            </div>
-
-            <div class="bento-card box-live bg-dark">
-                <div class="live-canvas">
-                    <span class="blinking-cursor">|</span>
-                    <div class="fake-cursor">
-                        <i class="ph-fill ph-cursor"></i>
-                        <span class="cursor-tag">OhhMyDesign</span>
+            <!-- Blok 2: Skill Category Stack (1 Kolom) -->
+            <div class="bento-card-v2 small-card skill-stack-card bg-white">
+                <span class="card-label" style="color: #94a3b8;">SKILLS.SYS</span>
+                
+                <div class="skill-cycle-container" id="skillCycleContainer">
+                    <div class="skill-slide active">
+                        <span class="skill-number">01</span>
+                        <h4 class="skill-category-title">UI/UX Design</h4>
+                        <div class="skill-tags-v2">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Wireframing</span>
+                        </div>
+                    </div>
+                    <div class="skill-slide">
+                        <span class="skill-number">02</span>
+                        <h4 class="skill-category-title">Frontend Dev</h4>
+                        <div class="skill-tags-v2">
+                            <span class="skill-tag">HTML/CSS</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">Next.js</span>
+                            <span class="skill-tag">Tailwind</span>
+                        </div>
+                    </div>
+                    <div class="skill-slide">
+                        <span class="skill-number">03</span>
+                        <h4 class="skill-category-title">Deploy & Control</h4>
+                        <div class="skill-tags-v2">
+                            <span class="skill-tag">Git/GitHub</span>
+                            <span class="skill-tag">Vercel</span>
+                        </div>
+                    </div>
+                    <div class="skill-slide">
+                        <span class="skill-number">04</span>
+                        <h4 class="skill-category-title">Video & Creative</h4>
+                        <div class="skill-tags-v2">
+                            <span class="skill-tag">Capcut</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Alight Motion</span>
+                        </div>
                     </div>
                 </div>
-                <span class="card-label bottom-label">DESIGNED LIVE</span>
-            </div>
 
-            <div class="bento-card box-building bg-white">
-                <div class="building-header">
-                    <i class="ph-fill ph-caret-right"></i> <span class="muted-text">CURRENTLY BUILDING IN</span>
-                </div>
-                <h4 class="building-title">Webflow & Framer</h4>
-                <div class="tech-pills">
-                    <span class="tech-pill">Figma</span>
-                    <span class="tech-pill">Webflow</span>
-                    <span class="tech-pill">Framer</span>
-                </div>
-                <div class="audio-bars">
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
-                    <div class="bar"></div>
+                <div class="skill-progress-dots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
                 </div>
             </div>
 
-            <div class="bento-card box-review bg-white">
-                <span class="card-label">REVIEW_07</span>
-                <div class="stars">
-                    <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-                </div>
-                <p class="review-text">"I'd put my site off for years because nothing ever felt like me. They nailed my voice instead of a designer's idea of it."</p>
-                <div class="reviewer">
-                    <img src="https://ui-avatars.com/api/?name=Dipak+Vadera&background=random&color=fff&rounded=true" alt="Dipak" class="reviewer-img">
-                    <span class="reviewer-info">DIPAK VADERA &bull; FULL TIME BACKPACKER</span>
-                </div>
+            <!-- Blok 3: GitHub Activity (Lebar 2 Kolom) -->
+            <div class="bento-card-v2 small-card github-card-wide bg-dark">
+                <span class="card-label dark-label" style="color: #64748b;">GITHUB.LOG</span>
+                
+                <a href="https://github.com/F4tihhAbr" target="_blank" class="github-content-link">
+                    <div class="github-content">
+                        <h4 class="github-title">Code Activity</h4>
+                        
+                        <div class="github-months">
+                            <span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span>
+                        </div>
+                        
+                        <div class="github-graph-wide" id="githubGraphWide"></div>
+                        
+                        <div class="github-footer-wide">
+                            <div class="github-stats-group">
+                                <span class="github-stats">180+ contributions</span>
+                                <span class="github-stats">Longest streak: 14 days</span>
+                            </div>
+                            <div class="github-legend">
+                                <span>Less</span>
+                                <div class="gh-cell-legend" data-level="0"></div>
+                                <div class="gh-cell-legend" data-level="1"></div>
+                                <div class="gh-cell-legend" data-level="2"></div>
+                                <div class="gh-cell-legend" data-level="3"></div>
+                                <div class="gh-cell-legend" data-level="4"></div>
+                                <span>More</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
             </div>
+            
         </div>
     </section>
 
@@ -276,7 +316,6 @@
         </div>
 
         <div class="contact-grid">
-            <!-- Left Column: Form Card -->
             <div class="form-card bg-white">
                 <div class="form-header-bar">
                     <div class="file-info">
@@ -316,7 +355,6 @@
                 </div>
             </div>
 
-            <!-- Right Column: Info Cards -->
             <div class="info-cards-col">
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> RATHER JUST TALK?</span>
