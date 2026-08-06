@@ -92,11 +92,13 @@ document.addEventListener("DOMContentLoaded", () => {
         function initParticles() {
             particleArray = [];
             ctx.fillStyle = 'white';
-            ctx.font = '900 130px Inter, sans-serif'; 
+            ctx.font = '900 135px Inter, sans-serif'; // Ukuran disesuaikan agar proporsional
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('IMPOSSIBLE', canvas.width / 2, canvas.height / 2 - 60);
-            ctx.fillText('TO IGNORE .', canvas.width / 2, canvas.height / 2 + 60);
+            
+            // Menggambar teks FATIH PORTFOLIO dalam dua baris
+            ctx.fillText('WHERE IDEAS', canvas.width / 2, canvas.height / 2 - 70);
+            ctx.fillText('TAKE SHAPE', canvas.width / 2, canvas.height / 2 + 70);
             
             const textCoordinates = ctx.getImageData(0, 0, canvas.width, canvas.height);
             ctx.clearRect(0, 0, canvas.width, canvas.height);

@@ -16,6 +16,14 @@
 </head>
 <body>
 
+    <!-- Kursor Kustom harus ada di Root paling awal untuk menghindari masalah z-index -->
+    <div class="custom-cursor" id="customCursor">
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
+            <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-label">You</div>
+    </div>
+
     <!-- Latar Belakang Langit Tetap & Generator Awan -->
     <div class="fixed-sky-background">
         <div class="cloud animated-cloud-1"></div>
@@ -39,7 +47,6 @@
                 </div>
             </div>
             
-            <!-- Penggaris akan di-generate di sini, dan backgroundnya berfungsi sebagai scroll progress -->
             <div class="ruler-wrapper" id="ruler-container">
                 <div class="scroll-progress-bar" id="scrollProgress"></div>
             </div>
@@ -48,42 +55,26 @@
 
     <!-- Main Navigation Pill (Floating) -->
     <div class="floating-nav-container" id="floatingNav">
-        <!-- Logo [F4T] yang tersembunyi secara default (akan muncul saat di top/hero section) -->
-        <div class="nav-logo" id="navLogo">[F4T]</div>
-        
-        <!-- Navigasi Menu -->
         <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
-                    <li><a href="#hero" class="active">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Work</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#hero" class="active"><span data-text="Home">Home</span></a></li>
+                    <li><a href="#about"><span data-text="About">About</span></a></li>
+                    <li><a href="#projects"><span data-text="Work">Work</span></a></li>
+                    <li><a href="#contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
         </div>
-        
-        <!-- Tombol Contact (Opsional, di kanan) -->
-        <a href="#contact" class="btn-dark contact-btn">Let's Talk</a>
     </div>
 
-    <!-- PENTING: Tambahkan id ke setiap section agar navigasi bisa melompat ke sana -->
-    <main class="hero-section" id="hero">
-        <!-- ... (Isi Hero Section sama seperti sebelumnya) ... -->
-
     <!-- Hero Section -->
-    <main class="hero-section">
-        <!-- Awan Latar Belakang (CSS Murni) -->
-        <div class="cloud cloud-1"></div>
-        <div class="cloud cloud-2"></div>
-        <div class="cloud cloud-3"></div>
-
+    <main class="hero-section" id="hero">
         <div class="hero-content">
-            <!-- Box Figma Atas -->
+            <!-- Box Figma Atas (Diperbarui) -->
             <div class="figma-box top-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                <p>Worked with 15+ <span class="yc-square">Y</span> Combinator companies</p>
+                <p><span class="yc-square">C</span>urrently building</p>
             </div>
 
             <!-- Canvas untuk Efek Partikel Teks -->
@@ -91,45 +82,34 @@
                 <canvas id="particleCanvas"></canvas>
             </div>
 
-            <!-- Box Figma Bawah -->
+            <!-- Box Figma Bawah (Diperbarui) -->
             <div class="figma-box bottom-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
                 
                 <div class="box-tags">
-                    <span class="tag blue">the tldr</span>
-                    <span class="tag red">WE DON'T DO FORGETTABLE *</span>
+                    <span class="tag blue">about me</span>
+                    <span class="tag red">CREATIVE PORTFOLIO *</span>
                 </div>
-                <p class="desc-text">Most brands you can scroll right past. The ones we build do this to your eyes.</p>
+                <p class="desc-text">A digital workspace showcasing my journey in user interface design and front-end web layout modification. I build clean, interactive, and user-centric experiences.</p>
             </div>
 
             <!-- Action Buttons -->
             <div class="hero-actions">
-                <a href="#" class="btn-primary">Book a call &rarr;</a>
-                <a href="#" class="btn-outline">See the work</a>
+                <a href="#contact" class="btn-primary">Book a call &rarr;</a>
+                <a href="#projects" class="btn-outline">See the work</a>
             </div>
-        </div>
-
-        <!-- Footer Texts (Sudut Kiri & Kanan Bawah) -->
-        <div class="bottom-corner-left">
-            <p>WORKING WORLDWIDE</p>
-            <p>NO OFFICE, ON PURPOSE</p>
-        </div>
-        <div class="bottom-corner-right">
-            <p>OPEN FOR 2026</p>
-            <p>YOUR TIMEZONE, HANDLED</p>
         </div>
     </main>
 
     <!-- About Section (Bento Grid) -->
-    <section class="about-section">
+    <section class="about-section" id="about">
         <div class="about-header">
             <span class="script-text">a little about us</span>
             <h2 class="about-title">WHAT'S UP</h2>
         </div>
         
         <div class="bento-grid">
-            <!-- Box 1: Statement -->
             <div class="bento-card box-statement bg-white">
                 <span class="card-label">STATEMENT.TXT</span>
                 <i class="ph-fill ph-quotes text-orange quote-icon"></i>
@@ -141,7 +121,6 @@
                 </div>
             </div>
 
-            <!-- Box 2: Metrics -->
             <div class="bento-card box-metrics bg-dark">
                 <span class="card-label dark-label">METRICS</span>
                 <div class="metric-item">
@@ -160,7 +139,6 @@
                 </div>
             </div>
 
-            <!-- Box 3: Capabilities -->
             <div class="bento-card box-capabilities bg-white">
                 <span class="card-label">CAPABILITIES</span>
                 <div class="pills-container">
@@ -173,7 +151,6 @@
                 </div>
             </div>
 
-            <!-- Box 4: Designed Live -->
             <div class="bento-card box-live bg-dark">
                 <div class="live-canvas">
                     <span class="blinking-cursor">|</span>
@@ -185,7 +162,6 @@
                 <span class="card-label bottom-label">DESIGNED LIVE</span>
             </div>
 
-            <!-- Box 5: Building In -->
             <div class="bento-card box-building bg-white">
                 <div class="building-header">
                     <i class="ph-fill ph-caret-right"></i> <span class="muted-text">CURRENTLY BUILDING IN</span>
@@ -204,7 +180,6 @@
                 </div>
             </div>
 
-            <!-- Box 6: Review -->
             <div class="bento-card box-review bg-white">
                 <span class="card-label">REVIEW_07</span>
                 <div class="stars">
@@ -220,11 +195,7 @@
     </section>
 
     <!-- Projects Section -->
-    <section class="projects-section">
-        <!-- Awan Hiasan -->
-        <div class="cloud cloud-4"></div>
-        <div class="cloud cloud-5"></div>
-
+    <section class="projects-section" id="projects">
         <div class="projects-header">
             <span class="script-text">selected work</span>
             <h2 class="projects-title">WORK THAT <span class="text-orange">EARNS</span> ITS KEEP</h2>
@@ -232,7 +203,6 @@
         </div>
 
         <div class="projects-grid">
-            <!-- Card 1: Kaelio -->
             <div class="project-card">
                 <div class="project-image-wrapper">
                     <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
@@ -247,8 +217,7 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Card 2: Harmonic Discovery -->
+            
             <div class="project-card">
                 <div class="project-image-wrapper">
                     <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
@@ -259,12 +228,10 @@
                     <div class="project-tags">
                         <span class="tag-pill">VC S21</span>
                         <span class="tag-pill">UI/UX</span>
-                        <span class="tag-pill">BIOTECH</span>
                     </div>
                 </div>
             </div>
-
-            <!-- Card 3: Jupiter -->
+            
             <div class="project-card">
                 <div class="project-image-wrapper">
                     <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
@@ -273,64 +240,29 @@
                 <div class="project-info">
                     <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
                     <div class="project-tags">
-                        <span class="tag-pill">VC S19</span>
-                        <span class="tag-pill">B2B</span>
                         <span class="tag-pill">COMMERCE</span>
                     </div>
                 </div>
             </div>
-
-            <!-- Card 4: CineDream -->
+            
             <div class="project-card">
                 <div class="project-image-wrapper">
                     <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-dark"></div>
+                    <div class="image-placeholder bg-gradient-light"></div>
                 </div>
                 <div class="project-info">
                     <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
                     <div class="project-tags">
-                        <span class="tag-pill">WEBFLOW</span>
                         <span class="tag-pill">SAAS</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 5: Catalyst AI -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-light"></div>
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Catalyst AI</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">WEBFLOW</span>
-                        <span class="tag-pill">AI</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 6: Langdock -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-light"></div>
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Langdock</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">UI/UX</span>
-                        <span class="tag-pill">AI</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact / Footer Section -->
-    <section class="contact-section">
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
         <div class="contact-header-wrapper">
-            <!-- Floating Pills -->
             <div class="floating-tag tag-top">
                 <span class="avatar-circle bg-orange">V</span> we read every single one <i class="ph-fill ph-sparkle"></i>
             </div>
@@ -344,7 +276,7 @@
         </div>
 
         <div class="contact-grid">
-            <!-- Left Column: Form Card (Figma Style) -->
+            <!-- Left Column: Form Card -->
             <div class="form-card bg-white">
                 <div class="form-header-bar">
                     <div class="file-info">
@@ -360,7 +292,6 @@
                 
                 <div class="form-body">
                     <p class="form-intro">Rough is fine. A messy idea today beats a polished brief in three weeks.</p>
-                    
                     <form id="contactForm" onsubmit="event.preventDefault();">
                         <div class="form-row">
                             <div class="input-group">
@@ -372,21 +303,14 @@
                                 <input type="email" placeholder="you@company.com" required>
                             </div>
                         </div>
-                        
-                        <div class="input-group">
-                            <label>COMPANY / LINK</label>
-                            <input type="text" placeholder="A site or handle we can peek at (optional)">
-                        </div>
-                        
                         <div class="input-group">
                             <label>THE BRIEF</label>
-                            <textarea placeholder="What are you building, who is it for, and roughly when does it need to be live? Budget and bullet points welcome. We'll take it from there." rows="4"></textarea>
+                            <textarea placeholder="What are you building, who is it for... We'll take it from there." rows="4"></textarea>
                             <i class="ph-bold ph-arrows-out resize-icon"></i>
                         </div>
-                        
                         <div class="form-footer">
                             <button type="submit" class="btn-primary">Send it <i class="ph-bold ph-arrow-up-right"></i></button>
-                            <p class="form-disclaimer">This is not a form that disappears into a CRM.<br>It lands straight in our inbox, and we read every one.</p>
+                            <p class="form-disclaimer">This is not a form that disappears into a CRM.<br>It lands straight in our inbox.</p>
                         </div>
                     </form>
                 </div>
@@ -394,27 +318,18 @@
 
             <!-- Right Column: Info Cards -->
             <div class="info-cards-col">
-                <!-- Card 1 -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> RATHER JUST TALK?</span>
                     <h3 class="info-title">Book a 30-minute call</h3>
-                    <p class="info-desc">We will talk through the idea, the timeline and the money, in plain language. No deck, no pressure, no invented urgency.</p>
+                    <p class="info-desc">We will talk through the idea, the timeline and the money, in plain language.</p>
                     <a href="#" class="link-action">Grab a slot <i class="ph-bold ph-arrow-up-right"></i></a>
                 </div>
                 
-                <!-- Card 2 -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> STILL LIKE EMAIL?</span>
                     <h3 class="info-title">hello@ohhmydesign.com</h3>
-                    <p class="info-desc">Lands with both of us at once. Forward a deck, paste a link, or just say hi and we will take it from there.</p>
+                    <p class="info-desc">Lands with both of us at once. Forward a deck, paste a link, or just say hi.</p>
                     <button class="btn-outline-small" id="copyEmailBtn">copy address</button>
-                </div>
-                
-                <!-- Card 3 -->
-                <div class="info-card bg-white">
-                    <span class="card-mono-label text-green"><span class="dot bg-green"></span> online, and taking work</span>
-                    <h3 class="info-title">Booking 1 to 2 projects for next month</h3>
-                    <p class="info-desc">Remote first, based on IST, happily overlapping with US and EU hours. We keep the list short on purpose.</p>
                 </div>
             </div>
         </div>
@@ -422,70 +337,20 @@
 
     <!-- Dark Footer Section -->
     <footer class="site-footer">
-        <!-- Latar belakang Grid Figma -->
         <div class="footer-grid-bg"></div>
-        
         <div class="footer-content-wrapper">
-            <!-- Top Bar Footer -->
             <div class="footer-top-bar">
                 <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
                 <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
             </div>
 
-            <!-- Main Footer Content -->
-            <div class="footer-main-content">
-                <!-- Left: CTA Area -->
-                <div class="footer-cta">
-                    <p class="cta-subtitle">HAVE AN IDEA WORTH BUILDING?</p>
-                    <a href="mailto:hello@ohhmydesign.com" class="cta-email">hello@ohhmydesign.com <i class="ph-bold ph-arrow-up-right text-orange"></i></a>
-                    <div class="cta-actions">
-                        <a href="#" class="btn-primary-orange">Book a discovery call &rarr;</a>
-                        <div class="availability-dark"><span class="pulse-dot"></span> available for projects</div>
-                    </div>
-                </div>
-
-                <!-- Right: Links Columns -->
-                <div class="footer-links-container">
-                    <div class="link-column">
-                        <h4>STUDIO</h4>
-                        <ul>
-                            <li><a href="#">About</a></li>
-                            <li><a href="#">Services</a></li>
-                            <li><a href="#">Work</a></li>
-                            <li><a href="#">Pricing</a></li>
-                            <li><a href="#">FAQ</a></li>
-                        </ul>
-                    </div>
-                    <div class="link-column">
-                        <h4>COMPANY</h4>
-                        <ul>
-                            <li><a href="#">Contact</a></li>
-                            <li><a href="#">Privacy</a></li>
-                            <li><a href="#">Terms</a></li>
-                        </ul>
-                    </div>
-                    <div class="link-column">
-                        <h4>CONNECT</h4>
-                        <ul>
-                            <li><a href="#">Instagram</a></li>
-                            <li><a href="#">LinkedIn</a></li>
-                            <li><a href="#">Behance</a></li>
-                            <li><a href="#">Email</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Giant Interactive Text -->
             <div class="giant-text-container">
                 <h1 class="giant-brand-text">
-                    <!-- Setiap huruf dibungkus span untuk efek hover individu -->
                     <span class="text-orange">O</span><span>h</span><span>h</span><span>M</span><span>y</span><span>D</span><span>e</span><span>s</span><span>i</span><span>g</span><span>n</span>
                 </h1>
             </div>
         </div>
 
-        <!-- Bottom Status Bar -->
         <div class="footer-bottom-bar">
             <div class="bottom-ruler"></div>
             <div class="bottom-status-content">
@@ -495,16 +360,6 @@
             </div>
         </div>
     </footer>
-
-    <!-- Custom Figma-Style Cursor -->
-    <div class="custom-cursor" id="customCursor">
-        <!-- Kursor panah biru presisi ala Figma menggunakan SVG -->
-        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
-            <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-        <!-- Label nama "You" dengan bentuk card ujung lancip -->
-        <div class="cursor-label">You</div>
-    </div>
 
     <script src="script.js"></script>
 </body>
