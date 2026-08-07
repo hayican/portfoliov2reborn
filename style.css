@@ -7,11 +7,23 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+    /* Base Colors */
     --color-orange: #f2552c;
     --color-dark: #12151b;
-    --color-toolbar-bg: #e5edf5;
-    --color-toolbar-border: #8ca3ba;
     --color-figma-blue: #3b82f6;
+    
+    /* Night Sky Palette (Midnight Blue Gradient) */
+    --sky-top: #050614; /* Biru dongker hampir hitam di zenith */
+    --sky-mid: #101432; /* Biru malam di tengah */
+    --sky-bottom: #1c234a; /* Indigo redup di ufuk/horizon */
+
+    /* Warna Awan di Malam Hari (Gelap transparan) */
+    --cloud-warm: rgba(43, 53, 99, 0.4);
+    --cloud-shadow: rgba(14, 18, 43, 0.7);
+    
+    --silhouette: #0a0c1a;
+    --sky-text: #e2e8f0; /* Off-white, lebih ramah di mata daripada putih murni */
+    --moon-glow: rgba(226, 232, 240, 0.15); /* Cahaya bulan/bintang redup */
     
     --font-mono: 'Space Mono', monospace;
     --font-sans: 'Inter', sans-serif;
@@ -27,11 +39,29 @@ body {
 /* KURSOR PALING PRIORITAS HARUS DI ATAS SEGALA HAL */
 * { cursor: none !important; }
 
+/* Efek Kursor saat mode Dragging (Di Project Section) */
+.custom-cursor.is-dragging .cursor-arrow { display: none; }
+.custom-cursor.is-dragging .cursor-label {
+    background-color: #1e293b;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 999px;
+    margin: 0;
+    transform: translate(-50%, -50%); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+.custom-cursor.is-dragging-active .cursor-label {
+    transform: translate(-50%, -50%) scale(0.9);
+    background-color: var(--color-orange); 
+}
+
 .custom-cursor {
     position: fixed;
     top: 0; left: 0;
     pointer-events: none; 
-    z-index: 999999999; /* Z-INDEX Maksimal Mutlak */
+    z-index: 999999999; 
     display: flex; flex-direction: column; align-items: flex-start;
     will-change: transform; 
 }
@@ -49,28 +79,66 @@ body {
     margin-left: 14px; margin-top: -8px;
     box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
     letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: transform 0.1s, background-color 0.2s; 
 }
 
 /* ==========================================================================
-   2. BACKGROUND
+   2. BACKGROUND NIGHT SKY & CLOUDS
    ========================================================================== */
 .fixed-sky-background {
     position: fixed;
     top: 0; left: 0; width: 100vw; height: 100vh;
-    background: linear-gradient(180deg, #4ea3e6 0%, #7abbee 40%, #9bcff4 100%);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%);
     z-index: -10; 
     overflow: hidden; pointer-events: none;
 }
 
-.cloud { position: absolute; background: white; border-radius: 100px; filter: blur(14px); opacity: 0.55; animation: moveCloud linear infinite; }
-.cloud::before, .cloud::after { content: ''; position: absolute; background: white; border-radius: 50%; }
+/* --- ANIMASI BINTANG (TWINKLING STARS) --- */
+#stars-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0; /* Di bawah awan */
+}
+
+.star {
+    position: absolute;
+    background-color: #ffffff;
+    border-radius: 50%;
+    animation: twinkle infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 6px rgba(255, 255, 255, 0.8); }
+    100% { opacity: 0.1; transform: scale(0.8); }
+}
+
+/* --- AWAN --- */
+.cloud { 
+    position: absolute; 
+    background: linear-gradient(135deg, var(--cloud-warm) 0%, var(--cloud-shadow) 100%); 
+    border-radius: 100px; 
+    filter: blur(8px); 
+    opacity: 0.7; /* Awan malam lebih redup */
+    animation: moveCloud linear infinite; 
+    z-index: 1; /* Di atas bintang */
+}
+.cloud::before, .cloud::after { 
+    content: ''; 
+    position: absolute; 
+    background: linear-gradient(135deg, var(--cloud-warm) 0%, var(--cloud-shadow) 100%); 
+    border-radius: 50%; 
+}
 @keyframes moveCloud { 0% { transform: translateX(-400px); } 100% { transform: translateX(100vw); } }
 
 .animated-cloud-1 { width: 150px; height: 50px; top: 15%; animation-duration: 45s; animation-delay: -10s; }
 .animated-cloud-1::before { width: 70px; height: 70px; top: -30px; left: 20px; }
 .animated-cloud-1::after { width: 50px; height: 50px; top: -20px; right: 20px; }
 
-.animated-cloud-2 { width: 250px; height: 80px; top: 40%; animation-duration: 65s; animation-delay: -35s; opacity: 0.4; filter: blur(18px); }
+.animated-cloud-2 { width: 250px; height: 80px; top: 40%; animation-duration: 65s; animation-delay: -35s; opacity: 0.4; filter: blur(14px); }
 .animated-cloud-2::before { width: 100px; height: 100px; top: -40px; left: 40px; }
 .animated-cloud-2::after { width: 80px; height: 80px; top: -30px; right: 40px; }
 
@@ -78,7 +146,7 @@ body {
 .animated-cloud-3::before { width: 90px; height: 90px; top: -40px; left: 30px; }
 .animated-cloud-3::after { width: 70px; height: 70px; top: -30px; right: 30px; }
 
-.animated-cloud-4 { width: 320px; height: 100px; top: 25%; animation-duration: 80s; animation-delay: -60s; opacity: 0.35; filter: blur(20px); }
+.animated-cloud-4 { width: 320px; height: 100px; top: 25%; animation-duration: 80s; animation-delay: -60s; opacity: 0.35; filter: blur(16px); }
 .animated-cloud-4::before { width: 140px; height: 140px; top: -60px; left: 60px; }
 .animated-cloud-4::after { width: 110px; height: 110px; top: -40px; right: 60px; }
 
@@ -86,96 +154,102 @@ body {
 .animated-cloud-5::before { width: 80px; height: 80px; top: -35px; left: 25px; }
 .animated-cloud-5::after { width: 60px; height: 60px; top: -25px; right: 25px; }
 
+/* Moon Glow Background Effect (Pengganti Sun Glow) */
+.moon-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--moon-glow) 0%, transparent 60%);
+    filter: blur(50px);
+    z-index: -1;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
 /* ==========================================================================
-   3. HEADER & RULER
+   3. HEADER & RULER (DARK GLASSMORPHISM)
    ========================================================================== */
 .app-header { position: fixed; top: 0; width: 100%; z-index: 100; }
 
 .top-toolbar { 
     display: flex; align-items: center; 
-    background-color: rgba(255, 255, 255, 0.25); 
+    background-color: rgba(26, 18, 36, 0.35); 
     backdrop-filter: blur(12px); 
-    border-bottom: 1px solid rgba(140, 163, 186, 0.5); 
+    border-bottom: 1px solid rgba(245, 239, 224, 0.15); 
     height: 32px; font-family: var(--font-mono); font-size: 11px; 
+    color: var(--sky-text);
 }
 
-.toolbar-left { display: flex; align-items: center; height: 100%; background-color: rgba(255, 255, 255, 0.8); }
-.brand-logo { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-right: 1px solid var(--color-toolbar-border); height: 100%; font-weight: 700; color: var(--color-dark); }
-.f4-logo { background-color: var(--color-dark); color: white; border-radius: 4px; font-family: var(--font-sans); font-weight: 900; font-size: 11px; padding: 2px 6px; letter-spacing: 0; }
+.toolbar-left { display: flex; align-items: center; height: 100%; background-color: rgba(26, 18, 36, 0.5); }
+.brand-logo { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-right: 1px solid rgba(245, 239, 224, 0.15); height: 100%; font-weight: 700; color: var(--sky-text); }
+.f4-logo { background-color: var(--sky-text); color: var(--color-dark); border-radius: 4px; font-family: var(--font-sans); font-weight: 900; font-size: 11px; padding: 2px 6px; letter-spacing: 0; }
 .brand-text { font-weight: 800; }
 
 .ruler-wrapper { display: flex; flex-grow: 1; height: 100%; overflow: hidden; position: relative; }
 .scroll-progress-bar { 
     position: absolute; top: 0; left: 0; height: 100%; width: 0%; 
-    background-color: rgba(242, 85, 44, 0.65); 
+    background-color: rgba(255, 217, 142, 0.65); 
     border-right: 4px solid var(--color-orange); 
     z-index: 1; transition: width 0.1s linear; 
 }
 .ruler-segment { min-width: 100px; height: 100%; position: relative; z-index: 2; } 
-.ruler-number { position: absolute; top: 2px; left: 4px; color: #1e293b; font-size: 9px; font-weight: 700; }
-.ruler-ticks { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-linear-gradient(to right, transparent, transparent 9px, rgba(30, 41, 59, 0.3) 9px, rgba(30, 41, 59, 0.3) 10px); }
+.ruler-number { position: absolute; top: 2px; left: 4px; color: var(--sky-text); font-size: 9px; font-weight: 700; opacity: 0.8; }
+.ruler-ticks { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-linear-gradient(to right, transparent, transparent 9px, rgba(245, 239, 224, 0.3) 9px, rgba(245, 239, 224, 0.3) 10px); }
 
 /* ==========================================================================
    4. NAVIGASI MELAYANG (FLOATING NAVBAR)
    ========================================================================== */
 .floating-nav-container { 
-    position: fixed; 
-    top: 50px; 
-    width: 100%; 
-    padding: 0 20px; 
-    z-index: 90; 
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
+    position: fixed; top: 50px; width: 100%; padding: 0 40px; z-index: 90; 
+    display: flex; justify-content: center; align-items: center; 
     transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s ease; 
 }
 
-/* Sembunyi/Muncul saat Scroll */
 .floating-nav-container.scrolled { transform: translateY(-100px); opacity: 0; pointer-events: none; }
 .floating-nav-container.scrolling-up { transform: translateY(0); opacity: 1; pointer-events: auto; }
 
-/* Desain Pil Menu */
-.floating-pill { background-color: #ffffff; border-radius: 999px; display: flex; align-items: center; box-shadow: 0 15px 40px rgba(0,0,0,0.1); }
+.floating-pill { 
+    background-color: rgba(26, 18, 36, 0.45); 
+    backdrop-filter: blur(16px); 
+    border: 1px solid rgba(245, 239, 224, 0.15); 
+    border-radius: 999px; display: flex; align-items: center; 
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3); 
+}
 .nav-menu-pill { padding: 12px 16px 12px 32px; }
-.main-nav ul { display: flex; list-style: none; gap: 40px; align-items: center; }
+.main-nav ul { display: flex; list-style: none; gap: 40px; align-items: center; margin: 0; padding: 0; }
 
-/* Animasi Hover Marquee */
-.main-nav a { 
-    text-decoration: none; color: var(--color-dark); font-size: 16px; font-weight: 700; 
-    display: inline-flex; overflow: hidden; vertical-align: middle; cursor: none; 
-}
+.main-nav a { text-decoration: none; color: var(--sky-text); font-size: 16px; font-weight: 700; display: inline-flex; overflow: hidden; vertical-align: middle; cursor: none; }
 .main-nav a span { display: inline-block; position: relative; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); color: inherit; }
-.main-nav a span::after {
-    content: attr(data-text); position: absolute; top: 100%; left: 0; width: 100%; height: 100%;
-    display: flex; justify-content: center; align-items: center; color: var(--color-orange); 
-}
+.main-nav a span::after { content: attr(data-text); position: absolute; top: 100%; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; color: var(--color-orange); }
 .main-nav a:hover span { transform: translateY(-100%); }
 .main-nav a.active span { color: var(--color-orange); }
 
-/* Khusus Tombol Contact */
-.main-nav a.nav-contact-btn { background-color: var(--color-dark); border-radius: 999px; transition: background-color 0.4s ease; }
-.main-nav a.nav-contact-btn span { padding: 12px 28px; color: white; }
-.main-nav a.nav-contact-btn span::after { color: white; padding: 12px 28px; box-sizing: border-box; }
+/* Tombol Contact di Navbar */
+.main-nav a.nav-contact-btn { background-color: var(--sky-text); border-radius: 999px; transition: background-color 0.4s ease; }
+.main-nav a.nav-contact-btn span { padding: 12px 28px; color: var(--color-dark); }
+.main-nav a.nav-contact-btn span::after { color: var(--color-dark); padding: 12px 28px; box-sizing: border-box; }
 .main-nav a.nav-contact-btn:hover, .main-nav a.nav-contact-btn.active { background-color: var(--color-orange); }
 
 /* ==========================================================================
    5. HERO SECTION
    ========================================================================== */
 .hero-section { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding-top: 150px; position: relative; scroll-margin-top: 100px; }
-.hero-content { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+.hero-content { display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; position: relative; }
 
-.figma-box { position: relative; border: 1px dashed var(--color-figma-blue); padding: 8px 16px; background: rgba(255,255,255,0.4); backdrop-filter: blur(4px); font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--color-dark); text-align: center; }
-.figma-handle { position: absolute; width: 6px; height: 6px; background: white; border: 1px solid var(--color-figma-blue); }
+.figma-box { position: relative; border: 1px dashed rgba(245, 239, 224, 0.3); padding: 8px 16px; background: rgba(26, 18, 36, 0.4); backdrop-filter: blur(4px); font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--sky-text); text-align: center; }
+.figma-handle { position: absolute; width: 6px; height: 6px; background: var(--sky-text); border: 1px solid rgba(245, 239, 224, 0.5); }
 .nw { top: -3px; left: -3px; } .ne { top: -3px; right: -3px; } .sw { bottom: -3px; left: -3px; } .se { bottom: -3px; right: -3px; }
 
 .top-box { margin-bottom: 20px; padding: 6px 14px; display: inline-block; }
 .yc-square { background-color: var(--color-orange); color: white; padding: 1px 4px; border-radius: 2px; margin: 0 4px 0 0; }
-.bottom-box { margin-top: -10px; max-width: 400px; padding: 16px; border-color: rgba(59, 130, 246, 0.5); }
+.bottom-box { margin-top: -10px; max-width: 400px; padding: 16px; border-color: rgba(245, 239, 224, 0.3); }
 .box-tags { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; font-size: 9px; }
 .tag { padding: 4px 8px; border-radius: 4px; }
 .tag.blue { background-color: var(--color-figma-blue); color: white; }
 .tag.red { color: var(--color-orange); letter-spacing: 1px; }
-.desc-text { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.5; color: #1e293b; }
+.desc-text { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--sky-text); opacity: 0.9; }
 
 .particle-text-container { margin-bottom: 20px; position: relative; width: 1000px; height: 350px; display: flex; justify-content: center; align-items: center; }
 canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
@@ -183,8 +257,8 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .hero-actions { display: flex; gap: 16px; margin-top: 30px; }
 .btn-primary { background-color: var(--color-orange); color: white; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(242, 85, 44, 0.3); transition: transform 0.2s; cursor: none; }
 .btn-primary:hover { transform: translateY(-2px); }
-.btn-outline { background-color: transparent; border: 1px solid var(--color-dark); color: var(--color-dark); text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background 0.2s; cursor: none; }
-.btn-outline:hover { background: rgba(0,0,0,0.05); }
+.btn-outline { background-color: rgba(26, 18, 36, 0.35); border: 1px solid rgba(245, 239, 224, 0.3); color: var(--sky-text); backdrop-filter: blur(8px); text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background 0.2s; cursor: none; }
+.btn-outline:hover { background: rgba(245, 239, 224, 0.1); }
 
 /* ==========================================================================
    6. ABOUT SECTION (BENTO GRID V2)
@@ -192,16 +266,16 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .about-section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; position: relative; scroll-margin-top: 100px;}
 .about-header { text-align: center; margin-bottom: 40px; }
 .script-text { font-family: 'Caveat', cursive; color: var(--color-orange); font-size: 24px; letter-spacing: 1px; }
-.about-title { font-size: 48px; font-weight: 900; color: var(--color-dark); letter-spacing: -1px; margin-top: -5px; }
+.about-title { font-size: 48px; font-weight: 900; color: var(--sky-text); letter-spacing: -1px; margin-top: -5px; }
 
 /* Grid Dasar: 4 Kolom */
 .bento-grid-v2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
 /* Base Card Style */
-.bento-card-v2 { border-radius: 24px; padding: 32px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; display: flex; flex-direction: column; }
-.bento-card-v2:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.bento-card-v2 { border-radius: 24px; padding: 32px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.25); transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; display: flex; flex-direction: column; }
+.bento-card-v2:hover { transform: translateY(-5px); box-shadow: 0 20px 45px rgba(0,0,0,0.35); }
 
-/* Latar Belakang */
+/* Latar Belakang Kotak Bento */
 .bg-white { background-color: #ffffff; } 
 .bg-dark { background-color: #1a1e23; color: white; }
 
@@ -229,99 +303,21 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 /* =========================================
    USELESS BUTTON CARD (EASTER EGG)
    ========================================= */
-.useless-card {
-    grid-column: span 1;
-    position: relative;
-    overflow: hidden; /* Penting agar emoji tidak keluar dari kotak saat melayang */
-}
+.useless-card { grid-column: span 1; position: relative; overflow: hidden; }
+.useless-content { margin-top: 16px; position: relative; z-index: 2; }
+.useless-title { font-family: 'Archivo Black', sans-serif; font-size: 18px; color: var(--color-dark); line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+.useless-desc { font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: #64748b; line-height: 1.4; font-weight: 500; }
+.useless-footer { margin-top: auto; position: relative; z-index: 2; }
+.btn-poke { background-color: var(--color-orange); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; cursor: none; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s; }
+.btn-poke:hover { transform: translateY(-2px); background-color: #d84315; }
+.btn-poke:active { transform: translateY(2px) scale(0.95); }
 
-.useless-content {
-    margin-top: 16px;
-    position: relative;
-    z-index: 2;
-}
+.emoji-popup { position: absolute; font-size: 40px; pointer-events: none; z-index: 1; animation: popUpBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fadeOutUp 1.2s ease-in forwards 0.5s; }
+@keyframes popUpBounce { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes fadeOutUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-60px) scale(1.1); opacity: 0; } }
+.card-shake { animation: shakeEffect 0.3s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes shakeEffect { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-4px) rotate(-1deg); } 40%, 80% { transform: translateX(4px) rotate(1deg); } }
 
-.useless-title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 18px; /* Disesuaikan agar muat 2 baris rapi */
-    color: var(--color-dark);
-    line-height: 1.1;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-}
-
-.useless-desc {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    color: #64748b;
-    line-height: 1.4;
-    font-weight: 500;
-}
-
-.useless-footer {
-    margin-top: auto;
-    position: relative;
-    z-index: 2;
-}
-
-.btn-poke {
-    background-color: var(--color-orange);
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 13px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    cursor: none;
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
-}
-
-.btn-poke:hover {
-    transform: translateY(-2px);
-    background-color: #d84315;
-}
-
-.btn-poke:active {
-    transform: translateY(2px) scale(0.95);
-}
-
-/* =========================================
-   ANIMASI EASTER EGG (EMOJI & SHAKE)
-   ========================================= */
-.emoji-popup {
-    position: absolute;
-    font-size: 40px;
-    pointer-events: none; /* Agar tidak menghalangi klik berikutnya */
-    z-index: 1;
-    /* Menjalankan pop-up mental, lalu ditutup dengan melayang ke atas sambil menghilang */
-    animation: popUpBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fadeOutUp 1.2s ease-in forwards 0.5s;
-}
-
-@keyframes popUpBounce {
-    0% { transform: scale(0); opacity: 0; }
-    80% { transform: scale(1.2); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes fadeOutUp {
-    0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-60px) scale(1.1); opacity: 0; }
-}
-
-/* Efek getar kecil pada seluruh kotak saat ditekan */
-.card-shake {
-    animation: shakeEffect 0.3s cubic-bezier(.36,.07,.19,.97) both;
-}
-
-@keyframes shakeEffect {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-4px) rotate(-1deg); }
-    40%, 80% { transform: translateX(4px) rotate(1deg); }
-}
 /* SKILLS CARD (AUTO-CYCLING) - LIGHT THEME */
 .skill-stack-card { font-family: 'Space Grotesk', sans-serif; grid-column: span 1; }
 .skill-cycle-container { position: relative; flex-grow: 1; margin-top: 24px; width: 100%; }
@@ -387,49 +383,193 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 }
 
 /* ==========================================================================
-   7. PROJECTS SECTION
+   7. PROJECTS SECTION (INFINITE LANDSCAPE COVERFLOW CAROUSEL)
    ========================================================================== */
-.projects-section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; position: relative; scroll-margin-top: 80px;}
-.projects-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; }
-.projects-title { font-size: 56px; font-weight: 900; color: var(--color-dark); letter-spacing: -2px; margin-top: -10px; }
-.projects-desc { font-size: 15px; color: #334155; line-height: 1.6; max-width: 580px; margin: 20px auto 0; font-weight: 500; }
+.projects-section { 
+    padding: 80px 0 120px 0; 
+    position: relative; 
+    z-index: 50; 
+    overflow: hidden; 
+}
 
-.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.project-card { background-color: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 20px; padding: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;}
-.project-card:hover { transform: translateY(-10px) scale(1.01); box-shadow: 0 30px 60px rgba(0,0,0,0.1); background-color: rgba(255, 255, 255, 0.9); }
+.projects-header-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 40px;
+    position: relative;
+    z-index: 10;
+}
 
-.project-image-wrapper { position: relative; width: 100%; height: 380px; border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+.projects-header { text-align: center; margin-bottom: 40px; position: relative; z-index: 2; }
+.projects-title { font-size: 56px; font-weight: 900; color: var(--sky-text); letter-spacing: -2px; margin-top: -10px; text-transform: uppercase; }
+.projects-desc { font-size: 15px; color: var(--sky-text); line-height: 1.6; max-width: 580px; margin: 20px auto 0; font-weight: 500; opacity: 0.9; }
+
+/* Wrapper Drag & Disable Select */
+.carousel-outer-wrapper { 
+    width: 100%; 
+    position: relative; 
+    margin-top: 20px; 
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+/* Container utama (Kaca jendela) */
+.infinite-carousel-container {
+    width: 100%;
+    height: 58vh; /* Tinggi proporsional lanskap */
+    min-height: 480px;
+    max-height: 620px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1500px; 
+}
+
+/* Track sebagai poros referensi */
+.infinite-track {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Desain Kartu Lanskap Besar (Posisi dikontrol mutlak oleh JS) */
+.infinite-card {
+    position: absolute;
+    /* Kartu Lanskap Besar: Memakan 62vw dari lebar layar */
+    width: 62vw; 
+    max-width: 850px;
+    min-width: 340px;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+                filter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform, opacity;
+    /* Disable interaksi bawaan browser pada elemen anak saat drag */
+    pointer-events: none; 
+}
+
+/* Elemen anak pada kartu aktif dapat diinteraksi */
+.infinite-card.center-card { pointer-events: auto; z-index: 10; }
+.infinite-card.center-card * { pointer-events: auto; }
+
+/* Desain Kartu Asli */
+.project-card { 
+    width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.95); 
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.5); 
+    border-radius: 28px; 
+    padding: 20px; 
+    display: flex; flex-direction: column;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+    transition: box-shadow 0.6s ease;
+}
+
+/* Bayangan dominan HANYA untuk kartu di tengah */
+.infinite-card.center-card .project-card {
+    box-shadow: 0 40px 90px rgba(0,0,0,0.35); 
+    border-color: rgba(255, 255, 255, 0.95);
+}
+
+.project-image-wrapper { position: relative; width: 100%; flex-grow: 1; border-radius: 18px; overflow: hidden; margin-bottom: 20px; }
 .image-placeholder { width: 100%; height: 100%; }
 .bg-gradient-dark { background: radial-gradient(circle at center, #2d3748 0%, #0f172a 100%); }
 .bg-gradient-light { background: radial-gradient(circle at center, #f8fafc 0%, #cbd5e1 100%); }
 
-.live-badge { position: absolute; top: 16px; left: 16px; background-color: rgba(18, 21, 27, 0.85); backdrop-filter: blur(4px); color: white; font-family: var(--font-mono); font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 999px; display: flex; align-items: center; gap: 6px; z-index: 2; border: 1px solid rgba(255,255,255,0.1); }
-.project-info { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 8px 8px; }
-.project-title { font-size: 22px; font-weight: 800; color: var(--color-dark); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px; }
-.orange-square { width: 6px; height: 6px; background-color: var(--color-orange); border-radius: 1px; }
-.project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag-pill { background-color: rgba(241, 245, 249, 0.8); color: #64748b; font-family: var(--font-mono); font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
+.live-badge { position: absolute; top: 20px; left: 20px; background-color: rgba(18, 21, 27, 0.85); backdrop-filter: blur(4px); color: white; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 999px; display: flex; align-items: center; gap: 6px; z-index: 2; border: 1px solid rgba(255,255,255,0.1); }
+.project-info { display: flex; justify-content: space-between; align-items: center; padding: 0 8px 8px 8px; height: 40px; flex-shrink: 0; }
+.project-title { font-size: 26px; font-weight: 800; color: var(--color-dark); display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; }
+.orange-square { width: 8px; height: 8px; background-color: var(--color-orange); border-radius: 2px; }
+.project-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag-pill { background-color: rgba(241, 245, 249, 0.8); color: #64748b; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Control Bawah (Navigasi Button & Progress) */
+.carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 40px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 20;
+}
+
+.carousel-btn {
+    background: rgba(26, 18, 36, 0.35);
+    border: 1px solid rgba(245, 239, 224, 0.3);
+    color: var(--sky-text);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: none;
+    transition: background 0.2s, transform 0.2s, border-color 0.2s;
+}
+.carousel-btn:hover { 
+    background: var(--color-orange); 
+    border-color: var(--color-orange); 
+    color: white;
+    transform: scale(1.05); 
+}
+
+/* Progress Bar */
+.carousel-progress {
+    width: 320px;
+    height: 12px;
+    background: rgba(26, 18, 36, 0.5); 
+    border-radius: 12px;
+    position: relative;
+    border: 1px solid rgba(245, 239, 224, 0.1);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+.progress-bar-indicator {
+    height: 100%;
+    background: var(--color-orange); 
+    width: 25%; /* 1 dari 4 kartu = 25% */
+    border-radius: 12px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 12px rgba(242, 85, 44, 0.6); 
+    transform: translateX(0%); 
+}
+
+@media (max-width: 768px) {
+    .infinite-card { width: 82vw; }
+    .project-title { font-size: 20px; }
+    .carousel-progress { width: 180px; }
+    .infinite-carousel-container { height: 48vh; min-height: 380px; }
+}
 
 /* ==========================================================================
    8. CONTACT SECTION
    ========================================================================== */
 .contact-section { padding: 120px 40px; max-width: 1200px; margin: 0 auto; position: relative; scroll-margin-top: 80px;}
 .contact-header-wrapper { position: relative; max-width: 800px; margin-bottom: 60px; }
-.contact-title { font-size: 64px; font-weight: 900; color: var(--color-dark); letter-spacing: -2px; line-height: 1; margin-top: 10px; margin-bottom: 24px; }
-.contact-desc { font-size: 18px; color: #334155; line-height: 1.6; max-width: 550px; }
+.contact-title { font-size: 64px; font-weight: 900; color: var(--sky-text); letter-spacing: -2px; line-height: 1; width: max-content; margin-top: 10px; margin-bottom: 24px; }
+.contact-desc { font-size: 18px; color: var(--sky-text); line-height: 1.6; max-width: 550px; opacity: 0.9; }
 
-.floating-tag { position: absolute; background: white; padding: 6px 14px 6px 6px; border-radius: 999px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--color-dark); box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
-.tag-top { top: -20px; right: 0; } .tag-mid { top: 70px; right: 50px; }
+/* Teks span text-orange khusus untuk background senja kita gunakan sun-glow agar cerah */
+.contact-title .text-orange { color: var(--color-orange); } /* Kembali ke orange untuk kontras di contact */
+
 .avatar-circle { width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; font-size: 12px; font-weight: 700; }
 .bg-orange { background-color: var(--color-orange); } .bg-blue { background-color: #3b82f6; } .bg-green { background-color: #22c55e; }
 
 .contact-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; }
-.form-card { border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+.form-card { border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
 .form-header-bar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #f1f5f9; }
 .file-info { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
 .figma-icon-orange { width: 14px; height: 14px; background-color: var(--color-orange); border-radius: 3px; }
 .draft-tag { border: 1px solid #cbd5e1; color: #64748b; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
-.avatars { display: flex; gap: -5px; } .avatars .avatar-circle { border: 2px solid white; margin-left: -8px; }
+.avatars { display: flex; gap: -5px; } 
 
 .form-body { padding: 40px; }
 .form-intro { font-size: 14px; color: #475569; margin-bottom: 30px; }
@@ -441,20 +581,16 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .resize-icon { position: absolute; bottom: 12px; right: 12px; color: #94a3b8; }
 .form-footer { display: flex; align-items: center; gap: 20px; margin-top: 10px; }
 .form-footer .btn-primary { display: flex; align-items: center; gap: 8px; border: none; cursor: none; }
-.form-disclaimer { font-family: var(--font-mono); font-size: 11px; color: #94a3b8; line-height: 1.5; }
 
 .info-cards-col { display: flex; flex-direction: column; gap: 16px; justify-content: space-between; }
-.info-card { padding: 24px 32px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.info-card { padding: 24px 32px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.25); flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .card-mono-label { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; }
 .dot { width: 8px; height: 8px; border-radius: 50%; }
 .text-green { color: #22c55e; }
 
-/* Ukuran Font baru untuk 3 Kotak */
 .info-title-small { font-size: 20px; font-weight: 800; color: var(--color-dark); margin-bottom: 8px; letter-spacing: -0.5px; }
 .info-desc-small { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 16px; margin-top: 0; }
 
-.link-action { font-size: 14px; font-weight: 700; color: var(--color-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s; cursor: none; }
-.link-action:hover { color: var(--color-orange); }
 .btn-outline-small { background: transparent; border: 1px solid #93c5fd; color: #3b82f6; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: none; transition: all 0.2s; margin-top: auto; }
 .btn-outline-small:hover { background: #eff6ff; }
 .btn-outline-small.success { background: #22c55e; border-color: #22c55e; color: white; }
@@ -532,6 +668,42 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .footer-nav-group a i { font-size: 14px; color: #64748b; transition: color 0.2s; }
 .footer-nav-group a:hover { color: var(--color-orange); transform: translateX(5px); }
 .footer-nav-group a:hover i { color: var(--color-orange); }
+
+/* Text Merek Bawah (Diperbesar & Background Radius) */
+.giant-text-container-v2 { 
+    width: 100%; 
+    overflow: hidden; 
+    padding: 30px; 
+    margin-top: auto; 
+    background-color: rgba(255, 255, 255, 0.03); 
+    border: 1px solid rgba(255, 255, 255, 0.05); 
+    border-radius: 40px; 
+    display: flex;
+    justify-content: center; 
+}
+
+.giant-brand-text-v2 { 
+    font-size: 22vw; 
+    font-weight: 900; 
+    letter-spacing: -0.06em; 
+    line-height: 0.75; 
+    margin: 0; 
+    text-align: center; 
+    white-space: nowrap; 
+    color: rgba(255, 255, 255, 0.08); 
+    text-transform: uppercase; 
+}
+
+.giant-brand-text-v2 span { 
+    display: inline-block; 
+    transition: color 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    cursor: none; 
+}
+
+.giant-brand-text-v2 span:hover { 
+    color: white; 
+    transform: translateY(-2vw); 
+}
 
 /* Bottom Bar */
 .footer-bottom-bar { position: relative; z-index: 2; margin-top: 20px; }

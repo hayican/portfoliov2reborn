@@ -1,4 +1,40 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+    // --- 0. GENERATOR BINTANG MALAM HARIAN (NIGHT SKY) ---
+    const starsContainer = document.getElementById('stars-container');
+    if (starsContainer) {
+        const numStars = 150; // Total titik bintang yang akan disebar di layar
+        
+        for (let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Posisi acak (0% - 100% tinggi/lebar viewport)
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Ukuran bervariasi (1px sampai 2.5px) menciptakan ilusi kedalaman ruang
+            const size = Math.random() * 1.5 + 1; 
+            
+            // Durasi kedap-kedip (2s - 5s) & Jeda acak agar tidak serentak
+            const duration = Math.random() * 3 + 2; 
+            const delay = Math.random() * 5; 
+            
+            star.style.left = `${x}vw`;
+            star.style.top = `${y}vh`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDuration = `${duration}s`;
+            star.style.animationDelay = `${delay}s`;
+            
+            // Bintang di bagian atas/tengah lebih terang, di ufuk bawah sedikit pudar atmosfer
+            if (y > 70) {
+                star.style.opacity = Math.random() * 0.4; // Redup
+            }
+            
+            starsContainer.appendChild(star);
+        }
+    }
     
     // --- 1. GENERATOR PENGGARIS & JAM HEADER ---
     const rulerContainer = document.getElementById("ruler-container");
@@ -106,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
             for (let y = 0, y2 = textCoordinates.height; y < y2; y += 4) {
                 for (let x = 0, x2 = textCoordinates.width; x < x2; x += 4) {
                     if (textCoordinates.data[(y * 4 * textCoordinates.width) + (x * 4) + 3] > 128) {
-                        let color = (x + y) % 8 < 4 ? '#f2552c' : '#12151b';
+                        let color = (x + y) % 8 < 4 ? '#f2552c' : '#F5EFE0';
                         particleArray.push(new Particle(x, y, color));
                     }
                 }
@@ -438,5 +474,149 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }, 2100);
         });
+    }
+
+    // --- 13. INFINITE COVERFLOW CAROUSEL (DRAG & BUTTONS) ---
+    const carouselArea = document.getElementById('carouselDragArea');
+    const cards = document.querySelectorAll('.infinite-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressIndicator = document.getElementById('progressIndicator');
+    
+    // Cursor elements
+    const customCursorEl = document.getElementById('customCursor');
+    const cursorLabelEl = document.getElementById('cursorLabel');
+
+    if (carouselArea && cards.length > 0) {
+        
+        // Status State Carousel
+        let currentIndex = 0; // Kartu mana yang sedang di tengah (0, 1, 2, 3)
+        const totalCards = cards.length;
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        
+        // Fungsi utama mengatur posisi setiap kartu (Infinite Illusion)
+        const updateCarouselLayout = () => {
+            cards.forEach((card, i) => {
+                // Menentukan jarak index kartu ini dengan index yang sedang aktif di tengah
+                // Kita gunakan rumus modulo agar indexnya "melingkar" (Infinite)
+                let diff = (i - currentIndex) % totalCards;
+                
+                // Penyesuaian agar diff selalu berada di range yang tepat (misal: -1, 0, 1, 2)
+                // Jika totalCards = 4, maka diff akan berkisar antara -1 (kiri) sampai 2 (tersembunyi)
+                if (diff < -Math.floor(totalCards / 2)) diff += totalCards;
+                if (diff > Math.floor(totalCards / 2)) diff -= totalCards;
+
+                // Reset semua kelas
+                card.classList.remove('center-card');
+                
+                // APLIKASIKAN GAYA BERDASARKAN POSISI (DIFF)
+                if (diff === 0) {
+                    // KARTU DI TENGAH (FOKUS)
+                    // Skala penuh 100%, Opacity 100%, Posisi Z paling depan
+                    card.style.transform = `translateX(0) scale(1) translateZ(0)`;
+                    card.style.opacity = '1';
+                    card.style.filter = 'blur(0px)';
+                    card.style.zIndex = '10';
+                    card.classList.add('center-card');
+                } else if (diff === 1) {
+                    // KARTU DI KANAN
+                    // Geser ke kanan (misal 55%), mengecil (80%), sedikit pudar, ditarik ke belakang (Z)
+                    card.style.transform = `translateX(55%) scale(0.8) translateZ(-100px)`;
+                    card.style.opacity = '0.4';
+                    card.style.filter = 'blur(2px)';
+                    card.style.zIndex = '5';
+                } else if (diff === -1) {
+                    // KARTU DI KIRI
+                    // Geser ke kiri (-55%), mengecil (80%), sedikit pudar, ditarik ke belakang (Z)
+                    card.style.transform = `translateX(-55%) scale(0.8) translateZ(-100px)`;
+                    card.style.opacity = '0.4';
+                    card.style.filter = 'blur(2px)';
+                    card.style.zIndex = '5';
+                } else {
+                    // KARTU LAINNYA (Tersembunyi di belakang kartu yang sedang aktif)
+                    // Digeser sangat jauh ke belakang dan dihilangkan opacitynya
+                    card.style.transform = `translateX(0) scale(0.5) translateZ(-300px)`;
+                    card.style.opacity = '0';
+                    card.style.filter = 'blur(10px)';
+                    card.style.zIndex = '1';
+                }
+            });
+
+            // Update Progress Bar
+            // Jika currentIndex = 0 -> geser 0%
+            // Jika currentIndex = 1 -> geser 100% (dari lebar dirinya sendiri), dst.
+            if (progressIndicator) {
+                progressIndicator.style.transform = `translateX(${currentIndex * 100}%)`;
+            }
+        };
+
+        // Fungsi berpindah slide (Mendukung Infinite)
+        const moveSlide = (direction) => {
+            // Arah: 1 (Next/Kanan), -1 (Prev/Kiri)
+            currentIndex = (currentIndex + direction + totalCards) % totalCards;
+            updateCarouselLayout();
+        };
+
+        // Event Listener Tombol Navigasi
+        if (nextBtn) nextBtn.addEventListener('click', () => moveSlide(1));
+        if (prevBtn) prevBtn.addEventListener('click', () => moveSlide(-1));
+
+        // INIT LAYOUT PERTAMA KALI
+        updateCarouselLayout();
+
+        // --- FITUR DRAG (SWIPE GESTURE) UNTUK PINDAH KARTU ---
+        
+        const dragStart = (e) => {
+            isDragging = true;
+            // Dapatkan posisi X (dukung mouse maupun sentuhan layar HP)
+            startPos = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            
+            // Animasi cursor saat ditekan
+            if (customCursorEl) customCursorEl.classList.add('is-dragging-active');
+        };
+
+        const dragEnd = (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            
+            if (customCursorEl) customCursorEl.classList.remove('is-dragging-active');
+
+            const currentPosition = e.type.includes('mouse') ? e.pageX : (e.changedTouches ? e.changedTouches[0].clientX : startPos);
+            const diff = currentPosition - startPos;
+
+            // Jika user nge-drag lebih dari 50px ke KIRI (Swipe Kiri -> Next Card)
+            if (diff < -50) {
+                moveSlide(1);
+            } 
+            // Jika user nge-drag lebih dari 50px ke KANAN (Swipe Kanan -> Prev Card)
+            else if (diff > 50) {
+                moveSlide(-1);
+            }
+        };
+
+        // Mouse Events
+        carouselArea.addEventListener('mousedown', dragStart);
+        carouselArea.addEventListener('mouseup', dragEnd);
+        carouselArea.addEventListener('mouseleave', () => {
+            if(isDragging) dragEnd({type: 'mouseleave', pageX: startPos}); // Batal jika mouse keluar layar
+        });
+        
+        // Touch Events (Untuk Mobile)
+        carouselArea.addEventListener('touchstart', dragStart, {passive: true});
+        carouselArea.addEventListener('touchend', dragEnd);
+
+        // --- EFEK CURSOR DRAG SAAT MASUK AREA CAROUSEL ---
+        if (customCursorEl && cursorLabelEl) {
+            carouselArea.addEventListener('mouseenter', () => {
+                customCursorEl.classList.add('is-dragging');
+                cursorLabelEl.textContent = '< DRAG >';
+            });
+            carouselArea.addEventListener('mouseleave', () => {
+                customCursorEl.classList.remove('is-dragging');
+                cursorLabelEl.textContent = 'You';
+            });
+        }
     }
 });

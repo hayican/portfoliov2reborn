@@ -21,11 +21,14 @@
         <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
             <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
         </svg>
-        <div class="cursor-label">You</div>
+        <div class="cursor-label" id="cursorLabel">You</div>
     </div>
 
-    <!-- Latar Belakang Langit Tetap & Generator Awan -->
+    <!-- Latar Belakang Langit Tetap, Bintang & Generator Awan -->
     <div class="fixed-sky-background">
+        <!-- Container untuk Bintang -->
+        <div id="stars-container"></div> 
+        
         <div class="cloud animated-cloud-1"></div>
         <div class="cloud animated-cloud-2"></div>
         <div class="cloud animated-cloud-3"></div>
@@ -35,7 +38,7 @@
         <div class="cloud animated-cloud-7"></div>
         <div class="cloud animated-cloud-8"></div>
     </div>
-
+    
     <!-- Header / Toolbar -->
     <header class="app-header">
         <div class="top-toolbar">
@@ -69,11 +72,12 @@
     <!-- Hero Section -->
     <main class="hero-section" id="hero">
         <div class="hero-content">
+            
             <!-- Box Figma Atas -->
             <div class="figma-box top-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                <p><span class="yc-square">C</span>urrently building</p>
+                <p><span class="yc-square">W</span>elcome to</p>
             </div>
 
             <!-- Canvas untuk Efek Partikel Teks -->
@@ -232,69 +236,102 @@
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section (Infinite Coverflow Carousel) -->
     <section class="projects-section" id="projects">
-        <div class="projects-header">
-            <span class="script-text">selected work</span>
-            <h2 class="projects-title">WORK THAT <span class="text-orange">EARNS</span> ITS KEEP</h2>
-            <p class="projects-desc">Every project below is live and running. Designed and built end to end by the two of us, so nothing gets handed off, watered down or left half finished.</p>
+        
+        <div class="projects-header-wrapper">
+            <div class="projects-header">
+                <span class="script-text">selected work</span>
+                <h2 class="projects-title">WORK THAT <span class="text-orange">EARNS</span> ITS KEEP</h2>
+                <p class="projects-desc">Every project below is live and running. Designed and built end to end by the two of us, so nothing gets handed off, watered down or left half finished.</p>
+            </div>
         </div>
 
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-dark"></div>
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Kaelio</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">VC SPRING 23</span>
-                        <span class="tag-pill">WEBFLOW</span>
-                        <span class="tag-pill">SAAS</span>
+        <!-- Carousel Area (Infinite Drag & Center Focus) -->
+        <div class="carousel-outer-wrapper" id="carouselDragArea">
+            
+            <div class="infinite-carousel-container" id="infiniteCarousel">
+                <div class="infinite-track" id="carouselTrack">
+                    
+                    <!-- Card 1 -->
+                    <div class="infinite-card" data-index="0">
+                        <div class="project-card">
+                            <div class="project-image-wrapper">
+                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                                <div class="image-placeholder bg-gradient-dark"></div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title"><span class="orange-square"></span> Kaelio</h3>
+                                <div class="project-tags">
+                                    <span class="tag-pill">VC SPRING 23</span>
+                                    <span class="tag-pill">WEBFLOW</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="infinite-card" data-index="1">
+                        <div class="project-card">
+                            <div class="project-image-wrapper">
+                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                                <div class="image-placeholder bg-gradient-dark"></div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title"><span class="orange-square"></span> Harmonic</h3>
+                                <div class="project-tags">
+                                    <span class="tag-pill">VC S21</span>
+                                    <span class="tag-pill">UI/UX</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="infinite-card" data-index="2">
+                        <div class="project-card">
+                            <div class="project-image-wrapper">
+                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                                <div class="image-placeholder bg-gradient-dark"></div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
+                                <div class="project-tags">
+                                    <span class="tag-pill">COMMERCE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card 4 -->
+                    <div class="infinite-card" data-index="3">
+                        <div class="project-card">
+                            <div class="project-image-wrapper">
+                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                                <div class="image-placeholder bg-gradient-light"></div>
+                            </div>
+                            <div class="project-info">
+                                <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
+                                <div class="project-tags">
+                                    <span class="tag-pill">SAAS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
                 </div>
             </div>
             
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-dark"></div>
+            <!-- Controls: Buttons & Progress Bar -->
+            <div class="carousel-controls">
+                <button class="carousel-btn prev" id="prevBtn"><i class="ph-bold ph-caret-left"></i></button>
+                <div class="carousel-progress">
+                    <!-- Progress bar kita bagi jadi 4 segmen visual (indikator kartu ke-berapa) -->
+                    <div class="progress-bar-indicator" id="progressIndicator"></div>
                 </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Harmonic Discovery</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">VC S21</span>
-                        <span class="tag-pill">UI/UX</span>
-                    </div>
-                </div>
+                <button class="carousel-btn next" id="nextBtn"><i class="ph-bold ph-caret-right"></i></button>
             </div>
-            
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-dark"></div>
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">COMMERCE</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <div class="image-placeholder bg-gradient-light"></div>
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">SAAS</span>
-                    </div>
-                </div>
-            </div>
+
         </div>
     </section>
 
