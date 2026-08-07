@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
             ctx.textBaseline = 'middle';
             
             // Menggambar teks FATIH PORTFOLIO
-            ctx.fillText('WHERE IDEA', canvas.width / 2, canvas.height / 2 - 70);
-            ctx.fillText('TAKE SHAPE    ', canvas.width / 2, canvas.height / 2 + 70);
+            ctx.fillText('WHERE IDEAS', canvas.width / 2, canvas.height / 2 - 70);
+            ctx.fillText('TAKE SHAPE', canvas.width / 2, canvas.height / 2 + 70);
             
             const textCoordinates = ctx.getImageData(0, 0, canvas.width, canvas.height);
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -293,76 +293,110 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 3000); 
     }
 
-    // --- 9. FETCH REAL GITHUB ACTIVITY STACK (filtered ke N bulan terakhir) ---
-async function loadGithubContributions(monthsToShow = 4) {
-    const username = 'hayican';
-    const container = document.getElementById('githubGraphWide');
-    const monthsLabelContainer = document.querySelector('.github-months');
+    // --- 9. FETCH REAL GITHUB CONTRIBUTION ACTIVITY (N bulan terakhir) ---
+    async function loadGithubContributions(monthsToShow = 4) {
+        const username = 'hayican';
+        const graphContainer = document.getElementById('githubGraphWide');
+        const monthsContainer = document.getElementById('githubMonths');
+        const statsContainer = document.querySelector('.github-stats-group');
 
-    try {
-        const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`);
-        if (!res.ok) throw new Error('Gagal fetch data GitHub');
+        if (!graphContainer) return; // section GitHub tidak ada di halaman ini, skip
 
-        const data = await res.json();
-        const allContributions = data.contributions; // full ~1 tahun data
+        try {
+            // 9a. Ambil data 1 tahun terakhir dari API (gratis, tanpa token, CORS-friendly)
+            const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`);
+            if (!res.ok) throw new Error('Gagal fetch data GitHub');
 
-        // Tentukan tanggal cutoff (N bulan ke belakang dari hari ini)
-        const today = new Date();
-        const cutoffDate = new Date();
-        cutoffDate.setMonth(today.getMonth() - monthsToShow);
+            const json = await res.json();
+            const allContributions = json.contributions;
 
-        // Filter cuma data dalam rentang N bulan terakhir
-        const contributions = allContributions.filter(day => new Date(day.date) >= cutoffDate);
+            // 9b. Filter cuma N bulan terakhir dari hari ini
+            const cutoffDate = new Date();
+            cutoffDate.setMonth(cutoffDate.getMonth() - monthsToShow);
+            const contributions = allContributions.filter(
+                (day) => new Date(day.date) >= cutoffDate
+            );
+            if (contributions.length === 0) return;
 
-        // Total kontribusi dalam rentang yang ditampilkan
-        const totalContributions = contributions.reduce((sum, day) => sum + day.count, 0);
+            // 9c. Padding kotak kosong di awal, supaya hari pertama jatuh
+            //     di baris weekday yang benar (0 = Minggu ... 6 = Sabtu).
+            //     Tanpa ini, seluruh kotak akan geser dan tooltip jadi salah tanggal.
+            const firstWeekday = new Date(contributions[0].date).getDay();
+            const paddedCells = Array(firstWeekday).fill(null).concat(contributions);
+            const totalColumns = Math.ceil(paddedCells.length / 7);
 
-        // Hitung longest streak (dalam rentang yang ditampilkan)
-        let longestStreak = 0;
-        let currentStreak = 0;
-        contributions.forEach(day => {
-            if (day.count > 0) {
-                currentStreak++;
-                longestStreak = Math.max(longestStreak, currentStreak);
-            } else {
-                currentStreak = 0;
-            }
-        });
+            // 9d. Render grid kotak kontribusi
+            graphContainer.innerHTML = '';
+            graphContainer.style.gridTemplateColumns = `repeat(${totalColumns}, 1fr)`;
 
-        // Render grid kotak-kotak
-        container.innerHTML = '';
-        contributions.forEach(day => {
-            const cell = document.createElement('div');
-            cell.className = 'gh-cell';
-            cell.setAttribute('data-level', day.level);
-            cell.title = `${day.count} contributions — ${day.date}`;
-            container.appendChild(cell);
-        });
+            paddedCells.forEach((day) => {
+                const cell = document.createElement('div');
 
-        // Update label bulan secara DINAMIS (ganti label statis di HTML)
-        if (monthsLabelContainer) {
-            const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-            const seenMonths = [];
-            contributions.forEach(day => {
-                const label = monthNames[new Date(day.date).getMonth()];
-                if (!seenMonths.includes(label)) seenMonths.push(label);
+                if (day) {
+                    cell.className = 'gh-cell';
+                    cell.setAttribute('data-level', day.level);
+                    // PENTING: pakai data-tooltip, BUKAN title.
+                    // CSS tooltip custom (style.css) dibaca lewat attr(data-tooltip).
+                    // Kalau pakai title, yang muncul tooltip native browser yang
+                    // posisinya nggak nyambung sama custom cursor di web ini.
+                    cell.setAttribute('data-tooltip', `${day.count} contributions — ${day.date}`);
+                } else {
+                    // Kotak kosong (padding), tidak mewakili tanggal manapun
+                    cell.className = 'gh-cell empty';
+                    cell.style.visibility = 'hidden';
+                }
+
+                graphContainer.appendChild(cell);
             });
-            monthsLabelContainer.innerHTML = seenMonths.map(m => `<span>${m}</span>`).join('');
+
+            // 9e. Render label bulan secara dinamis (menggantikan label statis lama)
+            if (monthsContainer) {
+                const monthNames = [
+                    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+                    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+                ];
+                const seenMonths = [];
+
+                contributions.forEach((day) => {
+                    const label = monthNames[new Date(day.date).getMonth()];
+                    if (!seenMonths.includes(label)) seenMonths.push(label);
+                });
+
+                monthsContainer.innerHTML = seenMonths
+                    .map((m) => `<span>${m}</span>`)
+                    .join('');
+            }
+
+            // 9f. Hitung total kontribusi & longest streak
+            const totalContributions = contributions.reduce(
+                (sum, day) => sum + day.count, 0
+            );
+
+            let longestStreak = 0;
+            let currentStreak = 0;
+            contributions.forEach((day) => {
+                currentStreak = day.count > 0 ? currentStreak + 1 : 0;
+                longestStreak = Math.max(longestStreak, currentStreak);
+            });
+
+            if (statsContainer) {
+                statsContainer.innerHTML = `
+                    <span class="github-stats">${totalContributions}+ contributions</span>
+                    <span class="github-stats">Longest streak: ${longestStreak} days</span>
+                `;
+            }
+        } catch (err) {
+            console.error('Error loading GitHub contributions:', err);
+            graphContainer.innerHTML =
+                '<p style="color:#8C8C86; font-size:12px;">Gagal memuat data GitHub.</p>';
         }
-
-        // Update teks statistik
-        document.querySelector('.github-stats-group').innerHTML = `
-            <span class="github-stats">${totalContributions}+ contributions</span>
-            <span class="github-stats">Longest streak: ${longestStreak} days</span>
-        `;
-
-    } catch (err) {
-        console.error('Error loading GitHub contributions:', err);
-        container.innerHTML = '<p style="color:#8C8C86; font-size:12px;">Gagal memuat data GitHub.</p>';
     }
-}
 
-    // --- 11. LOGIKA USELESS BUTTON EASTER EGG ---
+    // Jangan lupa panggil fungsinya! Ini yang sebelumnya hilang,
+    // makanya grafik tidak pernah ke-render/update.
+    loadGithubContributions(4); // ganti jadi 3 kalau mau tampilin 3 bulan terakhir
+
+    // --- 10. LOGIKA USELESS BUTTON EASTER EGG ---
     const pokeBtn = document.getElementById('pokeBtn');
     const uselessCard = document.getElementById('uselessCard');
 

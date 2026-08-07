@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatih Portfolio - Beyond Just Pixels</title>
+    <title>Fatih Portfolio - Impossible to Ignore</title>
     <link rel="stylesheet" href="style.css">
     
     <!-- Google Fonts -->
@@ -94,7 +94,7 @@
 
             <!-- Action Buttons -->
             <div class="hero-actions">
-                <a href="#contact" class="btn-primary">Call me &rarr;</a>
+                <a href="#contact" class="btn-primary">Book a call &rarr;</a>
                 <a href="#projects" class="btn-outline">See the work</a>
             </div>
         </div>
@@ -205,7 +205,9 @@
                 <a href="https://github.com/hayican" target="_blank" class="github-content-link">
                     <div class="github-content">
                         <h4 class="github-title">Code Activity</h4>
-                        
+
+                        <!-- Diisi otomatis oleh loadGithubContributions() di script.js -->
+                        <div class="github-months" id="githubMonths"></div>
                         <div class="github-graph-wide" id="githubGraphWide"></div>
                         
                         <div class="github-footer-wide">
@@ -299,13 +301,15 @@
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
         <div class="contact-header-wrapper">
+            <!-- Floating tags dihapus sesuai request -->
+            
             <span class="script-text">let's connect</span>
-            <h2 class="contact-title">OPEN FOR GOOD IDEAS<br><span class="text-orange"> & GREAT COLLABORATIONS.</span></h2>
+            <h2 class="contact-title">OPEN FOR GOOD IDEAS &<br><span class="text-orange">GREAT COLLABORATIONS.</span></h2>
             <p class="contact-desc">Whether you have a wild idea, a project in mind, or just want to chat about design and code, my inbox is always open. Let's build something awesome together.</p>
         </div>
 
         <div class="contact-grid">
-            <!-- Left Column: Form Card -->
+            <!-- Left Column: Form Card (Tetap seperti semula) -->
             <div class="form-card bg-white">
                 <div class="form-header-bar">
                     <div class="file-info">
@@ -343,8 +347,9 @@
                 </div>
             </div>
 
-            <!-- Right Column: Info Cards (3 Grid) -->
+            <!-- Right Column: Info Cards (Diperbarui jadi 3 Grid) -->
             <div class="info-cards-col">
+                
                 <!-- Grid 1: Location -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> CURRENT BASE</span>
@@ -355,7 +360,7 @@
                 <!-- Grid 2: Email -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> DIRECT INBOX</span>
-                    <h3 class="info-title-small">awasadafatih8@gmail.com</h3>
+                    <h3 class="info-title-small">hello@fatih.com</h3> <!-- Ganti dengan email asli Anda -->
                     <button class="btn-outline-small" id="copyEmailBtn">Copy Address</button>
                 </div>
 
@@ -365,10 +370,11 @@
                     <h3 class="info-title-small">24 - 48 Hours</h3>
                     <p class="info-desc-small">I read everything and reply as fast as I can.</p>
                 </div>
+                
             </div>
         </div>
     </section>
-
+    
     <!-- Dark Footer Section -->
     <footer class="site-footer">
         <div class="footer-grid-bg"></div>
@@ -387,7 +393,7 @@
                 <div class="footer-left">
                     <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
                     <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
-                        a<span></span>w<span></span>a<span></span>s<span></span>a<span></span>d<span></span>a<span></span>f<span></span>a<span></span>t<span></span>i<span></span>h<span></span>8<span></span>@<span></span>g<span></span>m<span></span>a<span></span>i<span></span>l<span></span>.<span></span>c<span></span>o<span></span>m<span></span>
+                        awasadafatih8@gmail.com
                     </a>
                     <a href="#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
@@ -416,18 +422,18 @@
 
             </div>
 
-
         </div>
 
         <!-- Bottom Bar -->
         <div class="footer-bottom-bar">
             <div class="bottom-ruler"></div>
             <div class="bottom-status-content">
-                <div class="status-item"><span class="dot bg-orange"></span> F4tihhAbr </div>
+                <div class="status-item"><span class="dot bg-orange"></span> fatihportfolio.fig</div>
                 <div class="status-item copyright-text">&copy; 2026 &bull; made by fatih</div>
             </div>
         </div>
     </footer>
+
     <script src="script.js"></script>
 </body>
 </html>
