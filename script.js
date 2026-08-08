@@ -286,12 +286,16 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSectionId}`) {
-                link.classList.add('active');
-            }
-        });
+        // PERBAIKAN MULTI-PAGE: Hanya eksekusi scroll spy jika ada banyak section (contoh: di index.html)
+        if (sections.length > 2) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                // Menggunakan atribut data-target untuk pencocokan yang aman
+                if (link.getAttribute('data-target') === currentSectionId) {
+                    link.classList.add('active');
+                }
+            });
+        }
     });
 
     // --- 8. LOGIKA AUTO-CYCLING SKILL STACK ---
@@ -356,7 +360,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // 9c. Padding kotak kosong di awal, supaya hari pertama jatuh
             //     di baris weekday yang benar (0 = Minggu ... 6 = Sabtu).
-            //     Tanpa ini, seluruh kotak akan geser dan tooltip jadi salah tanggal.
             const firstWeekday = new Date(contributions[0].date).getDay();
             const paddedCells = Array(firstWeekday).fill(null).concat(contributions);
             const totalColumns = Math.ceil(paddedCells.length / 7);
@@ -371,13 +374,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (day) {
                     cell.className = 'gh-cell';
                     cell.setAttribute('data-level', day.level);
-                    // PENTING: pakai data-tooltip, BUKAN title.
-                    // CSS tooltip custom (style.css) dibaca lewat attr(data-tooltip).
-                    // Kalau pakai title, yang muncul tooltip native browser yang
-                    // posisinya nggak nyambung sama custom cursor di web ini.
                     cell.setAttribute('data-tooltip', `${day.count} contributions — ${day.date}`);
                 } else {
-                    // Kotak kosong (padding), tidak mewakili tanggal manapun
                     cell.className = 'gh-cell empty';
                     cell.style.visibility = 'hidden';
                 }
@@ -385,12 +383,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 graphContainer.appendChild(cell);
             });
 
-            // 9e. Render label bulan secara dinamis (menggantikan label statis lama)
+            // 9e. Render label bulan secara dinamis
             if (monthsContainer) {
-                const monthNames = [
-                    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-                ];
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                 const seenMonths = [];
 
                 contributions.forEach((day) => {
@@ -398,15 +393,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     if (!seenMonths.includes(label)) seenMonths.push(label);
                 });
 
-                monthsContainer.innerHTML = seenMonths
-                    .map((m) => `<span>${m}</span>`)
-                    .join('');
+                monthsContainer.innerHTML = seenMonths.map((m) => `<span>${m}</span>`).join('');
             }
 
             // 9f. Hitung total kontribusi & longest streak
-            const totalContributions = contributions.reduce(
-                (sum, day) => sum + day.count, 0
-            );
+            const totalContributions = contributions.reduce((sum, day) => sum + day.count, 0);
 
             let longestStreak = 0;
             let currentStreak = 0;
@@ -423,51 +414,40 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         } catch (err) {
             console.error('Error loading GitHub contributions:', err);
-            graphContainer.innerHTML =
-                '<p style="color:#8C8C86; font-size:12px;">Gagal memuat data GitHub.</p>';
+            graphContainer.innerHTML = '<p style="color:#8C8C86; font-size:12px;">Gagal memuat data GitHub.</p>';
         }
     }
 
-    // Jangan lupa panggil fungsinya! Ini yang sebelumnya hilang,
-    // makanya grafik tidak pernah ke-render/update.
-    loadGithubContributions(4); // ganti jadi 3 kalau mau tampilin 3 bulan terakhir
+    loadGithubContributions(4);
 
     // --- 10. LOGIKA USELESS BUTTON EASTER EGG ---
     const pokeBtn = document.getElementById('pokeBtn');
     const uselessCard = document.getElementById('uselessCard');
 
     if (pokeBtn && uselessCard) {
-        // Kumpulan emoji hewan random
         const emojis = ['🐶', '🐱', '🐹', '🐰', '🐼', '🐨', '🦊', '🐸', '🐷', '🐵'];
         
         pokeBtn.addEventListener('click', (e) => {
-            e.preventDefault(); // Mencegah reload kalau button ada di dalam form secara tak sengaja
+            e.preventDefault(); 
             
-            // 1. Eksekusi Animasi Getar (Shake) pada kartu
             uselessCard.classList.remove('card-shake');
-            void uselessCard.offsetWidth; // Trik ajaib untuk me-reset animasi CSS agar bisa diputar ulang
+            void uselessCard.offsetWidth; 
             uselessCard.classList.add('card-shake');
             
-            // 2. Buat elemen emoji baru
             const emojiEl = document.createElement('div');
             emojiEl.className = 'emoji-popup';
             
-            // Pilih emoji secara acak
             const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
             emojiEl.textContent = randomEmoji;
             
-            // 3. Tentukan posisi acak di dalam kotak (dengan aman agar tidak terpotong)
-            // Range aman: X (10% - 80%), Y (10% - 60%)
             const randomX = Math.floor(Math.random() * 70) + 10;
             const randomY = Math.floor(Math.random() * 50) + 10;
             
             emojiEl.style.left = `${randomX}%`;
             emojiEl.style.top = `${randomY}%`;
             
-            // 4. Suntikkan ke dalam kartu
             uselessCard.appendChild(emojiEl);
             
-            // 5. Otomatis hapus emoji dari HTML setelah animasi selesai (0.4s masuk + 0.5s jeda + 1.2s keluar = ~2.1s)
             setTimeout(() => {
                 if (uselessCard.contains(emojiEl)) {
                     emojiEl.remove();
@@ -476,97 +456,74 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // --- 13. INFINITE COVERFLOW CAROUSEL (DRAG & BUTTONS) ---
+    // --- 13. INFINITE COVERFLOW CAROUSEL (DRAG, BUTTONS & CLICK PREVENTION) ---
     const carouselArea = document.getElementById('carouselDragArea');
     const cards = document.querySelectorAll('.infinite-card');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
     const progressIndicator = document.getElementById('progressIndicator');
     
-    // Cursor elements
     const customCursorEl = document.getElementById('customCursor');
     const cursorLabelEl = document.getElementById('cursorLabel');
 
     if (carouselArea && cards.length > 0) {
         
-        // Status State Carousel
-        let currentIndex = 0; // Kartu mana yang sedang di tengah (0, 1, 2, 3)
+        let currentIndex = 0; 
         const totalCards = cards.length;
-        let isDragging = false;
-        let startPos = 0;
-        let currentTranslate = 0;
         
-        // Fungsi utama mengatur posisi setiap kartu (Infinite Illusion)
+        // State Gestur
+        let isDragging = false;
+        let isMoved = false; 
+        let startPos = 0;
+        
         const updateCarouselLayout = () => {
             cards.forEach((card, i) => {
-                // Menentukan jarak index kartu ini dengan index yang sedang aktif di tengah
-                // Kita gunakan rumus modulo agar indexnya "melingkar" (Infinite)
                 let diff = (i - currentIndex) % totalCards;
-                
-                // Penyesuaian agar diff selalu berada di range yang tepat (misal: -1, 0, 1, 2)
-                // Jika totalCards = 4, maka diff akan berkisar antara -1 (kiri) sampai 2 (tersembunyi)
                 if (diff < -Math.floor(totalCards / 2)) diff += totalCards;
                 if (diff > Math.floor(totalCards / 2)) diff -= totalCards;
 
-                // Reset semua kelas
                 card.classList.remove('center-card');
                 
-                // APLIKASIKAN GAYA BERDASARKAN POSISI (DIFF)
                 if (diff === 0) {
-                    // KARTU DI TENGAH (FOKUS)
-                    // Skala penuh 100%, Opacity 100%, Posisi Z paling depan
                     card.style.transform = `translateX(0) scale(1) translateZ(0)`;
                     card.style.opacity = '1';
                     card.style.filter = 'blur(0px)';
                     card.style.zIndex = '10';
                     card.classList.add('center-card');
                 } else if (diff === 1) {
-                    // KARTU DI KANAN
-                    // Geser ke kanan (misal 55%), mengecil (80%), sedikit pudar, ditarik ke belakang (Z)
-                    card.style.transform = `translateX(55%) scale(0.8) translateZ(-100px)`;
-                    card.style.opacity = '0.4';
+                    card.style.transform = `translateX(75%) scale(0.78) translateZ(-150px)`;
+                    card.style.opacity = '0.35';
                     card.style.filter = 'blur(2px)';
                     card.style.zIndex = '5';
                 } else if (diff === -1) {
-                    // KARTU DI KIRI
-                    // Geser ke kiri (-55%), mengecil (80%), sedikit pudar, ditarik ke belakang (Z)
-                    card.style.transform = `translateX(-55%) scale(0.8) translateZ(-100px)`;
-                    card.style.opacity = '0.4';
+                    card.style.transform = `translateX(-75%) scale(0.78) translateZ(-150px)`;
+                    card.style.opacity = '0.35';
                     card.style.filter = 'blur(2px)';
                     card.style.zIndex = '5';
                 } else {
-                    // KARTU LAINNYA (Tersembunyi di belakang kartu yang sedang aktif)
-                    // Digeser sangat jauh ke belakang dan dihilangkan opacitynya
-                    card.style.transform = `translateX(0) scale(0.5) translateZ(-300px)`;
+                    card.style.transform = `translateX(0) scale(0.5) translateZ(-400px)`;
                     card.style.opacity = '0';
-                    card.style.filter = 'blur(10px)';
+                    card.style.filter = 'blur(8px)';
                     card.style.zIndex = '1';
                 }
             });
 
-            // Update Progress Bar
-            // Jika currentIndex = 0 -> geser 0%
-            // Jika currentIndex = 1 -> geser 100% (dari lebar dirinya sendiri), dst.
             if (progressIndicator) {
                 progressIndicator.style.transform = `translateX(${currentIndex * 100}%)`;
             }
         };
 
-        // Fungsi berpindah slide (Mendukung Infinite)
         const moveSlide = (direction) => {
-            // Arah: 1 (Next/Kanan), -1 (Prev/Kiri)
             currentIndex = (currentIndex + direction + totalCards) % totalCards;
             updateCarouselLayout();
         };
 
-        // Event Listener Tombol Navigasi
         if (nextBtn) nextBtn.addEventListener('click', () => moveSlide(1));
         if (prevBtn) prevBtn.addEventListener('click', () => moveSlide(-1));
 
-        // INIT LAYOUT PERTAMA KALI
         updateCarouselLayout();
 
-// ==========================================
+        // ==========================================
         //  LOGIKA DRAG, SWIPE, & TOMBOL DETAIL
         // ==========================================
         
@@ -574,11 +531,10 @@ document.addEventListener("DOMContentLoaded", () => {
         carouselArea.addEventListener('dragstart', (e) => e.preventDefault());
 
         const dragStart = (e) => {
-            // Hanya responsif terhadap klik kiri mouse atau sentuhan jari
             if(e.type.includes('mouse') && e.button !== 0) return;
             
             isDragging = true;
-            isMoved = false; // Reset status bergerak
+            isMoved = false; 
             startPos = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
             
             if (customCursorEl && !customCursorEl.classList.contains('is-hovering-btn')) {
@@ -590,7 +546,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!isDragging) return;
             const currentPosition = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
             
-            // Jika bergeser lebih dari 10px, ini fiks sebuah Drag/Swipe, BUKAN Klik
             if (Math.abs(currentPosition - startPos) > 10) {
                 isMoved = true; 
             }
@@ -605,7 +560,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const currentPosition = e.type.includes('mouse') ? e.pageX : (e.changedTouches ? e.changedTouches[0].clientX : startPos);
             const diff = currentPosition - startPos;
 
-            // Pindah slide jika ditarik lebih dari 40px
             if (diff < -40) {
                 moveSlide(1);
             } else if (diff > 40) {

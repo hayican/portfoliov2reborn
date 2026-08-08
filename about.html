@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Fatih Portfolio</title>
-    <link rel="stylesheet" href="home.css"> <!-- Pakai CSS utama Anda -->
+    <!-- Memanggil file CSS utama -->
+    <link rel="stylesheet" href="style.css"> 
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,7 +25,7 @@
         <div class="cursor-label" id="cursorLabel">You</div>
     </div>
 
-    <!-- Latar Belakang Langit Tetap, Bintang & Generator Awan -->
+    <!-- Latar Belakang Langit Malam & Bintang -->
     <div class="fixed-sky-background">
         <div id="stars-container"></div> 
         <div class="cloud animated-cloud-1"></div>
@@ -57,19 +58,19 @@
         <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
-                    <li><a href="index.html#hero"><span data-text="Home">Home</span></a></li>
-                    <!-- Menu About Aktif -->
-                    <li><a href="about.html" class="active"><span data-text="About">About</span></a></li>
-                    <li><a href="project.html"><span data-text="Work">Work</span></a></li>
-                    <li><a href="index.html#contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
+                    <li><a href="index.html" data-target="hero"><span data-text="Home">Home</span></a></li>
+                    <!-- Menu About Dibuat Aktif secara statis -->
+                    <li><a href="about.html" data-target="about" class="active"><span data-text="About">About</span></a></li>
+                    <li><a href="project.html" data-target="projects"><span data-text="Work">Work</span></a></li>
+                    <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
-    <!-- ABOUT SECTION (STANDALONE PAGE) -->
-    <!-- Penambahan class 'about-page-wrapper' agar padding sesuai untuk standalone page -->
-    <main class="about-section about-page-wrapper" id="about">
+    <!-- ABOUT SECTION (STANDALONE) -->
+    <!-- Penambahan class "standalone-section" agar posisinya memiliki padding atas yang lega -->
+    <main class="about-section standalone-section" id="about">
         <div class="about-header">
             <span class="script-text">a little about me</span>
             <h2 class="about-title">BEHIND THE CANVAS</h2>
@@ -166,11 +167,15 @@
             <!-- Blok 3: GitHub Activity -->
             <div class="bento-card-v2 small-card github-card-wide bg-dark">
                 <span class="card-label dark-label" style="color: #64748b;">GITHUB.LOG</span>
+                
                 <a href="https://github.com/hayican" target="_blank" class="github-content-link">
                     <div class="github-content">
                         <h4 class="github-title">Code Activity</h4>
+
+                        <!-- Diisi otomatis oleh loadGithubContributions() di home.js -->
                         <div class="github-months" id="githubMonths"></div>
                         <div class="github-graph-wide" id="githubGraphWide"></div>
+                        
                         <div class="github-footer-wide">
                             <div class="github-stats-group">
                                 <span class="github-stats">- contributions</span>
@@ -197,28 +202,35 @@
     <footer class="site-footer">
         <div class="footer-grid-bg"></div>
         <div class="footer-content-wrapper">
+            
             <div class="footer-top-bar">
                 <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
                 <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
             </div>
+
             <div class="footer-main-grid">
+                
+                <!-- Kolom Kiri: Ajakan & Email -->
                 <div class="footer-left">
                     <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
                     <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
                         awasadafatih8@gmail.com
                     </a>
-                    <a href="index.html#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
+
+                <!-- Kolom Kanan: Navigasi & Sosial Media -->
                 <div class="footer-right">
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Navigation</h4>
                         <ul>
-                            <li><a href="index.html#hero">Home</a></li>
+                            <li><a href="index.html">Home</a></li>
                             <li><a href="about.html">About</a></li>
                             <li><a href="project.html">Work</a></li>
-                            <li><a href="index.html#contact">Contact</a></li>
+                            <li><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>
+                    
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Socials</h4>
                         <ul>
@@ -228,8 +240,11 @@
                         </ul>
                     </div>
                 </div>
+
             </div>
+
         </div>
+
         <div class="footer-bottom-bar">
             <div class="bottom-ruler"></div>
             <div class="bottom-status-content">
@@ -239,6 +254,7 @@
         </div>
     </footer>
 
-    <script src="home.js"></script>
+    <!-- Memanggil JS Utama -->
+    <script src="script.js"></script>
 </body>
 </html>

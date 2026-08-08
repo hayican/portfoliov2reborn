@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fatih Portfolio - Impossible to Ignore</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="style.css">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,10 +60,10 @@
         <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
-                    <li><a href="#hero" class="active"><span data-text="Home">Home</span></a></li>
-                    <li><a href="#about"><span data-text="About">About</span></a></li>
-                    <li><a href="/ProjekPage/project.html"><span data-text="Work">Work</span></a></li>
-                    <li><a href="#contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
+                    <li><a href="index.html" data-target="hero" class="active"><span data-text="Home">Home</span></a></li>
+                    <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
+                    <li><a href="project.html" data-target="projects"><span data-text="Work">Work</span></a></li>
+                    <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -98,8 +98,8 @@
 
             <!-- Action Buttons -->
             <div class="hero-actions">
-                <a href="#contact" class="btn-primary">Book a call &rarr;</a>
-                <a href="#projects" class="btn-outline">See the work</a>
+                <a href="contact.html" class="btn-primary">Book a call &rarr;</a>
+                <a href="project.html" class="btn-outline">See the work</a>
             </div>
         </div>
     </main>
@@ -334,13 +334,12 @@
                 </div>
                 <!-- ↑ Ini menutup .infinite-track -->
             </div>
-            <!-- ↑ Ini menutup .infinite-carousel-container (sebelumnya hilang) -->
+            <!-- ↑ Ini menutup .infinite-carousel-container -->
 
-            <!-- Controls: Buttons & Progress Bar (sekarang sejajar/di bawah container, bukan anaknya) -->
+            <!-- Controls: Buttons & Progress Bar -->
             <div class="carousel-controls">
                 <button class="carousel-btn prev" id="prevBtn"><i class="ph-bold ph-caret-left"></i></button>
                 <div class="carousel-progress">
-                    <!-- Progress bar kita bagi jadi 4 segmen visual (indikator kartu ke-berapa) -->
                     <div class="progress-bar-indicator" id="progressIndicator"></div>
                 </div>
                 <button class="carousel-btn next" id="nextBtn"><i class="ph-bold ph-caret-right"></i></button>
@@ -352,15 +351,13 @@
     <!-- Contact Section -->
     <section class="contact-section" id="contact">
         <div class="contact-header-wrapper">
-            <!-- Floating tags dihapus sesuai request -->
-            
             <span class="script-text">let's connect</span>
             <h2 class="contact-title">OPEN FOR GOOD IDEAS &<br><span class="text-orange">GREAT COLLABORATIONS.</span></h2>
             <p class="contact-desc">Whether you have a wild idea, a project in mind, or just want to chat about design and code, my inbox is always open. Let's build something awesome together.</p>
         </div>
 
         <div class="contact-grid">
-            <!-- Left Column: Form Card (Tetap seperti semula) -->
+            <!-- Left Column: Form Card -->
             <div class="form-card bg-white">
                 <div class="form-header-bar">
                     <div class="file-info">
@@ -398,30 +395,25 @@
                 </div>
             </div>
 
-            <!-- Right Column: Info Cards (Diperbarui jadi 3 Grid) -->
+            <!-- Right Column: Info Cards -->
             <div class="info-cards-col">
-                
-                <!-- Grid 1: Location -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> CURRENT BASE</span>
                     <h3 class="info-title-small">Sidoarjo, Indonesia</h3>
                     <p class="info-desc-small">Available for remote work worldwide.</p>
                 </div>
 
-                <!-- Grid 2: Email -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-blue"></span> DIRECT INBOX</span>
-                    <h3 class="info-title-small">hello@fatih.com</h3> <!-- Ganti dengan email asli Anda -->
+                    <h3 class="info-title-small">hello@fatih.com</h3>
                     <button class="btn-outline-small" id="copyEmailBtn">Copy Address</button>
                 </div>
 
-                <!-- Grid 3: Response Time -->
                 <div class="info-card bg-white">
                     <span class="card-mono-label"><span class="dot bg-green"></span> RESPONSE TIME</span>
                     <h3 class="info-title-small">24 - 48 Hours</h3>
                     <p class="info-desc-small">I read everything and reply as fast as I can.</p>
                 </div>
-                
             </div>
         </div>
     </section>
@@ -431,13 +423,11 @@
         <div class="footer-grid-bg"></div>
         <div class="footer-content-wrapper">
             
-            <!-- Top Bar -->
             <div class="footer-top-bar">
                 <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
                 <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
             </div>
 
-            <!-- Main Footer Content (2 Kolom) -->
             <div class="footer-main-grid">
                 
                 <!-- Kolom Kiri: Ajakan & Email -->
@@ -446,7 +436,7 @@
                     <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
                         awasadafatih8@gmail.com
                     </a>
-                    <a href="#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
 
                 <!-- Kolom Kanan: Navigasi & Sosial Media -->
@@ -454,10 +444,10 @@
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Navigation</h4>
                         <ul>
-                            <li><a href="#hero">Home</a></li>
-                            <li><a href="#about">About</a></li>
-                            <li><a href="#projects">Work</a></li>
-                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="project.html">Work</a></li>
+                            <li><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>
                     
@@ -475,7 +465,6 @@
 
         </div>
 
-        <!-- Bottom Bar -->
         <div class="footer-bottom-bar">
             <div class="bottom-ruler"></div>
             <div class="bottom-status-content">
@@ -485,6 +474,6 @@
         </div>
     </footer>
 
-    <script src="home.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Fatih Portfolio</title>
+    <!-- Memanggil file CSS utama -->
+    <link rel="stylesheet" href="style.css"> 
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Kursor Kustom -->
+    <div class="custom-cursor" id="customCursor">
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
+            <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-label" id="cursorLabel">You</div>
+    </div>
+
+    <!-- Latar Belakang Langit Malam & Bintang -->
+    <div class="fixed-sky-background">
+        <div id="stars-container"></div> 
+        <div class="cloud animated-cloud-1"></div>
+        <div class="cloud animated-cloud-2"></div>
+        <div class="cloud animated-cloud-3"></div>
+        <div class="cloud animated-cloud-4"></div>
+        <div class="cloud animated-cloud-5"></div>
+        <div class="cloud animated-cloud-6"></div>
+        <div class="cloud animated-cloud-7"></div>
+        <div class="cloud animated-cloud-8"></div>
+    </div>
+    
+    <!-- Header / Toolbar -->
+    <header class="app-header">
+        <div class="top-toolbar">
+            <div class="toolbar-left">
+                <div class="brand-logo">
+                    <div class="logo-box f4-logo">F4</div>
+                    <span class="brand-text">F4tihhAbr</span>
+                </div>
+            </div>
+            <div class="ruler-wrapper" id="ruler-container">
+                <div class="scroll-progress-bar" id="scrollProgress"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Pill (Floating) -->
+    <div class="floating-nav-container" id="floatingNav">
+        <div class="floating-pill nav-menu-pill">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" data-target="hero"><span data-text="Home">Home</span></a></li>
+                    <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
+                    <li><a href="project.html" data-target="projects"><span data-text="Work">Work</span></a></li>
+                    <!-- Menu Contact Dibuat Aktif secara statis -->
+                    <li><a href="contact.html" data-target="contact" class="nav-contact-btn active"><span data-text="Contact">Contact</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION (STANDALONE) -->
+    <!-- Penambahan class "standalone-section" agar posisinya memiliki padding atas yang lega -->
+    <main class="contact-section standalone-section" id="contact">
+        <div class="contact-header-wrapper">
+            <span class="script-text">let's connect</span>
+            <h2 class="contact-title">OPEN FOR GOOD IDEAS &<br><span class="text-orange">GREAT COLLABORATIONS.</span></h2>
+            <p class="contact-desc">Whether you have a wild idea, a project in mind, or just want to chat about design and code, my inbox is always open. Let's build something awesome together.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Left Column: Form Card -->
+            <div class="form-card bg-white">
+                <div class="form-header-bar">
+                    <div class="file-info">
+                        <div class="figma-icon-orange"></div>
+                        <span class="file-name">new-thread.fig</span>
+                        <span class="draft-tag">DRAFT</span>
+                    </div>
+                    <div class="avatars">
+                        <span class="avatar-circle bg-orange">F</span>
+                    </div>
+                </div>
+                
+                <div class="form-body">
+                    <p class="form-intro">Drop a message below. Don't worry about formalities, just tell me what's on your mind.</p>
+                    <form id="contactForm" onsubmit="event.preventDefault();">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label>WHO ARE YOU</label>
+                                <input type="text" placeholder="Your name">
+                            </div>
+                            <div class="input-group">
+                                <label>WHERE TO REPLY <span class="text-orange">*</span></label>
+                                <input type="email" placeholder="you@company.com" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>THE MESSAGE</label>
+                            <textarea placeholder="What are you building, or what do you need help with?" rows="4"></textarea>
+                            <i class="ph-bold ph-arrows-out resize-icon"></i>
+                        </div>
+                        <div class="form-footer">
+                            <button type="submit" class="btn-primary">Send it <i class="ph-bold ph-arrow-up-right"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Info Cards -->
+            <div class="info-cards-col">
+                
+                <!-- Grid 1: Location -->
+                <div class="info-card bg-white">
+                    <span class="card-mono-label"><span class="dot bg-blue"></span> CURRENT BASE</span>
+                    <h3 class="info-title-small">Sidoarjo, Indonesia</h3>
+                    <p class="info-desc-small">Available for remote work worldwide.</p>
+                </div>
+
+                <!-- Grid 2: Email -->
+                <div class="info-card bg-white">
+                    <span class="card-mono-label"><span class="dot bg-blue"></span> DIRECT INBOX</span>
+                    <h3 class="info-title-small">hello@fatih.com</h3>
+                    <button class="btn-outline-small" id="copyEmailBtn">Copy Address</button>
+                </div>
+
+                <!-- Grid 3: Response Time -->
+                <div class="info-card bg-white">
+                    <span class="card-mono-label"><span class="dot bg-green"></span> RESPONSE TIME</span>
+                    <h3 class="info-title-small">24 - 48 Hours</h3>
+                    <p class="info-desc-small">I read everything and reply as fast as I can.</p>
+                </div>
+                
+            </div>
+        </div>
+    </main>
+    
+    <!-- Dark Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-grid-bg"></div>
+        <div class="footer-content-wrapper">
+            
+            <div class="footer-top-bar">
+                <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
+                <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
+            </div>
+
+            <div class="footer-main-grid">
+                
+                <!-- Kolom Kiri: Ajakan & Email -->
+                <div class="footer-left">
+                    <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
+                        awasadafatih8@gmail.com
+                    </a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                </div>
+
+                <!-- Kolom Kanan: Navigasi & Sosial Media -->
+                <div class="footer-right">
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Navigation</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="project.html">Work</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Socials</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Instagram <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="#" target="_blank">LinkedIn <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="mailto:awasadafatih8@gmail.com">Email <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom-bar">
+            <div class="bottom-ruler"></div>
+            <div class="bottom-status-content">
+                <div class="status-item"><span class="dot bg-orange"></span> fatihportfolio.fig</div>
+                <div class="status-item copyright-text">&copy; 2026 &bull; made by fatih</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Memanggil JS Utama -->
+    <script src="script.js"></script>
+</body>
+</html>

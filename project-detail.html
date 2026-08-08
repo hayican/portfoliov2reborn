@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Work - Fatih Portfolio</title>
-<title>Work - Fatih Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="project.css"> <!-- Tambahan CSS Khusus Halaman Proyek -->
+    <title>Project Details - Fatih Portfolio</title>
+    
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="project-detail.css"> 
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
         <div class="cursor-label" id="cursorLabel">You</div>
     </div>
 
-    <!-- Latar Belakang Langit Tetap, Bintang & Generator Awan -->
+    <!-- Latar Belakang Langit Malam & Bintang -->
     <div class="fixed-sky-background">
         <div id="stars-container"></div> 
         <div class="cloud animated-cloud-1"></div>
@@ -54,92 +54,80 @@
         </div>
     </header>
 
-    <!-- Main Navigation Pill (Floating) - Tautan Mengarah ke index.html -->
+    <!-- Main Navigation Pill (Floating) -->
     <div class="floating-nav-container" id="floatingNav">
         <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
-                    <li><a href="index.html#hero"><span data-text="Home">Home</span></a></li>
-                    <li><a href="index.html#about"><span data-text="About">About</span></a></li>
-                    <!-- Menu Work dibuat Active -->
-                    <li><a href="project.html" class="active"><span data-text="Work">Work</span></a></li>
-                    <li><a href="index.html#contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
+                    <li><a href="index.html" data-target="hero"><span data-text="Home">Home</span></a></li>
+                    <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
+                    <li><a href="project.html" data-target="projects" class="active"><span data-text="Work">Work</span></a></li>
+                    <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
-    <!-- Projects Page Section (Simple Grid) -->
-    <section class="projects-page-wrapper">
-        <div class="projects-header">
-            <span class="script-text">all selected work</span>
-            <h2 class="projects-title">PROJECT <span class="text-orange">ARCHIVE</span></h2>
-            <p class="projects-desc">Every project below is live and running. Designed and built end to end by the two of us, so nothing gets handed off, watered down or left half finished.</p>
-        </div>
+    <!-- PROJECT DETAIL SECTION (STANDALONE) -->
+    <main class="detail-wrapper standalone-section">
+        
+        <!-- Kondisi 1: Project Valid & Ditemukan -->
+        <article id="dynamic-content" style="display: none;">
+            
+            <a href="index.html" class="back-link"><i class="ph-bold ph-arrow-left"></i> Back to Archive</a>
+            
+            <header class="detail-header">
+                <span class="detail-category" id="pd-category">Category</span>
+                <h1 class="detail-title" id="pd-title">Project Title</h1>
+                <div class="detail-tags" id="pd-tags"></div>
+            </header>
 
-        <!-- Grid Kartu Proyek -->
-        <div class="projects-grid">
-            
-            <!-- Card 1 -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <img src="assets/orienaweb.jpg" alt="Oriena Web Project" class="image-placeholder bg-gradient-dark">
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> ORIENA WEB</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">REACT</span>
-                        <span class="tag-pill">WEBFLOW</span>
-                    </div>
-                </div>
+            <div class="detail-hero">
+                <img src="" id="pd-cover" alt="Cover" class="hero-image">
             </div>
-            
-            <!-- Card 2 -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <img src="assets/xpact.png" alt="X-PACT" class="image-placeholder bg-gradient-dark">
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> X-PACT</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">VC S21</span>
-                        <span class="tag-pill">UI/UX</span>
+
+            <div class="detail-body">
+                <!-- Info Meta Kiri -->
+                <aside class="detail-sidebar">
+                    <div class="meta-box">
+                        <span class="meta-label">YEAR</span>
+                        <p class="meta-value" id="pd-year">202X</p>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Card 3 -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <img src="assets/gambar-project-3.png" alt="Jupiter Commerce" class="image-placeholder bg-gradient-dark">
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">COMMERCE</span>
+                    <div class="meta-box">
+                        <span class="meta-label">ROLE</span>
+                        <p class="meta-value" id="pd-role">Role Name</p>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Card 4 -->
-            <div class="project-card">
-                <div class="project-image-wrapper">
-                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                    <img src="assets/gambar-project-4.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light">
-                </div>
-                <div class="project-info">
-                    <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
-                    <div class="project-tags">
-                        <span class="tag-pill">SAAS</span>
+                    
+                    <div class="meta-actions">
+                        <!-- UBAH TEKS TOMBOL DI SINI -->
+                        <a href="#" id="pd-live-btn" target="_blank" class="btn-primary w-full">Live Demo <i class="ph-bold ph-arrow-up-right"></i></a>
+                        <a href="#" id="pd-repo-btn" target="_blank" class="btn-outline w-full" style="margin-top:12px">GitHub <i class="ph-bold ph-github-logo"></i></a>
                     </div>
+                </aside>
+
+                <!-- Konten Paragraf Kanan -->
+                <div class="detail-text-content">
+                    <h3 class="section-heading">Overview</h3>
+                    <p class="content-p" id="pd-summary"></p>
+                    
                 </div>
             </div>
 
+            <!-- Galeri Tambahan -->
+            <div class="detail-gallery" id="pd-gallery-section" style="display: none;">
+                <h3 class="section-heading text-center">Gallery</h3>
+                <div class="gallery-grid" id="pd-gallery"></div>
+            </div>
+        </article>
+
+        <!-- Kondisi 2: Project 404 (ID salah / tidak ditemukan) -->
+        <div id="fallback-content" class="not-found-state" style="display: none;">
+            <h1 class="projects-title" style="font-size: 80px;">404 <span class="text-orange">ERROR</span></h1>
+            <p class="projects-desc">It looks like this project doesn't exist or has been removed.</p>
+            <a href="project.html" class="btn-primary" style="margin-top: 30px;">Return to Work <i class="ph-bold ph-arrow-right"></i></a>
         </div>
-    </section>
+
+    </main>
 
     <!-- Dark Footer Section -->
     <footer class="site-footer">
@@ -152,22 +140,25 @@
             </div>
 
             <div class="footer-main-grid">
+                
+                <!-- Kolom Kiri: Ajakan & Email -->
                 <div class="footer-left">
                     <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
                     <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
                         awasadafatih8@gmail.com
                     </a>
-                    <a href="index.html#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
                 </div>
 
+                <!-- Kolom Kanan: Navigasi & Sosial Media -->
                 <div class="footer-right">
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Navigation</h4>
                         <ul>
-                            <li><a href="index.html#hero">Home</a></li>
-                            <li><a href="index.html#about">About</a></li>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About</a></li>
                             <li><a href="project.html">Work</a></li>
-                            <li><a href="index.html#contact">Contact</a></li>
+                            <li><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>
                     
@@ -180,6 +171,7 @@
                         </ul>
                     </div>
                 </div>
+
             </div>
         </div>
 
@@ -192,6 +184,8 @@
         </div>
     </footer>
 
-    <script src="project.js"></script>
+    <!-- SCRIPT KHUSUS HALAMAN DETAIL -->
+    <script src="project-data.js"></script>
+    <script src="project-detail.js"></script>
 </body>
 </html>
