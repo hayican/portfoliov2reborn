@@ -566,15 +566,34 @@ document.addEventListener("DOMContentLoaded", () => {
         // INIT LAYOUT PERTAMA KALI
         updateCarouselLayout();
 
-        // --- FITUR DRAG (SWIPE GESTURE) UNTUK PINDAH KARTU ---
+// ==========================================
+        //  LOGIKA DRAG, SWIPE, & TOMBOL DETAIL
+        // ==========================================
         
+        // 1. Matikan perilaku native "Ghost Drag" dari HTML
+        carouselArea.addEventListener('dragstart', (e) => e.preventDefault());
+
         const dragStart = (e) => {
+            // Hanya responsif terhadap klik kiri mouse atau sentuhan jari
+            if(e.type.includes('mouse') && e.button !== 0) return;
+            
             isDragging = true;
-            // Dapatkan posisi X (dukung mouse maupun sentuhan layar HP)
+            isMoved = false; // Reset status bergerak
             startPos = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
             
-            // Animasi cursor saat ditekan
-            if (customCursorEl) customCursorEl.classList.add('is-dragging-active');
+            if (customCursorEl && !customCursorEl.classList.contains('is-hovering-btn')) {
+                customCursorEl.classList.add('is-dragging-active');
+            }
+        };
+
+        const dragMove = (e) => {
+            if (!isDragging) return;
+            const currentPosition = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
+            
+            // Jika bergeser lebih dari 10px, ini fiks sebuah Drag/Swipe, BUKAN Klik
+            if (Math.abs(currentPosition - startPos) > 10) {
+                isMoved = true; 
+            }
         };
 
         const dragEnd = (e) => {
@@ -586,37 +605,66 @@ document.addEventListener("DOMContentLoaded", () => {
             const currentPosition = e.type.includes('mouse') ? e.pageX : (e.changedTouches ? e.changedTouches[0].clientX : startPos);
             const diff = currentPosition - startPos;
 
-            // Jika user nge-drag lebih dari 50px ke KIRI (Swipe Kiri -> Next Card)
-            if (diff < -50) {
+            // Pindah slide jika ditarik lebih dari 40px
+            if (diff < -40) {
                 moveSlide(1);
-            } 
-            // Jika user nge-drag lebih dari 50px ke KANAN (Swipe Kanan -> Prev Card)
-            else if (diff > 50) {
+            } else if (diff > 40) {
                 moveSlide(-1);
             }
         };
 
-        // Mouse Events
+        // Pasang Event Listeners (Mouse & Touch)
         carouselArea.addEventListener('mousedown', dragStart);
+        carouselArea.addEventListener('mousemove', dragMove); 
         carouselArea.addEventListener('mouseup', dragEnd);
         carouselArea.addEventListener('mouseleave', () => {
-            if(isDragging) dragEnd({type: 'mouseleave', pageX: startPos}); // Batal jika mouse keluar layar
+            if(isDragging) dragEnd({type: 'mouseleave', pageX: startPos});
         });
         
-        // Touch Events (Untuk Mobile)
         carouselArea.addEventListener('touchstart', dragStart, {passive: true});
+        carouselArea.addEventListener('touchmove', dragMove, {passive: true});
         carouselArea.addEventListener('touchend', dragEnd);
 
-        // --- EFEK CURSOR DRAG SAAT MASUK AREA CAROUSEL ---
+        // ==========================================
+        //  EFEK KURSOR DINAMIS & PENCEGAHAN KLIK
+        // ==========================================
+        
+        // Kursor DRAG saat di area Carousel
         if (customCursorEl && cursorLabelEl) {
             carouselArea.addEventListener('mouseenter', () => {
                 customCursorEl.classList.add('is-dragging');
-                cursorLabelEl.textContent = '< DRAG >';
+                if(!customCursorEl.classList.contains('is-hovering-btn')) {
+                    cursorLabelEl.textContent = '< DRAG >';
+                }
             });
             carouselArea.addEventListener('mouseleave', () => {
                 customCursorEl.classList.remove('is-dragging');
+                customCursorEl.classList.remove('is-hovering-btn');
                 cursorLabelEl.textContent = 'You';
             });
         }
+
+        // Kursor "OPEN" saat sorot Tombol Detail
+        const detailBtns = document.querySelectorAll('.project-detail-btn');
+        detailBtns.forEach(btn => {
+            
+            btn.addEventListener('mouseenter', () => {
+                if (cursorLabelEl) cursorLabelEl.textContent = 'OPEN';
+                if (customCursorEl) customCursorEl.classList.add('is-hovering-btn');
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                if (cursorLabelEl) cursorLabelEl.textContent = '< DRAG >';
+                if (customCursorEl) customCursorEl.classList.remove('is-hovering-btn');
+            });
+
+            // Cegah klik tombol terbuka jika pengguna sedang niat men-drag layar
+            btn.addEventListener('click', (e) => {
+                if (isMoved) {
+                    e.preventDefault(); 
+                }
+            });
+            
+        });
     }
 });

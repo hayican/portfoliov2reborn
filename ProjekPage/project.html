@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work - Fatih Portfolio</title>
+<title>Work - Fatih Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css"> <!-- Tambahan CSS Khusus Halaman Proyek -->
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Kursor Kustom -->
+    <div class="custom-cursor" id="customCursor">
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
+            <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-label" id="cursorLabel">You</div>
+    </div>
+
+    <!-- Latar Belakang Langit Tetap, Bintang & Generator Awan -->
+    <div class="fixed-sky-background">
+        <div id="stars-container"></div> 
+        <div class="cloud animated-cloud-1"></div>
+        <div class="cloud animated-cloud-2"></div>
+        <div class="cloud animated-cloud-3"></div>
+        <div class="cloud animated-cloud-4"></div>
+        <div class="cloud animated-cloud-5"></div>
+        <div class="cloud animated-cloud-6"></div>
+        <div class="cloud animated-cloud-7"></div>
+        <div class="cloud animated-cloud-8"></div>
+    </div>
+    
+    <!-- Header / Toolbar -->
+    <header class="app-header">
+        <div class="top-toolbar">
+            <div class="toolbar-left">
+                <div class="brand-logo">
+                    <div class="logo-box f4-logo">F4</div>
+                    <span class="brand-text">F4tihhAbr</span>
+                </div>
+            </div>
+            <div class="ruler-wrapper" id="ruler-container">
+                <div class="scroll-progress-bar" id="scrollProgress"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation Pill (Floating) - Tautan Mengarah ke index.html -->
+    <div class="floating-nav-container" id="floatingNav">
+        <div class="floating-pill nav-menu-pill">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html#hero"><span data-text="Home">Home</span></a></li>
+                    <li><a href="index.html#about"><span data-text="About">About</span></a></li>
+                    <!-- Menu Work dibuat Active -->
+                    <li><a href="project.html" class="active"><span data-text="Work">Work</span></a></li>
+                    <li><a href="index.html#contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Projects Page Section (Simple Grid) -->
+    <section class="projects-page-wrapper">
+        <div class="projects-header">
+            <span class="script-text">all selected work</span>
+            <h2 class="projects-title">PROJECT <span class="text-orange">ARCHIVE</span></h2>
+            <p class="projects-desc">Every project below is live and running. Designed and built end to end by the two of us, so nothing gets handed off, watered down or left half finished.</p>
+        </div>
+
+        <!-- Grid Kartu Proyek -->
+        <div class="projects-grid">
+            
+            <!-- Card 1 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/orienaweb.jpg" alt="Oriena Web Project" class="image-placeholder bg-gradient-dark">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title"><span class="orange-square"></span> ORIENA WEB</h3>
+                    <div class="project-tags">
+                        <span class="tag-pill">REACT</span>
+                        <span class="tag-pill">WEBFLOW</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/xpact.png" alt="X-PACT" class="image-placeholder bg-gradient-dark">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title"><span class="orange-square"></span> X-PACT</h3>
+                    <div class="project-tags">
+                        <span class="tag-pill">VC S21</span>
+                        <span class="tag-pill">UI/UX</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/gambar-project-3.png" alt="Jupiter Commerce" class="image-placeholder bg-gradient-dark">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
+                    <div class="project-tags">
+                        <span class="tag-pill">COMMERCE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/gambar-project-4.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light">
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
+                    <div class="project-tags">
+                        <span class="tag-pill">SAAS</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Dark Footer Section -->
+    <footer class="site-footer">
+        <div class="footer-grid-bg"></div>
+        <div class="footer-content-wrapper">
+            
+            <div class="footer-top-bar">
+                <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
+                <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
+            </div>
+
+            <div class="footer-main-grid">
+                <div class="footer-left">
+                    <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
+                        awasadafatih8@gmail.com
+                    </a>
+                    <a href="index.html#contact" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                </div>
+
+                <div class="footer-right">
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Navigation</h4>
+                        <ul>
+                            <li><a href="index.html#hero">Home</a></li>
+                            <li><a href="index.html#about">About</a></li>
+                            <li><a href="project.html">Work</a></li>
+                            <li><a href="index.html#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-nav-group">
+                        <h4 class="footer-nav-title">Socials</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Instagram <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="#" target="_blank">LinkedIn <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="mailto:awasadafatih8@gmail.com">Email <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+            <div class="bottom-ruler"></div>
+            <div class="bottom-status-content">
+                <div class="status-item"><span class="dot bg-orange"></span> fatihportfolio.fig</div>
+                <div class="status-item copyright-text">&copy; 2026 &bull; made by fatih</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="project.js"></script>
+</body>
+</html>
