@@ -33,26 +33,37 @@ const projectsData = [
         tags: ["Expo", "NodeJS", "ReactNative", "POSSystem"],
         coverImage: "assets/Pasnote/pasnote-mockup.png",
         year: "2026",
-        role: "Front-End Engineer",
+        role: "Front-End Developer & UI Designer",
         summary: "PasNote adalah aplikasi POS (Point of Sales) berbasis mobile yang terintegrasi langsung dengan perangkat IoT (timbangan digital). Aplikasi ini dirancang khusus untuk membantu UMKM F&B (seperti bakery dan coffee shop) dalam mencatat transaksi kasir, memantau laporan keuangan, dan melacak stok bahan baku secara otomatis dari dapur hingga ke meja kasir.",
         gallery: ["assets/Pasnote/pasnote-mockup.png", "assets/Pasnote/pasnote-galery.png"],
         liveLink: "",
         repoLink: ""
     },
     {
-        id: "cinedream",
-        title: "CINEDREAM",
-        category: "SaaS / Management",
-        tags: ["SAAS", "REACT"],
-        coverImage: "assets/gambar-project-4.png",
-        year: "2024",
-        role: "Full-Stack Developer",
-        summary: "Aplikasi SaaS untuk manajemen produksi video dan film indie, dirancang agar kolaborasi tim lebih terpusat.",
-        problem: "Kru film indie sering kesulitan melacak timeline produksi, revisi naskah, dan alokasi budget karena menggunakan banyak tools yang terpisah-pisah.",
-        process: "Membangun antarmuka kanban interaktif dan fitur sinkronisasi real-time yang memungkinkan sutradara, produser, dan kru berkolaborasi di satu tempat yang sama.",
-        result: "Sukses mempercepat alur kerja pra-produksi hingga 40% bagi tim pembuat film indie yang menjadi beta-tester kami.",
-        gallery: [],
-        liveLink: "#",
-        repoLink: "#"
-    }
+        id: "tanisync",
+        title: "TANISYNC",
+        category: "Eco-Productivity / Urban Gardening",
+        tags: ["HabitTracker"],
+        coverImage: "assets/TaniSync/tanisync-mockup.png",
+        year: "2026",
+        role: "Front-End Developer & UI Designer",
+        summary: "TaniSync adalah aplikasi urban gardening berkonsep habit-tracker yang membantu masyarakat perkotaan membangun rutinitas merawat tanaman di rumah. Melalui pengingat cerdas, gamifikasi, dan fitur komunitas, aplikasi ini menyederhanakan proses berkebun di lahan sempit agar lebih mudah, konsisten, dan menyenangkan.",
+        gallery: ["assets/TaniSync/tanisync-mockup.png", "assets/TaniSync/tanisync-galery.png"],
+        liveLink: "",
+        repoLink: ""
+    },
+    {
+        id: "zombietyping",
+        title: "ZOMBIE TYPING",
+        category: "Game Development / Arcade-Survival",
+        tags: ["HTML5", "CSS3", "JavaScript", "GameDevelopment"],
+        coverImage: "assets/ZombieTyping/zombie-cover.png",
+        year: "2026",
+        role: "Front-End Developer & Game Designer",
+        summary: "Typing Z: School Survival adalah sebuah web game arcade-survival bergaya pixel-art yang menggabungkan mekanika kecepatan mengetik (typing) dengan elemen tower defense. Dalam game ini, pemain ditantang untuk mengetik kata yang muncul di layar secara cepat dan akurat untuk menembakkan peluru air dan bertahan dari gelombang zombi yang terus berdatangan. Game ini dibangun sepenuhnya menggunakan Vanilla JavaScript tanpa framework.",
+        gallery: ["assets/ZombieTyping/zombie1.png", "assets/ZombieTyping/zombie2.png", "assets/ZombieTyping/zombie3.png", "assets/ZombieTyping/zombie4.png"],
+        liveLink: "https://zombie-typing.vercel.app/",
+        repoLink: "https://github.com/hayican/Zombie-Typing"
+    },    
+    
 ];

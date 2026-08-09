@@ -1,5 +1,79 @@
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ==========================================================================
+    // 00. OPENING SCREEN / PRELOADER LOGIC
+    // ==========================================================================
+    const preloader = document.getElementById('preloader');
+    const body = document.body;
+
+    // Pastikan kode berjalan aman tanpa error jika elemen terhapus secara tak sengaja
+    if (preloader) {
+        // Cek Session Storage: Jika user SUDAH pernah melihat preloader di sesi ini, hancurkan seketika
+        if (sessionStorage.getItem('hasSeenPreloader') === 'true') {
+            preloader.style.display = 'none';
+            body.classList.remove('no-scroll');
+        } else {
+            // JIKA KUNJUNGAN PERTAMA: Kunci scroll body
+            body.classList.add('no-scroll');
+
+            const progressBar = document.getElementById('progressBar');
+            const progressCounter = document.getElementById('progressCounter');
+            const preloaderContent = document.querySelector('.preloader-content');
+            const letters = document.querySelectorAll('.preloader-title .letter');
+
+            // 1. Animasi Reveal Huruf (Berurutan / Staggered)
+            letters.forEach((letter, index) => {
+                setTimeout(() => {
+                    letter.classList.add('revealed');
+                }, 200 + (index * 120)); // Jeda 120ms antar setiap huruf
+            });
+
+            // 2. Simulasi Loading Progress Bar (0% ke 100% dalam waktu ~2.2 Detik)
+            let progress = 0;
+            const duration = 2200; // Total durasi loading bar
+            const interval = 20;   // Update setiap 20ms
+            const step = (100 / (duration / interval));
+
+            const progressInterval = setInterval(() => {
+                progress += step;
+                
+                // Tambahkan efek akselerasi palsu agar terlihat natural seperti loading beneran
+                let visualProgress = progress + (Math.random() * 2); 
+                if (visualProgress >= 100) visualProgress = 100;
+
+                progressBar.style.width = `${visualProgress}%`;
+                progressCounter.textContent = `${Math.floor(visualProgress)}%`;
+
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    progressBar.style.width = `100%`;
+                    progressCounter.textContent = `100%`;
+
+                    // 3. SEQUENCE EXIT ANIMATION (Setelah 100%)
+                    setTimeout(() => {
+                        // A. Fade-Out seluruh elemen teks & bar secara bersamaan
+                        preloaderContent.style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            // B. Angkat layar hitam ke atas (Curtain Reveal)
+                            preloader.classList.add('slide-up');
+                            // Buka kunci scroll agar user bisa mengakses Hero Section
+                            body.classList.remove('no-scroll');
+
+                            // C. Tandai session storage agar tidak muncul lagi & Hapus dari DOM
+                            sessionStorage.setItem('hasSeenPreloader', 'true');
+                            
+                            setTimeout(() => {
+                                preloader.remove(); // Bersihkan HTML agar web tetap ringan
+                            }, 800); // Jeda menunggu animasi slide-up CSS selesai
+                            
+                        }, 400); // Tunggu fade-out content selesai
+                    }, 300); // Jeda sangat singkat (300ms) saat menyentuh 100% sebelum fade-out
+                }
+            }, interval);
+        }
+    }
+
     // --- 0. GENERATOR BINTANG MALAM HARIAN (NIGHT SKY) ---
     const starsContainer = document.getElementById('stars-container');
     if (starsContainer) {
@@ -128,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         function initParticles() {
             particleArray = [];
             ctx.fillStyle = 'white';
-            ctx.font = '900 135px Inter, sans-serif'; 
+            ctx.font = '900 105px Inter, sans-serif'; 
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             

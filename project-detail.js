@@ -170,4 +170,24 @@ document.addEventListener("DOMContentLoaded", () => {
         if (contentEl) contentEl.style.display = 'none';
         if (fallbackEl) fallbackEl.style.display = 'flex'; // Munculkan peringatan 404
     }
+
+        // Deteksi klik pada setiap kartu
+    const allCards = document.querySelectorAll('.cert-card');
+    allCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            openModal(id);
+        });
+
+        // Efek kursor jadi OPEN saat hover kartu
+        card.addEventListener('mouseenter', () => {
+            if (cursorLabelEl) cursorLabelEl.textContent = 'OPEN';
+            if (customCursorEl) customCursorEl.classList.add('is-hovering-btn');
+        });
+        card.addEventListener('mouseleave', () => {
+            if (cursorLabelEl) cursorLabelEl.textContent = 'You';
+            if (customCursorEl) customCursorEl.classList.remove('is-hovering-btn');
+        });
+    });
+
 });

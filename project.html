@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Work - Fatih Portfolio</title>
-    <!-- Memanggil file CSS utama -->
-    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project-grid.css"> 
     
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
@@ -25,7 +22,6 @@
         <div class="cursor-label" id="cursorLabel">You</div>
     </div>
 
-    <!-- Latar Belakang Langit Malam & Bintang -->
     <div class="fixed-sky-background">
         <div id="stars-container"></div> 
         <div class="cloud animated-cloud-1"></div>
@@ -38,7 +34,6 @@
         <div class="cloud animated-cloud-8"></div>
     </div>
     
-    <!-- Header / Toolbar -->
     <header class="app-header">
         <div class="top-toolbar">
             <div class="toolbar-left">
@@ -53,132 +48,121 @@
         </div>
     </header>
 
-    <!-- Main Navigation Pill (Floating) -->
     <div class="floating-nav-container" id="floatingNav">
         <div class="floating-pill nav-menu-pill">
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.html" data-target="hero"><span data-text="Home">Home</span></a></li>
                     <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
-                    <!-- Menu Work Dibuat Aktif secara statis -->
                     <li><a href="project.html" data-target="projects" class="active"><span data-text="Work">Work</span></a></li>
+                    <li><a href="sertifikat.html" data-target="certificate"><span data-text="Certificates">Certificates</span></a></li>
                     <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
         </div>
     </div>
 
-    <!-- PROJECTS SECTION (STANDALONE) -->
-    <!-- Penambahan class "standalone-section" agar posisinya ke tengah layar -->
+    <!-- PROJECTS SECTION (GRID MODE) -->
     <main class="projects-section standalone-section" id="projects">
-        <div class="projects-header-wrapper">
-            <div class="projects-header">
-                <span class="script-text">selected work</span>
-                <h2 class="projects-title">WORK THAT <span class="text-orange">EARNS</span> ITS KEEP</h2>
-            </div>
-        </div>
 
-        <div class="carousel-outer-wrapper" id="carouselDragArea">
-            <div class="infinite-carousel-container" id="infiniteCarousel">
-                <div class="infinite-track" id="carouselTrack">
-                    
-                    <!-- Card 1 -->
-                    <div class="infinite-card" data-index="0">
-                        <div class="project-card">
-                            <div class="project-image-wrapper">
-                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/OrienaWeb/orienaweb.png" alt="Oriena Web Project" class="image-placeholder bg-gradient-dark" draggable="false">
-                            </div>
-                            <div class="project-info">
-                                <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> ORIENA WEB</h3>
-                                    <div class="project-tags">
-                                        <span class="tag-pill">REACT</span>
-                                        <span class="tag-pill">WEBFLOW</span>
-                                    </div>
-                                </div>
-                                <a href="project-detail.html?id=oriena-web" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
-                            </div>
+        <!-- Wadah Grid Baru (3 Kolom) -->
+        <div class="projects-grid-container">
+            
+            <!-- Card 1 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/OrienaWeb/orienaweb.png" alt="Oriena Web Project" class="image-placeholder bg-gradient-dark">
+                </div>
+                <div class="project-info">
+                    <div class="info-meta">
+                        <h3 class="project-title"><span class="orange-square"></span> ORIENA WEB</h3>
+                        <div class="project-tags">
+                            <span class="tag-pill">REACT</span>
+                            <span class="tag-pill">WEBFLOW</span>
                         </div>
                     </div>
-                    
-                    <!-- Card 2 -->
-                    <div class="infinite-card" data-index="1">
-                        <div class="project-card">
-                            <div class="project-image-wrapper">
-                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/XpactWeb/xpact.png" alt="X-PACT" class="image-placeholder bg-gradient-dark" draggable="false">
-                            </div>
-                            <div class="project-info">
-                                <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> X-PACT</h3>
-                                    <div class="project-tags">
-                                        <span class="tag-pill">React.js</span>
-                                        <span class="tag-pill">Tailwind CSS</span>
-                                        <span class="tag-pill">UI/UX Design</span>
-                                    </div>
-                                </div>
-                                <a href="project-detail.html?id=xpact" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Card 3 -->
-                    <div class="infinite-card" data-index="2">
-                        <div class="project-card">
-                            <div class="project-image-wrapper">
-                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/Pasnote/pasnote-mockup.png" alt="Jupiter Commerce" class="image-placeholder bg-gradient-dark" draggable="false">
-                            </div>
-                            <div class="project-info">
-                                <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
-                                    <div class="project-tags">
-                                        <span class="tag-pill">ReactNative</span>
-                                        <span class="tag-pill">NodeJS</span>
-                                        <span class="tag-pill">POSSystem</span>
-                                        <span class="tag-pill">Expo</span>
-                                    </div>
-                                </div>
-                                <a href="project-detail.html?id=pasnote" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Card 4 -->
-                    <div class="infinite-card" data-index="3">
-                        <div class="project-card">
-                            <div class="project-image-wrapper">
-                                <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/gambar-project-4.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light" draggable="false">
-                            </div>
-                            <div class="project-info">
-                                <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
-                                    <div class="project-tags">
-                                        <span class="tag-pill">SAAS</span>
-                                    </div>
-                                </div>
-                                <a href="project-detail.html?id=cinedream" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
+                    <a href="project-detail.html?id=oriena-web" class="project-detail-btn">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
                 </div>
             </div>
             
-            <!-- Controls: Buttons & Progress Bar -->
-            <div class="carousel-controls">
-                <button class="carousel-btn prev" id="prevBtn"><i class="ph-bold ph-caret-left"></i></button>
-                <div class="carousel-progress">
-                    <div class="progress-bar-indicator" id="progressIndicator"></div>
+            <!-- Card 2 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/XpactWeb/xpact.png" alt="X-PACT" class="image-placeholder bg-gradient-dark">
                 </div>
-                <button class="carousel-btn next" id="nextBtn"><i class="ph-bold ph-caret-right"></i></button>
+                <div class="project-info">
+                    <div class="info-meta">
+                        <h3 class="project-title"><span class="orange-square"></span> X-PACT</h3>
+                        <div class="project-tags">
+                            <span class="tag-pill">React.js</span>
+                            <span class="tag-pill">Tailwind CSS</span>
+                            <span class="tag-pill">UI/UX Design</span>
+                        </div>
+                    </div>
+                    <a href="project-detail.html?id=xpact" class="project-detail-btn">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
+                </div>
             </div>
+            
+            <!-- Card 3 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/Pasnote/pasnote-mockup.png" alt="Pasnote POS" class="image-placeholder bg-gradient-dark">
+                </div>
+                <div class="project-info">
+                    <div class="info-meta">
+                        <h3 class="project-title"><span class="orange-square"></span> Pasnote</h3>
+                        <div class="project-tags">
+                            <span class="tag-pill">ReactNative</span>
+                            <span class="tag-pill">NodeJS</span>
+                            <span class="tag-pill">POSSystem</span>
+                            <span class="tag-pill">Expo</span>
+                        </div>
+                    </div>
+                    <a href="project-detail.html?id=pasnote" class="project-detail-btn">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/Tanisync/tanisync-mockup.png" alt="TaniSync" class="image-placeholder bg-gradient-light">
+                </div>
+                <div class="project-info">
+                    <div class="info-meta">
+                        <h3 class="project-title"><span class="orange-square"></span> TaniSync</h3>
+                        <div class="project-tags">
+                            <span class="tag-pill">HabitTracker</span>
+                        </div>
+                    </div>
+                    <a href="project-detail.html?id=tanisync" class="project-detail-btn">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-image-wrapper">
+                    <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
+                    <img src="assets/ZombieTyping/zombie-cover.png" alt="TaniSync" class="image-placeholder bg-gradient-light">
+                </div>
+                <div class="project-info">
+                    <div class="info-meta">
+                        <h3 class="project-title"><span class="orange-square"></span> Zombie Typing</h3>
+                        <div class="project-tags">
+                            <span class="tag-pill">HTML5</span>
+                            <span class="tag-pill">CSS3</span>
+                            <span class="tag-pill">JavaScript</span>
+                            <span class="tag-pill">GameDevelopment</span>
+                        </div>
+                    </div>
+                    <a href="project-detail.html?id=zombietyping" class="project-detail-btn">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
+                </div>
+            </div>
+
         </div>
     </main>
 
-    <!-- Dark Footer Section -->
     <footer class="site-footer">
         <div class="footer-grid-bg"></div>
         <div class="footer-content-wrapper">
@@ -229,7 +213,6 @@
         </div>
     </footer>
 
-    <!-- Memanggil JS Utama -->
     <script src="script.js"></script>
 </body>
 </html>

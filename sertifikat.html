@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates - Fatih Portfolio</title>
+    
+    <!-- Memanggil CSS Global dan CSS Khusus Sertifikat -->
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="sertifikat.css"> 
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <!-- Kursor Kustom -->
+    <div class="custom-cursor" id="customCursor">
+        <svg width="24" height="28" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg" class="cursor-arrow">
+            <path d="M2.5 2.5L18.5 9.5L11.5 12L8 20L2.5 2.5Z" fill="#0ea5e9" stroke="white" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <div class="cursor-label" id="cursorLabel">You</div>
+    </div>
+
+    <!-- Latar Belakang -->
+    <div class="fixed-sky-background">
+        <div id="stars-container"></div> 
+        <div class="cloud animated-cloud-1"></div><div class="cloud animated-cloud-2"></div>
+    </div>
+    
+    <header class="app-header">
+        <div class="top-toolbar">
+            <div class="toolbar-left">
+                <div class="brand-logo"><div class="logo-box f4-logo">F4</div><span class="brand-text">F4tihhAbr</span></div>
+            </div>
+            <div class="ruler-wrapper" id="ruler-container"><div class="scroll-progress-bar" id="scrollProgress"></div></div>
+        </div>
+    </header>
+
+    <div class="floating-nav-container" id="floatingNav">
+        <div class="floating-pill nav-menu-pill">
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" data-target="hero"><span data-text="Home">Home</span></a></li>
+                    <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
+                    <li><a href="project.html" data-target="projects"><span data-text="Work">Work</span></a></li>
+                    <li><a href="sertifikat.html" data-target="certificate" class="active"><span data-text="Certificates">Certificates</span></a></li>
+                    <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- CERTIFICATES SECTION -->
+    <main class="projects-section standalone-section" id="certificate">
+        <div class="projects-header-wrapper">
+            <div class="projects-header">
+                <span class="script-text">achievements</span>
+                <h2 class="projects-title">MILESTONES & <span class="text-orange">CERTIFICATES</span></h2>
+            </div>
+        </div>
+
+        <!-- Wadah Grid Sertifikat (Akan diisi otomatis oleh JS) -->
+        <div class="certificates-grid-container" id="certGridContainer">
+            <!-- Kartu akan di-inject ke sini -->
+        </div>
+    </main>
+
+    <!-- POP-UP MODAL (HANYA GAMBAR) -->
+    <div class="modal-overlay" id="certModal">
+        <button class="modal-close-btn" id="modalCloseBtn"><i class="ph-bold ph-x"></i></button>
+        <div class="modal-content">
+            <div class="modal-body">
+                <img src="" id="m-img" alt="Sertifikat" class="modal-image">
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-grid-bg"></div>
+        <div class="footer-content-wrapper">
+            <div class="footer-top-bar">
+                <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
+                <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
+            </div>
+            <div class="footer-main-grid">
+                <div class="footer-left">
+                    <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">awasadafatih8@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="sertifikat.js"></script>
+</body>
+</html>

@@ -15,6 +15,33 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
+    <!-- ==========================================
+         OPENING SCREEN / PRELOADER 
+         ========================================== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <span class="preloader-label">SYSTEM_INIT / LOADING EXPERIENCE</span>
+            <h1 class="preloader-title">
+                <span class="letter">F</span>
+                <span class="letter">A</span>
+                <span class="letter">T</span>
+                <span class="letter">I</span>
+                <span class="letter">H</span>
+            </h1>
+            <div class="preloader-progress-wrapper">
+                <div class="preloader-progress-bar" id="progressBar"></div>
+            </div>
+            <div class="preloader-counter" id="progressCounter">0%</div>
+        </div>
+    </div>
+
+    <!-- Fallback Anti-Error: Jika JavaScript user mati, Preloader otomatis sembunyi dan scroll kembali normal -->
+    <noscript>
+        <style>
+            .preloader { display: none !important; }
+            body.no-scroll { overflow: auto !important; height: auto !important; }
+        </style>
+    </noscript>
 
     <!-- Kursor Kustom harus ada di Root paling awal untuk menghindari masalah z-index -->
     <div class="custom-cursor" id="customCursor">
@@ -63,6 +90,7 @@
                     <li><a href="index.html" data-target="hero" class="active"><span data-text="Home">Home</span></a></li>
                     <li><a href="about.html" data-target="about"><span data-text="About">About</span></a></li>
                     <li><a href="project.html" data-target="projects"><span data-text="Work">Work</span></a></li>
+                    <li><a href="sertifikat.html" data-target="certificate"><span data-text="Certificates">Certificates</span></a></li>
                     <li><a href="contact.html" data-target="contact" class="nav-contact-btn"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </nav>
@@ -77,7 +105,7 @@
             <div class="figma-box top-box">
                 <div class="figma-handle nw"></div><div class="figma-handle ne"></div>
                 <div class="figma-handle sw"></div><div class="figma-handle se"></div>
-                <p><span class="yc-square">W</span>elcome to</p>
+                <p><span class="yc-square">C</span>urrently building</p>
             </div>
 
             <!-- Canvas untuk Efek Partikel Teks -->
@@ -305,7 +333,7 @@
                             </div>
                             <div class="project-info">
                                 <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> Jupiter</h3>
+                                    <h3 class="project-title"><span class="orange-square"></span> Pasnote</h3>
                                     <div class="project-tags">
                                         <span class="tag-pill">ReactNative</span>
                                         <span class="tag-pill">NodeJS</span>
@@ -323,16 +351,16 @@
                         <div class="project-card">
                             <div class="project-image-wrapper">
                                 <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/gambar-project-4.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light" draggable="false">
+                                <img src="assets/Tanisync/tanisync-mockup.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light" draggable="false">
                             </div>
                             <div class="project-info">
                                 <div class="info-meta">
-                                    <h3 class="project-title"><span class="orange-square"></span> CineDream</h3>
+                                    <h3 class="project-title"><span class="orange-square"></span> TaniSync</h3>
                                     <div class="project-tags">
-                                        <span class="tag-pill">SAAS</span>
+                                        <span class="tag-pill">HabitTracker</span>
                                     </div>
                                 </div>
-                                <a href="project-detail.html?id=cinedream" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
+                                <a href="project-detail.html?id=tanisync" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
                             </div>
                         </div>
                     </div>

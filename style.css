@@ -29,6 +29,108 @@
     --font-sans: 'Inter', sans-serif;
 }
 
+/* ==========================================================================
+   OPENING SCREEN / PRELOADER
+   ========================================================================== */
+/* Mengunci scroll body saat preloader aktif */
+body.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+}
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0B0B0B; /* Dark solid developer vibe */
+    z-index: 999999900; /* Angka super tinggi, tapi TETAP DI BAWAH custom cursor (999999999) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1); /* Transisi smooth slide-up */
+    will-change: transform;
+}
+
+/* Class pemicu saat preloader terangkat (Curtain Reveal) */
+.preloader.slide-up {
+    transform: translateY(-100%);
+}
+
+.preloader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 320px;
+    padding: 0 40px;
+    transition: opacity 0.4s ease; /* Transisi untuk fade-out elemen di dalam */
+}
+
+.preloader-label {
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b; /* Abu-abu redup */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeInPreloader 0.5s ease forwards 0.2s;
+}
+
+.preloader-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 64px;
+    color: white;
+    letter-spacing: -2px;
+    margin: 0 0 40px 0;
+    display: flex;
+    overflow: hidden; /* Memotong huruf sebelum ter-reveal */
+}
+
+.preloader-title .letter {
+    display: inline-block;
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+/* Class untuk memunculkan huruf satu per satu */
+.preloader-title .letter.revealed {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.preloader-progress-wrapper {
+    width: 100%;
+    height: 1px; /* Garis sangat tipis/clean */
+    background-color: rgba(255, 255, 255, 0.1);
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.preloader-progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #B5342A; /* Aksen merah sesuai request */
+    transition: width 0.1s linear;
+}
+
+.preloader-counter {
+    font-family: var(--font-mono, 'Space Mono', monospace);
+    font-size: 12px;
+    font-weight: 700;
+    color: #B5342A; /* Aksen merah */
+    align-self: flex-end; /* Menempatkan angka 100% di pojok kanan bawah bar */
+}
+
+@keyframes fadeInPreloader {
+    to { opacity: 1; }
+}
+
 body {
     font-family: var(--font-sans);
     min-height: 100vh;
@@ -360,114 +462,40 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 
 /* ==========================================================================
-   7. PROJECTS SECTION (INFINITE LANDSCAPE COVERFLOW CAROUSEL)
+   7. PROJECTS SECTION (SHARED: CAROUSEL & GRID)
    ========================================================================== */
-.projects-section { 
-    padding: 80px 0 120px 0; 
-    position: relative; 
-    z-index: 50; 
-    overflow: hidden; 
-}
-
-.projects-header-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
-    padding: 0 40px;
-    position: relative;
-    z-index: 10;
-}
-
+.projects-section { padding: 80px 0 120px 0; position: relative; z-index: 50; overflow: hidden; }
+.projects-header-wrapper { max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 40px; position: relative; z-index: 10; }
 .projects-header { text-align: center; margin-bottom: 60px; position: relative; z-index: 2; color: var(--sky-text); }
 .projects-desc { font-size: 15px; color: var(--sky-text); line-height: 1.6; max-width: 580px; margin: 20px auto 0; font-weight: 500; opacity: 0.9; }
 
-/* Wrapper Drag & Disable Select */
-.carousel-outer-wrapper { 
-    width: 100%; 
-    position: relative; 
-    margin-top: 20px; 
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-}
-
-/* Container utama (Kaca jendela) */
-.infinite-carousel-container {
-    width: 100%;
-    height: 60vh; /* Menggunakan VH agar adaptif terhadap tinggi layar */
-    min-height: 480px;
-    max-height: 650px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    perspective: 1500px; 
-}
-
-/* Track sebagai poros referensi */
-.infinite-track {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Desain Kartu Lanskap Besar */
-.infinite-card {
-    position: absolute;
-    width: 62vw; 
-    max-width: 900px; /* Batas wajar di monitor ultra wide */
-    min-width: 340px;
-    height: 100%; /* PERBAIKAN: Harus 100% agar presisi mengikuti tinggi container */
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), 
-                opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
-                filter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    will-change: transform, opacity;
-    pointer-events: none; 
-}
-
-/* Elemen anak pada kartu aktif dapat diinteraksi */
+/* --- A. CAROUSEL MODE (index.html) --- */
+.carousel-outer-wrapper { width: 100%; position: relative; margin-top: 20px; user-select: none; -webkit-user-select: none; -moz-user-select: none; }
+.infinite-carousel-container { width: 100%; height: 60vh; min-height: 480px; max-height: 650px; position: relative; display: flex; justify-content: center; align-items: center; perspective: 1500px; }
+.infinite-track { width: 100%; height: 100%; position: relative; display: flex; justify-content: center; align-items: center; }
+.infinite-card { position: absolute; width: 62vw; max-width: 900px; min-width: 340px; height: 100%; transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); will-change: transform, opacity; pointer-events: none; }
 .infinite-card.center-card { pointer-events: auto; z-index: 10; }
 .infinite-card.center-card * { pointer-events: auto; }
 
-/* Desain Kartu Asli */
-.project-card { 
-    width: 100%; height: 100%;
-    background-color: rgba(255, 255, 255, 0.95); 
-    backdrop-filter: blur(10px); 
-    border: 1px solid rgba(255, 255, 255, 0.5); 
-    border-radius: 28px; 
-    padding: 20px; 
-    display: flex; flex-direction: column;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
-    transition: box-shadow 0.6s ease;
-}
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 32px; margin-top: 180px; padding: 0 40px; position: relative; z-index: 20; }
+.carousel-btn { background: rgba(26, 18, 36, 0.35); border: 1px solid rgba(245, 239, 224, 0.3); color: var(--sky-text); width: 54px; height: 54px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: none; transition: background 0.2s, transform 0.2s, border-color 0.2s; }
+.carousel-btn:hover { background: var(--color-orange); border-color: var(--color-orange); color: white; transform: scale(1.05); }
+.carousel-progress { width: 320px; height: 12px; background: rgba(26, 18, 36, 0.5); border-radius: 12px; position: relative; border: 1px solid rgba(245, 239, 224, 0.1); box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+.progress-bar-indicator { height: 100%; background: var(--color-orange); width: 25%; border-radius: 12px; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 0 12px rgba(242, 85, 44, 0.6); transform: translateX(0%); }
 
-/* Bayangan dominan HANYA untuk kartu di tengah */
-.infinite-card.center-card .project-card {
-    box-shadow: 0 40px 90px rgba(0,0,0,0.35); 
-    border-color: rgba(255, 255, 255, 0.95);
-}
+/* --- B. GRID MODE (project.html) --- */
+.projects-grid-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 10; }
 
-.project-image-wrapper { 
-    position: relative; 
-    width: 100%; 
-    flex-grow: 1; /* Biarkan wrapper ini memakan sisa tinggi kosong */
-    border-radius: 18px; 
-    overflow: hidden; 
-    margin-bottom: 20px; 
-    background-color: #0f172a; 
-}
+/* --- C. DESAIN KARTU BERSAMA --- */
+.project-card { width: 100%; height: 600px; background-color: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 28px; padding: 20px; display: flex; flex-direction: column; box-shadow: 0 15px 35px rgba(0,0,0,0.1); transition: box-shadow 0.4s ease, transform 0.4s ease; }
+.infinite-card.center-card .project-card { box-shadow: 0 40px 90px rgba(0,0,0,0.35); border-color: rgba(255, 255, 255, 0.95); }
 
-.image-placeholder { 
-    width: 100%; 
-    height: 100%; 
-    object-fit: cover; 
-    object-position: center; 
-    display: block;
-}
+/* Hover efek hanya aktif jika di grid ATAU jika kartu carousel di tengah */
+.projects-grid-container .project-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,0.25); border-color: rgba(255, 255, 255, 0.95); }
+
+.project-image-wrapper { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 18px; overflow: hidden; margin-bottom: 20px; background-color: #0f172a; }
+.image-placeholder { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.5s ease; }
+.projects-grid-container .project-card:hover .image-placeholder { transform: scale(1.05); }
 
 .bg-gradient-dark { background: radial-gradient(circle at center, #2d3748 0%, #0f172a 100%); }
 .bg-gradient-light { background: radial-gradient(circle at center, #f8fafc 0%, #cbd5e1 100%); }
@@ -476,133 +504,33 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .pulse-dot { width: 8px; height: 8px; background-color: #ef4444; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
 @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-/* PERBAIKAN: Hapus pembatasan height 40px agar tombol muat */
-.project-info { 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    padding: 10px 8px 8px 8px; 
-    height: auto; /* Membiarkan tinggi beradaptasi */
-    flex-shrink: 0; 
-}
+/* PERBAIKAN ALIGNMENT (RATA KIRI) */
+.project-info { display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; flex-grow: 1; gap: 20px; padding: 10px 4px 4px 4px; }
+.info-meta { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; width: 100%; text-align: left; }
 
-.project-title { font-size: 26px; font-weight: 800; color: var(--color-dark); display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; margin: 0; }
-.orange-square { width: 8px; height: 8px; background-color: var(--color-orange); border-radius: 2px; }
-.project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-.tag-pill { background-color: rgba(241, 245, 249, 0.8); color: #64748b; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 6px 14px; border-radius: 999px; border: 1px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
+.project-title { font-size: 24px; font-weight: 800; color: var(--color-dark); display: flex; align-items: center; justify-content: flex-start; gap: 10px; letter-spacing: -0.5px; margin: 0; width: 100%; }
+.orange-square { width: 8px; height: 8px; background-color: var(--color-orange); border-radius: 2px; flex-shrink: 0; }
+.project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; justify-content: flex-start; width: 100%; }
+.tag-pill { background-color: rgba(241, 245, 249, 0.8); color: #64748b; font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid #e2e8f0; text-transform: uppercase; letter-spacing: 0.5px; }
 
-/* Susunan teks Info di Kartu */
-.info-meta {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-/* Desain Tombol Detail */
-.project-detail-btn {
-    background-color: var(--color-dark);
-    color: white;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 12px 24px;
-    border-radius: 999px;
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: none;
-    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
-    pointer-events: auto; 
-}
-
+.project-detail-btn { background-color: var(--color-dark); color: white; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; cursor: none; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s; width: 100%; }
 .project-detail-btn i { font-size: 14px; }
+.project-detail-btn:hover { background-color: var(--color-orange); transform: translateY(-3px); }
 
-.project-detail-btn:hover {
-    background-color: var(--color-orange);
-    transform: translateY(-3px);
+/* --- RESPONSIVE PROJECT SECTION --- */
+@media (max-width: 1024px) {
+    .projects-grid-container { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Control Bawah (Navigasi Button & Progress) */
-.carousel-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    margin-top: 40px; /* PERBAIKAN: Dikembalikan ke margin wajar */
-    padding: 0 40px;
-    position: relative;
-    z-index: 20;
-}
-
-.carousel-btn {
-    background: rgba(26, 18, 36, 0.35);
-    border: 1px solid rgba(245, 239, 224, 0.3);
-    color: var(--sky-text);
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 20px;
-    cursor: none;
-    transition: background 0.2s, transform 0.2s, border-color 0.2s;
-}
-
-.carousel-btn:hover { 
-    background: var(--color-orange); 
-    border-color: var(--color-orange); 
-    color: white;
-    transform: scale(1.05); 
-}
-
-/* Progress Bar */
-.carousel-progress {
-    width: 320px;
-    height: 12px;
-    background: rgba(26, 18, 36, 0.5); 
-    border-radius: 12px;
-    position: relative;
-    border: 1px solid rgba(245, 239, 224, 0.1);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-}
-
-.progress-bar-indicator {
-    height: 100%;
-    background: var(--color-orange); 
-    width: 25%; 
-    border-radius: 12px;
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 0 12px rgba(242, 85, 44, 0.6); 
-    transform: translateX(0%); 
-}
-
-/* Responsif Layar Kecil */
 @media (max-width: 900px) {
     .infinite-card { width: 85vw; }
-    
-    .project-info { 
-        flex-direction: column; 
-        align-items: flex-start; 
-        gap: 16px; 
-    }
-    
-    .info-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-    
-    .project-detail-btn {
-        width: 100%;
-        justify-content: center;
-    }
-    
     .carousel-progress { width: 180px; }
     .infinite-carousel-container { height: 50vh; min-height: 420px; }
+}
+
+@media (max-width: 768px) {
+    .projects-grid-container { grid-template-columns: 1fr; }
+    .project-title { font-size: 22px; }
 }
 
 /* ==========================================================================
