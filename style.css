@@ -315,10 +315,18 @@ body {
 .main-nav a:hover span { transform: translateY(-100%); }
 .main-nav a.active span { color: var(--color-orange); }
 
-.main-nav a.nav-contact-btn { background-color: var(--sky-text); border-radius: 999px; transition: background-color 0.4s ease; }
+.main-nav a.nav-contact-btn { background-color: var(--sky-text); border-radius: 999px; transition: background-color 0.4s ease, color 0.4s ease; }
 .main-nav a.nav-contact-btn span { padding: 12px 28px; color: var(--color-dark); }
 .main-nav a.nav-contact-btn span::after { color: var(--color-dark); padding: 12px 28px; box-sizing: border-box; }
-.main-nav a.nav-contact-btn:hover, .main-nav a.nav-contact-btn.active { background-color: var(--color-orange); }
+
+/* -- HOVER UPDATE: Tombol Nav Contact -- */
+.main-nav a.nav-contact-btn:hover, .main-nav a.nav-contact-btn.active { 
+    background-color: var(--color-figma-blue); 
+    color: white;
+}
+.main-nav a.nav-contact-btn:hover span::after, .main-nav a.nav-contact-btn.active span::after {
+    color: white;
+}
 
 /* ==========================================================================
    5. HERO SECTION
@@ -343,10 +351,20 @@ body {
 canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 .hero-actions { display: flex; gap: 16px; margin-top: 30px; }
-.btn-primary { background-color: var(--color-orange); color: white; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(242, 85, 44, 0.3); transition: transform 0.2s; cursor: none; }
-.btn-primary:hover { transform: translateY(-2px); }
-.btn-outline { background-color: rgba(26, 18, 36, 0.35); border: 1px solid rgba(245, 239, 224, 0.3); color: var(--sky-text); backdrop-filter: blur(8px); text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background 0.2s; cursor: none; }
-.btn-outline:hover { background: rgba(245, 239, 224, 0.1); }
+.btn-primary { background-color: var(--color-orange); color: white; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(242, 85, 44, 0.3); transition: background-color 0.2s, transform 0.2s; cursor: none; }
+.btn-outline { background-color: rgba(26, 18, 36, 0.35); border: 1px solid rgba(245, 239, 224, 0.3); color: var(--sky-text); backdrop-filter: blur(8px); text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background-color 0.2s, color 0.2s, border-color 0.2s; cursor: none; }
+
+/* -- HOVER UPDATE: Tombol Primary & Outline -- */
+.btn-primary:hover { 
+    transform: translateY(-2px); 
+    background-color: var(--color-figma-blue); 
+}
+
+.btn-outline:hover { 
+    background-color: var(--color-figma-blue); 
+    border-color: var(--color-figma-blue); 
+    color: white; 
+}
 
 /* ==========================================================================
    6. ABOUT SECTION (BENTO GRID V2)
@@ -389,7 +407,12 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .useless-desc { font-family: 'Space Grotesk', sans-serif; font-size: 12px; color: #64748b; line-height: 1.4; font-weight: 500; }
 .useless-footer { margin-top: auto; position: relative; z-index: 2; }
 .btn-poke { background-color: var(--color-orange); color: white; border: none; padding: 8px 16px; border-radius: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; cursor: none; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s; }
-.btn-poke:hover { transform: translateY(-2px); background-color: #d84315; }
+
+/* -- HOVER UPDATE: Tombol Easter Egg -- */
+.btn-poke:hover { 
+    transform: translateY(-2px); 
+    background-color: var(--color-figma-blue); 
+}
 .btn-poke:active { transform: translateY(2px) scale(0.95); }
 
 .emoji-popup { position: absolute; font-size: 40px; pointer-events: none; z-index: 1; animation: popUpBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fadeOutUp 1.2s ease-in forwards 0.5s; }
@@ -479,7 +502,15 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 32px; margin-top: 180px; padding: 0 40px; position: relative; z-index: 20; }
 .carousel-btn { background: rgba(26, 18, 36, 0.35); border: 1px solid rgba(245, 239, 224, 0.3); color: var(--sky-text); width: 54px; height: 54px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; cursor: none; transition: background 0.2s, transform 0.2s, border-color 0.2s; }
-.carousel-btn:hover { background: var(--color-orange); border-color: var(--color-orange); color: white; transform: scale(1.05); }
+
+/* -- HOVER UPDATE: Tombol Carousel Navigasi -- */
+.carousel-btn:hover { 
+    background: var(--color-figma-blue); 
+    border-color: var(--color-figma-blue); 
+    color: white; 
+    transform: scale(1.05); 
+}
+
 .carousel-progress { width: 320px; height: 12px; background: rgba(26, 18, 36, 0.5); border-radius: 12px; position: relative; border: 1px solid rgba(245, 239, 224, 0.1); box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
 .progress-bar-indicator { height: 100%; background: var(--color-orange); width: 25%; border-radius: 12px; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 0 12px rgba(242, 85, 44, 0.6); transform: translateX(0%); }
 
@@ -515,7 +546,12 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 .project-detail-btn { background-color: var(--color-dark); color: white; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 12px 24px; border-radius: 999px; text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; cursor: none; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s; width: 100%; }
 .project-detail-btn i { font-size: 14px; }
-.project-detail-btn:hover { background-color: var(--color-orange); transform: translateY(-3px); }
+
+/* -- HOVER UPDATE: Tombol Detail Kartu -- */
+.project-detail-btn:hover { 
+    background-color: var(--color-figma-blue); 
+    transform: translateY(-3px); 
+}
 
 /* --- RESPONSIVE PROJECT SECTION --- */
 @media (max-width: 1024px) {
@@ -574,8 +610,14 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 .info-title-small { font-size: 20px; font-weight: 800; color: var(--color-dark); margin-bottom: 8px; letter-spacing: -0.5px; }
 .info-desc-small { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 16px; margin-top: 0; }
 
-.btn-outline-small { background: transparent; border: 1px solid #93c5fd; color: #3b82f6; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: none; transition: all 0.2s; margin-top: auto; }
-.btn-outline-small:hover { background: #eff6ff; }
+.btn-outline-small { background: transparent; border: 1px solid #93c5fd; color: #3b82f6; font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 6px; cursor: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; margin-top: auto; }
+
+/* -- HOVER UPDATE: Tombol Outline Info Card -- */
+.btn-outline-small:hover { 
+    background: var(--color-figma-blue); 
+    border-color: var(--color-figma-blue); 
+    color: white; 
+}
 .btn-outline-small.success { background: #22c55e; border-color: #22c55e; color: white; }
 
 /* ==========================================================================
@@ -587,8 +629,14 @@ canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 
 .footer-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
 .frame-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #64748b; display: flex; align-items: center; gap: 8px; letter-spacing: 1px; }
-.back-to-top { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; width: 40px; height: 40px; border-radius: 50%; cursor: none; transition: all 0.2s; }
-.back-to-top:hover { background: white; color: var(--color-orange); border-color: var(--color-orange); }
+.back-to-top { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white; width: 40px; height: 40px; border-radius: 50%; cursor: none; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+
+/* -- HOVER UPDATE: Tombol Back to Top -- */
+.back-to-top:hover { 
+    background: white; 
+    color: var(--color-figma-blue); 
+    border-color: var(--color-figma-blue); 
+}
 
 .footer-main-grid { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 80px; flex-wrap: wrap; }
 .footer-left { display: flex; flex-direction: column; align-items: flex-start; max-width: 600px; }

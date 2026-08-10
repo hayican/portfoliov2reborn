@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const copyBtn = document.getElementById('copyEmailBtn');
     if (copyBtn) {
         copyBtn.addEventListener('click', () => {
-            const emailAddress = 'hello@ohhmydesign.com';
+            const emailAddress = 'awasadafatih8@gmail.com';
             navigator.clipboard.writeText(emailAddress).then(() => {
                 const originalText = copyBtn.innerText;
                 copyBtn.innerText = 'copied!';
@@ -289,6 +289,44 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
     }
+
+    // --- FORM CONTACT SUBMIT (via Formspree, tanpa reload halaman) ---
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', async function (e) {
+        e.preventDefault(); // stop form redirect bawaan browser
+
+        const submitBtn = document.getElementById('submitBtn');
+        const statusEl = document.getElementById('formStatus');
+        const formData = new FormData(contactForm);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            const res = await fetch(contactForm.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' },
+            });
+
+            if (res.ok) {
+                statusEl.textContent = '✅ Pesan terkirim! Saya akan balas secepatnya.';
+                statusEl.className = 'form-status success';
+                contactForm.reset();
+            } else {
+                throw new Error('Submit gagal');
+            }
+        } catch (err) {
+            statusEl.textContent = '❌ Gagal mengirim, coba lagi atau email langsung ke awasadafatih8@gmail.com';
+            statusEl.className = 'form-status error';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Send it <i class="ph-bold ph-arrow-up-right"></i>';
+        }
+    });
+}
 
     // --- 5. FITUR SCROLL TO TOP FOOTER ---
     const backToTopBtn = document.getElementById('backToTop');
