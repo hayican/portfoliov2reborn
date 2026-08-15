@@ -197,7 +197,9 @@ body {
    ========================================================================== */
 .fixed-sky-background {
     position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
+    top: 0; left: 0; 
+    width: 100%; /* FIX RESPONSIVE: Ganti 100vw jadi 100% agar tidak meluber */
+    height: 100vh;
     background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%);
     z-index: -10; 
     overflow: hidden; pointer-events: none;
@@ -287,6 +289,12 @@ body {
 .ruler-number { position: absolute; top: 2px; left: 4px; color: var(--sky-text); font-size: 9px; font-weight: 700; opacity: 0.8; }
 .ruler-ticks { position: absolute; bottom: 0; left: 0; width: 100%; height: 6px; background-image: repeating-linear-gradient(to right, transparent, transparent 9px, rgba(245, 239, 224, 0.3) 9px, rgba(245, 239, 224, 0.3) 10px); }
 
+/* --- FIX RESPONSIVE: HEADER --- */
+@media (max-width: 640px) {
+    .brand-text { display: none; } /* Hemat ruang di HP, cukup logo F4 */
+    .ruler-segment { min-width: 60px; } /* Rapatkan penggaris */
+}
+
 /* ==========================================================================
    4. NAVIGASI MELAYANG (FLOATING NAVBAR)
    ========================================================================== */
@@ -319,13 +327,34 @@ body {
 .main-nav a.nav-contact-btn span { padding: 12px 28px; color: var(--color-dark); }
 .main-nav a.nav-contact-btn span::after { color: var(--color-dark); padding: 12px 28px; box-sizing: border-box; }
 
-/* -- HOVER UPDATE: Tombol Nav Contact -- */
 .main-nav a.nav-contact-btn:hover, .main-nav a.nav-contact-btn.active { 
     background-color: var(--color-figma-blue); 
     color: white;
 }
 .main-nav a.nav-contact-btn:hover span::after, .main-nav a.nav-contact-btn.active span::after {
     color: white;
+}
+
+/* --- FIX RESPONSIVE: NAVBAR --- */
+@media (max-width: 850px) {
+    .floating-nav-container { padding: 0 20px; }
+    .main-nav ul { gap: 20px; }
+    .nav-menu-pill { padding: 10px 16px 10px 24px; }
+    .main-nav a { font-size: 14px; }
+    .main-nav a.nav-contact-btn span { padding: 10px 20px; }
+    .main-nav a.nav-contact-btn span::after { padding: 10px 20px; }
+}
+
+@media (max-width: 640px) {
+    .floating-nav-container { padding: 0 15px; top: 40px; }
+    .nav-menu-pill { padding: 8px 12px; width: 100%; overflow: hidden; border-radius: 20px; }
+    /* Membuat navbar bisa digeser horizontal jika layarnya sangat kecil */
+    .main-nav { width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav ul { gap: 16px; justify-content: flex-start; padding: 0 4px; width: max-content; }
+    .main-nav a { font-size: 12px; }
+    .main-nav a.nav-contact-btn span { padding: 8px 14px; }
+    .main-nav a.nav-contact-btn span::after { padding: 8px 14px; }
 }
 
 /* ==========================================================================
