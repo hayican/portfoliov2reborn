@@ -347,8 +347,53 @@ body {
 .tag.red { color: var(--color-orange); letter-spacing: 1px; }
 .desc-text { font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--sky-text); opacity: 0.9; }
 
-.particle-text-container { margin-bottom: 20px; position: relative; width: 1000px; height: 350px; display: flex; justify-content: center; align-items: center; }
-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+/* ==========================================================================
+   CSS HERO TEXT & PARTICLE 
+   ========================================================================== */
+.particle-text-container { 
+    margin-bottom: 20px; 
+    position: relative; 
+    width: 100%;
+    max-width: 1000px; /* Batasi maksimal lebar canvas */
+    height: 350px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+/* Canvas menutupi seluruh container secara absolut */
+canvas#particleCanvas { 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+}
+
+/* Teks Statis untuk Fallback di Mobile */
+.hero-main-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(40px, 8vw, 105px); /* Otomatis mengecil di HP */
+    line-height: 1.1;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    margin: 0;
+    text-align: center;
+    z-index: 5; /* Pastikan teks ada di atas kalau muncul */
+}
+
+.hero-main-title .highlight {
+    color: var(--color-orange);
+}
+
+/* Penyesuaian container di bawah 1024px agar tidak menyisakan ruang kosong saat canvas mati */
+@media (max-width: 1023px) {
+    .particle-text-container {
+        height: auto;
+        min-height: auto;
+        padding: 20px 0;
+    }
+}
 
 .hero-actions { display: flex; gap: 16px; margin-top: 30px; }
 .btn-primary { background-color: var(--color-orange); color: white; text-decoration: none; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(242, 85, 44, 0.3); transition: background-color 0.2s, transform 0.2s; cursor: none; }

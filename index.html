@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     
     <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="/assets/phospore.png"></script>
 </head>
 <body>
     <!-- ==========================================
@@ -108,8 +108,13 @@
                 <p><span class="yc-square">C</span>urrently building</p>
             </div>
 
-            <!-- Canvas untuk Efek Partikel Teks -->
-            <div class="particle-text-container">
+            <!-- Container Teks Hero & Particle -->
+            <div class="particle-text-container" id="heroTextWrapper">
+                <!-- Teks statis ini sebagai fallback elegan di Mobile / Tablet -->
+                <h1 class="hero-main-title" id="fallbackText">
+                    WHERE IDEAS<br><span class="highlight">TAKE SHAPE</span>
+                </h1>
+                <!-- Canvas animasi ini akan diinisialisasi hanya di Desktop -->
                 <canvas id="particleCanvas"></canvas>
             </div>
 
@@ -157,7 +162,6 @@
 
             <!-- Blok Kanan: Foto Diri (Lebar 1 Kolom) -->
             <div class="bento-card-v2 photo-card">
-                <!-- Gunakan link foto Anda di tag src di bawah ini -->
                 <img src="/assets/me1.png" alt="Fatih Portrait" class="profile-photo">
                 <span class="card-label photo-label">ME.JPG</span>
             </div>
@@ -285,7 +289,6 @@
                         <div class="project-card">
                             <div class="project-image-wrapper">
                                 <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <!-- Tambahkan draggable="false" di gambar agar browser tidak memunculkan bayangan native drag -->
                                 <img src="assets/OrienaWeb/orienaweb.png" alt="Oriena Web Project" class="image-placeholder bg-gradient-dark" draggable="false">
                             </div>
                             <div class="project-info">
@@ -297,7 +300,6 @@
                                         <span class="tag-pill">UI/UX Design</span>
                                     </div>
                                 </div>
-                                <!-- Tombol khusus untuk masuk ke halaman detail -->
                                 <a href="project-detail.html?id=oriena-web" class="project-detail-btn" draggable="false">View Details <i class="ph-bold ph-arrow-up-right"></i></a>
                             </div>
                         </div>
@@ -329,7 +331,7 @@
                         <div class="project-card">
                             <div class="project-image-wrapper">
                                 <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/Pasnote/pasnote-mockup.png" alt="Jupiter Commerce" class="image-placeholder bg-gradient-dark" draggable="false">
+                                <img src="assets/Pasnote/pasnote-mockup.png" alt="Pasnote Project" class="image-placeholder bg-gradient-dark" draggable="false">
                             </div>
                             <div class="project-info">
                                 <div class="info-meta">
@@ -351,7 +353,7 @@
                         <div class="project-card">
                             <div class="project-image-wrapper">
                                 <div class="live-badge"><span class="pulse-dot"></span> LIVE</div>
-                                <img src="assets/Tanisync/tanisync-mockup.png" alt="CineDream SaaS" class="image-placeholder bg-gradient-light" draggable="false">
+                                <img src="assets/Tanisync/tanisync-mockup.png" alt="TaniSync Project" class="image-placeholder bg-gradient-light" draggable="false">
                             </div>
                             <div class="project-info">
                                 <div class="info-meta">
@@ -365,9 +367,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- ↑ Ini menutup .infinite-track -->
             </div>
-            <!-- ↑ Ini menutup .infinite-carousel-container -->
 
             <!-- Controls: Buttons & Progress Bar -->
             <div class="carousel-controls">

@@ -144,25 +144,31 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 1000);
     }
 
-    // --- 2. EFEK PARTIKEL TEKS (Canvas) ---
+    // --- 2. EFEK PARTIKEL TEKS (Dynamic Responsive >= 1024px) ---
     const canvas = document.getElementById('particleCanvas');
-    if (canvas) { 
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        canvas.width = 1000;
-        canvas.height = 350;
+    const fallbackText = document.getElementById('fallbackText');
+
+    if (canvas && fallbackText) { 
+        let ctx = canvas.getContext('2d', { willReadFrequently: true });
         let particleArray = [];
-        let mouse = { x: null, y: null, radius: 80 }
+        let mouse = { x: null, y: null, radius: 80 };
+        let animationId; // Menyimpan ID requestAnimationFrame
+        let isParticleActive = false; // Flag status animasi
 
-        canvas.addEventListener('mousemove', function(event) {
+        // Handler untuk pergerakan kursor
+        const handleMouseMove = function(event) {
             const rect = canvas.getBoundingClientRect();
-            mouse.x = event.x - rect.left;
-            mouse.y = event.y - rect.top;
-        });
+            // Hitung rasio karena lebar display bisa beda dengan lebar resolusi canvas
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            mouse.x = (event.clientX - rect.left) * scaleX;
+            mouse.y = (event.clientY - rect.top) * scaleY;
+        };
 
-        canvas.addEventListener('mouseleave', function() {
+        const handleMouseLeave = function() {
             mouse.x = undefined;
             mouse.y = undefined;
-        });
+        };
 
         class Particle {
             constructor(x, y, color) {
@@ -229,10 +235,57 @@ document.addEventListener("DOMContentLoaded", () => {
                 particleArray[i].draw();
                 particleArray[i].update();
             }
-            requestAnimationFrame(animate);
+            animationId = requestAnimationFrame(animate); // Simpan ID agar bisa di-cancel
         }
-        initParticles();
-        animate();
+
+        // Fungsi untuk MENYALAKAN partikel
+        function startParticles() {
+            if (isParticleActive) return; // Mencegah double loop
+            isParticleActive = true;
+
+            canvas.style.display = 'block';
+            fallbackText.style.display = 'none';
+
+            canvas.width = 1000;
+            canvas.height = 350;
+
+            canvas.addEventListener('mousemove', handleMouseMove);
+            canvas.addEventListener('mouseleave', handleMouseLeave);
+
+            initParticles();
+            animate();
+        }
+
+        // Fungsi untuk MEMATIKAN partikel total (Hemat CPU & Baterai)
+        function stopParticles() {
+            if (!isParticleActive) return;
+            isParticleActive = false;
+
+            canvas.style.display = 'none';
+            fallbackText.style.display = 'block';
+
+            canvas.removeEventListener('mousemove', handleMouseMove);
+            canvas.removeEventListener('mouseleave', handleMouseLeave);
+
+            cancelAnimationFrame(animationId); // Hentikan loop animasi
+            particleArray = []; // Kosongkan memori
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Bersihkan sisa gambar di canvas
+        }
+
+        // Fungsi untuk mengecek lebar layar
+        function checkBreakpoint() {
+            if (window.innerWidth >= 1024) {
+                startParticles(); // Desktop: Aktifkan
+            } else {
+                stopParticles();  // Mobile/Tablet: Matikan Total
+            }
+        }
+
+        // 1. Eksekusi pengecekan saat halaman pertama dimuat
+        checkBreakpoint();
+
+        // 2. Pasang event listener untuk memantau perubahan ukuran layar secara real-time
+        window.addEventListener('resize', checkBreakpoint);
     }
 
     // --- 3. ANIMASI ANGKA (COUNTER) PADA BENTO GRID METRICS ---

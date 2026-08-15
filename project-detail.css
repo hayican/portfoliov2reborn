@@ -28,8 +28,9 @@
     cursor: none;
 }
 
+/* -- HOVER UPDATE: Diubah ke Biru agar konsisten dengan tombol lain -- */
 .back-link:hover { 
-    color: var(--color-orange); 
+    color: var(--color-figma-blue); 
     transform: translateX(-5px); /* Efek geser kiri sedikit saat dihover */
 }
 
