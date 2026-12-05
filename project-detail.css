@@ -25,7 +25,6 @@
     letter-spacing: 1px;
     margin-bottom: 40px;
     transition: color 0.3s, transform 0.3s;
-    cursor: none;
 }
 
 /* -- HOVER UPDATE: Diubah ke Biru agar konsisten dengan tombol lain -- */

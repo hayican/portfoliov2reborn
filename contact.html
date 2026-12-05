@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,10 +10,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
     
     <!-- Phosphor Icons -->
-    <script src="/assets/phospore.png"></script>
 </head>
 <body>
 
@@ -88,25 +87,26 @@
                 
                 <div class="form-body">
                     <p class="form-intro">Drop a message below. Don't worry about formalities, just tell me what's on your mind.</p>
-                    <form id="contactForm" onsubmit="event.preventDefault();">
+                    <form id="contactForm" action="https://formspree.io/f/xljrjlnj" method="POST">
                         <div class="form-row">
                             <div class="input-group">
-                                <label>WHO ARE YOU</label>
-                                <input type="text" placeholder="Your name">
+                                <label for="contact-name">WHO ARE YOU</label>
+                                <input id="contact-name" type="text" name="name" placeholder="Your name" required>
                             </div>
                             <div class="input-group">
-                                <label>WHERE TO REPLY <span class="text-orange">*</span></label>
-                                <input type="email" placeholder="you@company.com" required>
+                                <label for="contact-email">WHERE TO REPLY <span class="text-orange">*</span></label>
+                                <input id="contact-email" type="email" name="_replyto" placeholder="you@company.com" required>
                             </div>
                         </div>
                         <div class="input-group">
-                            <label>THE MESSAGE</label>
-                            <textarea placeholder="What are you building, or what do you need help with?" rows="4"></textarea>
-                            <i class="ph-bold ph-arrows-out resize-icon"></i>
+                            <label for="contact-message">THE MESSAGE</label>
+                            <textarea id="contact-message" name="message" placeholder="What are you building, or what do you need help with?" rows="4" required></textarea>
+                            <svg class="icon resize-icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrows-out"></use></svg>
                         </div>
                         <div class="form-footer">
-                            <button type="submit" class="btn-primary">Send it <i class="ph-bold ph-arrow-up-right"></i></button>
+                            <button type="submit" class="btn-primary" id="submitBtn">Send it <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></button>
                         </div>
+                        <p id="formStatus" class="form-status"></p>
                     </form>
                 </div>
             </div>
@@ -145,8 +145,8 @@
         <div class="footer-content-wrapper">
             
             <div class="footer-top-bar">
-                <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
-                <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
+                <span class="frame-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-wave-sine"></use></svg> FOOTER.FRAME</span>
+                <button class="back-to-top" id="backToTop"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up"></use></svg></button>
             </div>
 
             <div class="footer-main-grid">
@@ -154,10 +154,10 @@
                 <!-- Kolom Kiri: Ajakan & Email -->
                 <div class="footer-left">
                     <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
-                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link">
                         awasadafatih8@gmail.com
                     </a>
-                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
                 </div>
 
                 <!-- Kolom Kanan: Navigasi & Sosial Media -->
@@ -175,9 +175,9 @@
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Socials</h4>
                         <ul>
-                            <li><a href="https://www.instagram.com/fatihabrisamm?igsh=MW9ldThlZ3Zpa2I3Yg==" target="_blank">Instagram <i class="ph-bold ph-arrow-up-right"></i></a></li>
-                            <li><a href="https://github.com/hayican" target="_blank">Github <i class="ph-bold ph-arrow-up-right"></i></a></li>
-                            <li><a href="mailto:awasadafatih8@gmail.com">Email <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="https://www.instagram.com/fatihabrisamm?igsh=MW9ldThlZ3Zpa2I3Yg==" target="_blank">Instagram <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
+                            <li><a href="https://github.com/hayican" target="_blank">Github <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
+                            <li><a href="mailto:awasadafatih8@gmail.com">Email <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
                         </ul>
                     </div>
                 </div>

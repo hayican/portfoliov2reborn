@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,10 +11,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
     
     <!-- Phosphor Icons -->
-    <script src="/assets/phospore.png"></script>
 </head>
 <body>
 
@@ -74,7 +73,7 @@
         <!-- Kondisi 1: Project Valid & Ditemukan -->
         <article id="dynamic-content" style="display: none;">
             
-            <a href="index.html" class="back-link"><i class="ph-bold ph-arrow-left"></i> Back to Archive</a>
+            <a href="index.html" class="back-link"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-left"></use></svg> Back to Archive</a>
             
             <header class="detail-header">
                 <span class="detail-category" id="pd-category">Category</span>
@@ -100,15 +99,15 @@
                     
                     <div class="meta-actions">
                         <!-- UBAH TEKS TOMBOL DI SINI -->
-                        <a href="#" id="pd-live-btn" target="_blank" class="btn-primary w-full">Live Demo <i class="ph-bold ph-arrow-up-right"></i></a>
-                        <a href="#" id="pd-repo-btn" target="_blank" class="btn-outline w-full" style="margin-top:12px">GitHub <i class="ph-bold ph-github-logo"></i></a>
+                        <a href="#" id="pd-live-btn" target="_blank" class="btn-primary w-full">Live Demo <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+                        <a href="#" id="pd-repo-btn" target="_blank" class="btn-outline w-full" style="margin-top:12px">GitHub <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-github-logo"></use></svg></a>
                     </div>
                 </aside>
 
                 <!-- Konten Paragraf Kanan -->
                 <div class="detail-text-content">
                     <h3 class="section-heading">Overview</h3>
-                    <p class="content-p" id="pd-summary"></p>
+                    <p class="content-p" id="pd-summary" lang="id"></p>
                     
                 </div>
             </div>
@@ -121,10 +120,13 @@
         </article>
 
         <!-- Kondisi 2: Project 404 (ID salah / tidak ditemukan) -->
-        <div id="fallback-content" class="not-found-state" style="display: none;">
+        <div id="fallback-content" class="not-found-state">
             <h1 class="projects-title" style="font-size: 80px;">404 <span class="text-orange">ERROR</span></h1>
             <p class="projects-desc">It looks like this project doesn't exist or has been removed.</p>
-            <a href="project.html" class="btn-primary" style="margin-top: 30px;">Return to Work <i class="ph-bold ph-arrow-right"></i></a>
+            <noscript>
+                <p class="projects-desc">JavaScript is required to open project details. <a href="project.html">Browse all projects</a>.</p>
+            </noscript>
+            <a href="project.html" class="btn-primary" style="margin-top: 30px;">Return to Work <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
         </div>
 
     </main>
@@ -135,8 +137,8 @@
         <div class="footer-content-wrapper">
             
             <div class="footer-top-bar">
-                <span class="frame-label"><i class="ph-bold ph-wave-sine"></i> FOOTER.FRAME</span>
-                <button class="back-to-top" id="backToTop"><i class="ph-bold ph-arrow-up"></i></button>
+                <span class="frame-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-wave-sine"></use></svg> FOOTER.FRAME</span>
+                <button class="back-to-top" id="backToTop"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up"></use></svg></button>
             </div>
 
             <div class="footer-main-grid">
@@ -144,10 +146,10 @@
                 <!-- Kolom Kiri: Ajakan & Email -->
                 <div class="footer-left">
                     <p class="footer-prompt-text">sudah ada ide untuk di buat?</p>
-                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link" id="wavyEmail">
+                    <a href="mailto:awasadafatih8@gmail.com" class="footer-email-link">
                         awasadafatih8@gmail.com
                     </a>
-                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <i class="ph-bold ph-arrow-right"></i></a>
+                    <a href="contact.html" class="btn-primary footer-idea-btn">show us the idea <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
                 </div>
 
                 <!-- Kolom Kanan: Navigasi & Sosial Media -->
@@ -165,9 +167,9 @@
                     <div class="footer-nav-group">
                         <h4 class="footer-nav-title">Socials</h4>
                         <ul>
-                            <li><a href="https://www.instagram.com/fatihabrisamm?igsh=MW9ldThlZ3Zpa2I3Yg==" target="_blank">Instagram <i class="ph-bold ph-arrow-up-right"></i></a></li>
-                            <li><a href="https://github.com/hayican" target="_blank">Github <i class="ph-bold ph-arrow-up-right"></i></a></li>
-                            <li><a href="mailto:awasadafatih8@gmail.com">Email <i class="ph-bold ph-arrow-up-right"></i></a></li>
+                            <li><a href="https://www.instagram.com/fatihabrisamm?igsh=MW9ldThlZ3Zpa2I3Yg==" target="_blank">Instagram <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
+                            <li><a href="https://github.com/hayican" target="_blank">Github <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
+                            <li><a href="mailto:awasadafatih8@gmail.com">Email <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></li>
                         </ul>
                     </div>
                 </div>
@@ -185,6 +187,7 @@
     </footer>
 
     <!-- SCRIPT KHUSUS HALAMAN DETAIL -->
+    <script src="script.js"></script>
     <script src="project-data.js"></script>
     <script src="project-detail.js"></script>
 </body>

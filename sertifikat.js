@@ -7,21 +7,21 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "ELEVAITE AI - PREPATION COURSE FOR AZURE AI-900",
             issuer: "MICROSOFT LEARNING",
             year: "2025",
-            image: "assets/sertifikat/ELEVAITE.png" 
+            image: "assets/sertifikat/ELEVAITE.webp"
         },
         {
             id: 2,
             title: "FICPACT - Web Development",
             issuer: "UNIKA SOEGIJAPRANATA",
             year: "2024",
-            image: "assets/sertifikat/FICTPACTCUP.png"
+            image: "assets/sertifikat/FICTPACTCUP.webp"
         },
         {
             id: 3,
             title: "WCC - Web Development",
             issuer: "UNISNU JEPARA",
             year: "2024",
-            image: "assets/sertifikat/WCC.png"
+            image: "assets/sertifikat/WCC.webp"
         },
 
     ];
@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
             card.innerHTML = `
                 <div class="cert-image-wrapper">
                     <span class="cert-year-badge">${cert.year}</span>
-                    <img src="${cert.image}" alt="${cert.title}">
+                    <img src="${cert.image}" alt="${cert.title}" loading="lazy" decoding="async">
                 </div>
                 <div class="cert-info">
                     <div>
@@ -81,9 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
     // Fungsi Tutup Modal
     const closeModal = () => {
         modalOverlay.classList.remove('active');
-        // Kosongkan src gambar setelah modal ditutup agar saat dibuka lagi tidak ada gambar sisa
+        // Kosongkan src hanya jika modal benar-benar masih tertutup.
         setTimeout(() => {
-            modalImg.src = ""; 
+            if (!modalOverlay.classList.contains('active')) {
+                modalImg.src = "";
+            }
         }, 400);
     };
 

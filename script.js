@@ -1,19 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ==========================================================================
-    // 00. OPENING SCREEN / PRELOADER LOGIC
+    // 00. OPENING SCREEN / PRELOADER LOGIC (short and failure-safe)
     // ==========================================================================
     const preloader = document.getElementById('preloader');
     const body = document.body;
 
-    // Pastikan kode berjalan aman tanpa error jika elemen terhapus secara tak sengaja
     if (preloader) {
-        // Cek Session Storage: Jika user SUDAH pernah melihat preloader di sesi ini, hancurkan seketika
-        if (sessionStorage.getItem('hasSeenPreloader') === 'true') {
-            preloader.style.display = 'none';
+        let hasSeenPreloader = false;
+        try {
+            hasSeenPreloader = sessionStorage.getItem('hasSeenPreloader') === 'true';
+        } catch (error) {
+            // Storage can be blocked; the page must still open.
+        }
+
+        if (hasSeenPreloader || prefersReducedMotion) {
+            preloader.remove();
             body.classList.remove('no-scroll');
         } else {
-            // JIKA KUNJUNGAN PERTAMA: Kunci scroll body
             body.classList.add('no-scroll');
 
             const progressBar = document.getElementById('progressBar');
@@ -21,24 +26,32 @@ document.addEventListener("DOMContentLoaded", () => {
             const preloaderContent = document.querySelector('.preloader-content');
             const letters = document.querySelectorAll('.preloader-title .letter');
 
-            // 1. Animasi Reveal Huruf (Berurutan / Staggered)
             letters.forEach((letter, index) => {
                 setTimeout(() => {
                     letter.classList.add('revealed');
-                }, 200 + (index * 120)); // Jeda 120ms antar setiap huruf
+                }, 100 + (index * 70));
             });
 
-            // 2. Simulasi Loading Progress Bar (0% ke 100% dalam waktu ~2.2 Detik)
             let progress = 0;
-            const duration = 2200; // Total durasi loading bar
-            const interval = 20;   // Update setiap 20ms
-            const step = (100 / (duration / interval));
+            const interval = 20;
+            const duration = 600;
+            const step = 100 / (duration / interval);
+
+            const finishPreloader = () => {
+                preloader.classList.add('slide-up');
+                body.classList.remove('no-scroll');
+                try {
+                    sessionStorage.setItem('hasSeenPreloader', 'true');
+                } catch (error) {
+                    // Ignore storage errors; the intro still finishes.
+                }
+                setTimeout(() => preloader.remove(), 800);
+            };
 
             const progressInterval = setInterval(() => {
                 progress += step;
-                
-                // Tambahkan efek akselerasi palsu agar terlihat natural seperti loading beneran
-                let visualProgress = progress + (Math.random() * 2); 
+
+                let visualProgress = progress + (Math.random() * 2);
                 if (visualProgress >= 100) visualProgress = 100;
 
                 progressBar.style.width = `${visualProgress}%`;
@@ -46,38 +59,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 if (progress >= 100) {
                     clearInterval(progressInterval);
-                    progressBar.style.width = `100%`;
-                    progressCounter.textContent = `100%`;
+                    progressBar.style.width = '100%';
+                    progressCounter.textContent = '100%';
 
-                    // 3. SEQUENCE EXIT ANIMATION (Setelah 100%)
                     setTimeout(() => {
-                        // A. Fade-Out seluruh elemen teks & bar secara bersamaan
                         preloaderContent.style.opacity = '0';
-                        
-                        setTimeout(() => {
-                            // B. Angkat layar hitam ke atas (Curtain Reveal)
-                            preloader.classList.add('slide-up');
-                            // Buka kunci scroll agar user bisa mengakses Hero Section
-                            body.classList.remove('no-scroll');
-
-                            // C. Tandai session storage agar tidak muncul lagi & Hapus dari DOM
-                            sessionStorage.setItem('hasSeenPreloader', 'true');
-                            
-                            setTimeout(() => {
-                                preloader.remove(); // Bersihkan HTML agar web tetap ringan
-                            }, 800); // Jeda menunggu animasi slide-up CSS selesai
-                            
-                        }, 400); // Tunggu fade-out content selesai
-                    }, 300); // Jeda sangat singkat (300ms) saat menyentuh 100% sebelum fade-out
+                        setTimeout(finishPreloader, 200);
+                    }, 150);
                 }
             }, interval);
+
+            // Emergency release: never leave the page scroll-locked.
+            setTimeout(() => {
+                clearInterval(progressInterval);
+                if (document.body.contains(preloader)) {
+                    preloader.remove();
+                    body.classList.remove('no-scroll');
+                }
+            }, 3000);
         }
     }
 
     // --- 0. GENERATOR BINTANG MALAM HARIAN (NIGHT SKY) ---
     const starsContainer = document.getElementById('stars-container');
     if (starsContainer) {
-        const numStars = 150; // Total titik bintang yang akan disebar di layar
+        const numStars = 80; // Cukup padat, tapi jauh lebih ringan
         
         for (let i = 0; i < numStars; i++) {
             const star = document.createElement('div');
@@ -127,38 +133,23 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    const clockElement = document.getElementById("live-clock");
-    const footerClockElement = document.getElementById("footer-clock");
-
-    if (clockElement || footerClockElement) {
-        setInterval(() => {
-            const now = new Date();
-            let hours = now.getHours();
-            const ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12 || 12;
-            const timeString = `${hours.toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
-            
-            if(clockElement) clockElement.textContent = `${timeString} ${ampm}`;
-            
-            if(footerClockElement) footerClockElement.textContent = `${hours.toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')} IST`;
-        }, 1000);
-    }
-
-    // --- 2. EFEK PARTIKEL TEKS (Dynamic Responsive >= 1024px) ---
+    // --- 2. EFEK PARTIKEL TEKS (Responsive >= 1024px, berhenti saat tidak terlihat) ---
     const canvas = document.getElementById('particleCanvas');
     const fallbackText = document.getElementById('fallbackText');
 
-    if (canvas && fallbackText) { 
-        let ctx = canvas.getContext('2d', { willReadFrequently: true });
-        let particleArray = [];
-        let mouse = { x: null, y: null, radius: 80 };
-        let animationId; // Menyimpan ID requestAnimationFrame
-        let isParticleActive = false; // Flag status animasi
+    if (canvas && fallbackText) {
+        const ctx = canvas.getContext('2d');
+        const COLORS = ['#f2552c', '#F5EFE0'];
+        const particles = [[], []]; // Dikelompokkan per warna agar fillStyle cukup sekali
+        const mouse = { x: null, y: null, radius: 80 };
+        let animationId = null;
+        let isParticleActive = false;
+        let isInView = true;
 
-        // Handler untuk pergerakan kursor
+        canvas.style.display = 'none';
+
         const handleMouseMove = function(event) {
             const rect = canvas.getBoundingClientRect();
-            // Hitung rasio karena lebar display bisa beda dengan lebar resolusi canvas
             const scaleX = canvas.width / rect.width;
             const scaleY = canvas.height / rect.height;
             mouse.x = (event.clientX - rect.left) * scaleX;
@@ -166,81 +157,108 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const handleMouseLeave = function() {
-            mouse.x = undefined;
-            mouse.y = undefined;
+            mouse.x = null;
+            mouse.y = null;
         };
 
         class Particle {
-            constructor(x, y, color) {
+            constructor(x, y, colorIndex) {
                 this.x = x + (Math.random() * 20 - 10);
                 this.y = y + (Math.random() * 20 - 10);
                 this.baseX = x;
                 this.baseY = y;
                 this.size = 2.5;
-                this.color = color;
+                this.colorIndex = colorIndex;
                 this.density = (Math.random() * 30) + 5;
             }
             draw() {
-                ctx.fillStyle = this.color;
                 ctx.fillRect(this.x, this.y, this.size, this.size);
             }
             update() {
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let distance = Math.sqrt(dx * dx + dy * dy);
-                let forceDirectionX = dx / distance;
-                let forceDirectionY = dy / distance;
-                let maxDistance = mouse.radius;
-                let force = (maxDistance - distance) / maxDistance;
-                let directionX = forceDirectionX * force * this.density;
-                let directionY = forceDirectionY * force * this.density;
-                
-                if (distance < mouse.radius) {
-                    this.x -= directionX;
-                    this.y -= directionY;
-                } else {
-                    if (this.x !== this.baseX) { this.x -= (this.x - this.baseX) / 10; }
-                    if (this.y !== this.baseY) { this.y -= (this.y - this.baseY) / 10; }
+                if (mouse.x === null || mouse.y === null) {
+                    this.springBack();
+                    return;
                 }
+
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.hypot(dx, dy);
+                if (distance === 0) return;
+
+                if (distance < mouse.radius) {
+                    const force = (mouse.radius - distance) / mouse.radius;
+                    this.x -= (dx / distance) * force * this.density;
+                    this.y -= (dy / distance) * force * this.density;
+                } else {
+                    this.springBack();
+                }
+            }
+            springBack() {
+                if (this.x !== this.baseX) this.x -= (this.x - this.baseX) / 10;
+                if (this.y !== this.baseY) this.y -= (this.y - this.baseY) / 10;
             }
         }
 
         function initParticles() {
-            particleArray = [];
-            ctx.fillStyle = 'white';
-            ctx.font = '900 105px Inter, sans-serif'; 
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            
-            // Menggambar teks FATIH PORTFOLIO
-            ctx.fillText('WHERE IDEAS', canvas.width / 2, canvas.height / 2 - 70);
-            ctx.fillText('TAKE SHAPE', canvas.width / 2, canvas.height / 2 + 70);
-            
-            const textCoordinates = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
-            for (let y = 0, y2 = textCoordinates.height; y < y2; y += 4) {
-                for (let x = 0, x2 = textCoordinates.width; x < x2; x += 4) {
-                    if (textCoordinates.data[(y * 4 * textCoordinates.width) + (x * 4) + 3] > 128) {
-                        let color = (x + y) % 8 < 4 ? '#f2552c' : '#F5EFE0';
-                        particleArray.push(new Particle(x, y, color));
+            particles[0].length = 0;
+            particles[1].length = 0;
+
+            // Sampling di canvas terpisah supaya canvas animasi tetap digambar GPU.
+            const sampler = document.createElement('canvas');
+            sampler.width = canvas.width;
+            sampler.height = canvas.height;
+            const samplerCtx = sampler.getContext('2d', { willReadFrequently: true });
+            samplerCtx.fillStyle = 'white';
+            samplerCtx.font = '900 105px Inter, sans-serif';
+            samplerCtx.textAlign = 'center';
+            samplerCtx.textBaseline = 'middle';
+            samplerCtx.fillText('WHERE IDEAS', sampler.width / 2, sampler.height / 2 - 70);
+            samplerCtx.fillText('TAKE SHAPE', sampler.width / 2, sampler.height / 2 + 70);
+
+            const data = samplerCtx.getImageData(0, 0, sampler.width, sampler.height).data;
+            const step = 5;
+            for (let y = 0; y < sampler.height; y += step) {
+                for (let x = 0; x < sampler.width; x += step) {
+                    if (data[(y * sampler.width + x) * 4 + 3] > 128) {
+                        const colorIndex = (x + y) % 8 < 4 ? 0 : 1;
+                        particles[colorIndex].push(new Particle(x, y, colorIndex));
                     }
                 }
             }
         }
 
-        function animate() {
+        function frame() {
+            animationId = null;
+            if (!isParticleActive || !isInView || document.hidden) return;
+
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particleArray.length; i++) {
-                particleArray[i].draw();
-                particleArray[i].update();
+            for (let c = 0; c < COLORS.length; c++) {
+                ctx.fillStyle = COLORS[c];
+                const list = particles[c];
+                for (let i = 0; i < list.length; i++) {
+                    list[i].draw();
+                    list[i].update();
+                }
             }
-            animationId = requestAnimationFrame(animate); // Simpan ID agar bisa di-cancel
+            animationId = requestAnimationFrame(frame);
+        }
+
+        function resumeParticles() {
+            if (isParticleActive && isInView && !document.hidden && animationId === null) {
+                animationId = requestAnimationFrame(frame);
+            }
+        }
+
+        function pauseParticles() {
+            if (animationId !== null) {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+            }
         }
 
         // Fungsi untuk MENYALAKAN partikel
         function startParticles() {
-            if (isParticleActive) return; // Mencegah double loop
+            if (prefersReducedMotion || isParticleActive) return;
             isParticleActive = true;
 
             canvas.style.display = 'block';
@@ -253,13 +271,14 @@ document.addEventListener("DOMContentLoaded", () => {
             canvas.addEventListener('mouseleave', handleMouseLeave);
 
             initParticles();
-            animate();
+            resumeParticles();
         }
 
         // Fungsi untuk MEMATIKAN partikel total (Hemat CPU & Baterai)
         function stopParticles() {
             if (!isParticleActive) return;
             isParticleActive = false;
+            pauseParticles();
 
             canvas.style.display = 'none';
             fallbackText.style.display = 'block';
@@ -267,24 +286,31 @@ document.addEventListener("DOMContentLoaded", () => {
             canvas.removeEventListener('mousemove', handleMouseMove);
             canvas.removeEventListener('mouseleave', handleMouseLeave);
 
-            cancelAnimationFrame(animationId); // Hentikan loop animasi
-            particleArray = []; // Kosongkan memori
-            ctx.clearRect(0, 0, canvas.width, canvas.height); // Bersihkan sisa gambar di canvas
+            particles[0].length = 0;
+            particles[1].length = 0;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
         }
 
-        // Fungsi untuk mengecek lebar layar
         function checkBreakpoint() {
             if (window.innerWidth >= 1024) {
-                startParticles(); // Desktop: Aktifkan
+                startParticles();
             } else {
-                stopParticles();  // Mobile/Tablet: Matikan Total
+                stopParticles();
             }
         }
 
-        // 1. Eksekusi pengecekan saat halaman pertama dimuat
-        checkBreakpoint();
+        new IntersectionObserver(([entry]) => {
+            isInView = entry.isIntersecting;
+            if (isInView) resumeParticles();
+            else pauseParticles();
+        }, { threshold: 0.01 }).observe(canvas);
 
-        // 2. Pasang event listener untuk memantau perubahan ukuran layar secara real-time
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pauseParticles();
+            else resumeParticles();
+        });
+
+        checkBreakpoint();
         window.addEventListener('resize', checkBreakpoint);
     }
 
@@ -352,6 +378,8 @@ if (contactForm) {
 
         const submitBtn = document.getElementById('submitBtn');
         const statusEl = document.getElementById('formStatus');
+        if (!submitBtn || !statusEl) return;
+
         const formData = new FormData(contactForm);
 
         submitBtn.disabled = true;
@@ -376,7 +404,7 @@ if (contactForm) {
             statusEl.className = 'form-status error';
         } finally {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = 'Send it <i class="ph-bold ph-arrow-up-right"></i>';
+            submitBtn.innerHTML = 'Send it <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#i-arrow-up-right"></use></svg>';
         }
     });
 }
@@ -387,14 +415,17 @@ if (contactForm) {
         backToTopBtn.addEventListener('click', () => {
             window.scrollTo({
                 top: 0,
-                behavior: 'smooth'
+                behavior: prefersReducedMotion ? 'auto' : 'smooth'
             });
         });
     }
 
-    // --- 6. CUSTOM FIGMA CURSOR ---
+    // --- 6. CUSTOM FIGMA CURSOR (only when a real mouse is present) ---
     const customCursor = document.getElementById('customCursor');
-    if (customCursor) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (customCursor && finePointer) {
+        document.documentElement.classList.add('has-custom-cursor');
         document.addEventListener('mousemove', (e) => {
             customCursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
         });
@@ -402,72 +433,106 @@ if (contactForm) {
         document.addEventListener('mouseleave', () => {
             customCursor.style.opacity = '0';
         });
-        
+
         document.addEventListener('mouseenter', () => {
             customCursor.style.opacity = '1';
         });
+    } else if (customCursor) {
+        customCursor.style.display = 'none';
     }
 
     // --- 7. LOGIKA SCROLL: PROGRESS BAR, NAVBAR, & ACTIVE MENU ---
     const floatingNav = document.getElementById('floatingNav');
     const scrollProgressBar = document.getElementById('scrollProgress');
-    const sections = document.querySelectorAll('main, section'); 
+    const sections = [...document.querySelectorAll('main, section')].filter(section => section.id);
     const navLinks = document.querySelectorAll('.main-nav a');
-    
-    let lastScrollTop = 0; 
 
-    window.addEventListener('scroll', () => {
-        let currentScroll = window.scrollY;
-        
+    let lastScrollTop = 0;
+    let lastNavState = '';
+    let lastActiveSectionId = '';
+    let sectionOffsets = [];
+    let maxScroll = 0;
+    let scrollFrame = 0;
+
+    // Read layout once; the scroll handler uses these cached numbers only.
+    const measureScroll = () => {
+        const scrollY = window.scrollY;
+        sectionOffsets = sections.map(section => ({
+            id: section.id,
+            top: section.getBoundingClientRect().top + scrollY,
+            height: section.offsetHeight
+        }));
+        maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
+    const updateScrollUI = () => {
+        scrollFrame = 0;
+        const currentScroll = window.scrollY;
+
         if (floatingNav) {
+            let nextState = '';
             if (currentScroll > 100) {
-                if (currentScroll > lastScrollTop) {
-                    floatingNav.classList.remove('scrolling-up');
-                    floatingNav.classList.add('scrolled'); 
-                } else {
-                    floatingNav.classList.remove('scrolled');
-                    floatingNav.classList.add('scrolling-up'); 
-                }
-            } else {
-                floatingNav.classList.remove('scrolled');
-                floatingNav.classList.remove('scrolling-up');
+                if (currentScroll > lastScrollTop) nextState = 'scrolled';
+                else if (currentScroll < lastScrollTop) nextState = 'scrolling-up';
+                else nextState = lastNavState;
+            }
+            if (nextState !== lastNavState) {
+                floatingNav.classList.remove('scrolled', 'scrolling-up');
+                if (nextState) floatingNav.classList.add(nextState);
+                lastNavState = nextState;
             }
         }
-        
-        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
+
+        lastScrollTop = Math.max(0, currentScroll);
 
         if (scrollProgressBar) {
-            let scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            let scrollPercentage = (currentScroll / scrollHeight) * 100;
-            scrollProgressBar.style.width = scrollPercentage + '%';
+            const percentage = maxScroll > 0
+                ? Math.min(100, (currentScroll / maxScroll) * 100)
+                : 0;
+            scrollProgressBar.style.width = `${percentage}%`;
         }
 
-        let currentSectionId = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            if (currentScroll >= (sectionTop - sectionHeight / 3)) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        // PERBAIKAN MULTI-PAGE: Hanya eksekusi scroll spy jika ada banyak section (contoh: di index.html)
         if (sections.length > 2) {
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                // Menggunakan atribut data-target untuk pencocokan yang aman
-                if (link.getAttribute('data-target') === currentSectionId) {
-                    link.classList.add('active');
+            let currentSectionId = '';
+            for (const section of sectionOffsets) {
+                if (currentScroll >= section.top - section.height / 3) {
+                    currentSectionId = section.id;
                 }
-            });
+            }
+
+            if (currentSectionId !== lastActiveSectionId) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('data-target') === currentSectionId);
+                });
+                lastActiveSectionId = currentSectionId;
+            }
         }
-    });
+    };
+
+    const requestScrollUpdate = () => {
+        if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollUI);
+    };
+
+    measureScroll();
+    updateScrollUI();
+    window.addEventListener('scroll', requestScrollUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        measureScroll();
+        requestScrollUpdate();
+    }, { passive: true });
+
+    if ('ResizeObserver' in window) {
+        new ResizeObserver(() => {
+            measureScroll();
+            requestScrollUpdate();
+        }).observe(document.body);
+    }
 
     // --- 8. LOGIKA AUTO-CYCLING SKILL STACK ---
     const skillSlides = document.querySelectorAll('.skill-slide');
     const skillDots = document.querySelectorAll('.skill-progress-dots .dot');
     
-    if (skillSlides.length > 0) {
+    if (skillSlides.length > 0 && !prefersReducedMotion) {
         let currentSkillIndex = 0;
         
         setInterval(() => {
