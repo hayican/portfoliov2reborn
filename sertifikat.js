@@ -23,6 +23,13 @@ document.addEventListener("DOMContentLoaded", () => {
             year: "2024",
             image: "assets/sertifikat/WCC.webp"
         },
+        {
+            id: 4,
+            title: "MAGE 12 APPDEV - Finalist",
+            issuer: "INSTITUT TEKNOLOGI SEPULUH NOPEMBER",
+            year: "2026",
+            image: "assets/sertifikat/MAGE12APPDEV.webp"
+        },
 
     ];
 
